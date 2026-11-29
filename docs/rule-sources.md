@@ -78,7 +78,7 @@ python scripts/verify_consumers.py --proxyconfig-root ../ProxyConfig --output <v
 ```
 
 Its required canonical inventory is Mihomo Mobile/OpenWrt/Safe, Stash, and
-Egern Full/Lite. `--include-generated` adds OpenWrt WAN2. Retired Loon profiles
+Egern Full/Lite. `--include-generated` adds OpenWrt Home. Retired Loon profiles
 and the retired Egern SH/GZ derivatives are outside active discovery.
 
 Source provenance and hashes remain in `SOURCES.json`. A fresh per-run

@@ -50,9 +50,9 @@ class ConsumerTests(unittest.TestCase):
         self.assertEqual(["Egern/AutoEgernLite.yaml: missing profile"], failures)
 
     def test_generated_checks_remain_opt_in(self):
-        (self.repo / "Mihomo/AutoMihomo.OpenWrt-WAN2.yaml").unlink()
+        (self.repo / "Mihomo/AutoMihomo.OpenWrt-Home.yaml").unlink()
         self.assertEqual([], consumer.verify(self.repo, self.output)[1])
-        self.assertEqual(["Mihomo/AutoMihomo.OpenWrt-WAN2.yaml: missing profile"],
+        self.assertEqual(["Mihomo/AutoMihomo.OpenWrt-Home.yaml: missing profile"],
                          consumer.verify(self.repo, self.output, generated=True)[1])
 
 

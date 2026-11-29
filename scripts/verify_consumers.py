@@ -16,7 +16,7 @@ BASE = 'https://raw.githubusercontent.com/SchweppesSoda/CustomRules/refs/heads/a
 CANONICAL = ('Mihomo/AutoMihomo.Mobile.yaml', 'Mihomo/AutoMihomo.OpenWrt.yaml',
              'Mihomo/SafeMihomo.yaml', 'Stash/AutoStash.yaml', 'Egern/AutoEgern.yaml',
              'Egern/AutoEgernLite.yaml')
-GENERATED = ('Mihomo/AutoMihomo.OpenWrt-WAN2.yaml',)
+GENERATED = ('Mihomo/AutoMihomo.OpenWrt-Home.yaml',)
 
 
 def subscriptions(relative: str, text: str):
