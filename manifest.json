@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 81830,
-      "rules_sha256": "5b1375559d6223de763b5196f742167de6ca0a4a518022cf23d8166a69bf89c2"
+      "rule_count": 80245,
+      "rules_sha256": "fd3ce766a0967fc97ab7e07dc339a85141a9eb0b6e11de7360e5b83545f6cfee"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3257,8 +3257,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 110218,
-      "rules_sha256": "72dd2163b8b8c7c14f6a8caf32c714fd69ee086b736143212c80c05ead43d7db"
+      "rule_count": 110219,
+      "rules_sha256": "6e58c52aadcce41a19dd14c687d79ce06db36bcc612d61b9497a342acd1de454"
     },
     "ChinaMedia": {
       "behavior": "domain",
@@ -3382,8 +3382,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 110279,
-      "rules_sha256": "d112859fcadcd9014d7eb0d05d0b04cb62e01b099e0fac4f72298f759520e27d"
+      "rule_count": 110280,
+      "rules_sha256": "c1c7f960a7710e5d2ed069d43d851ff63c4da9d18b8a3292017a9d210e80d946"
     },
     "Classical/ChinaASN": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26700,
-      "rules_sha256": "bc5bbd2303fe25d892d6b4fd2cf23c7950377a18d575b1218336a302586b6ba6"
+      "rule_count": 26705,
+      "rules_sha256": "d19613b9069fe86028517d839d166cd4ad8ebd2d87766000a91e925dbe7ad301"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -3724,8 +3724,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 7246,
-      "rules_sha256": "76a7ed462497dfc58b4b81342ed0dcaae38a6db33d135d86a373f665c2257b5d"
+      "rule_count": 7249,
+      "rules_sha256": "bdaa2a152ff5079024754725cccf38764d9371abf1c41e4f06f5a418d645a48f"
     },
     "Classical/Scholar": {
       "behavior": "classical",
@@ -4496,8 +4496,8 @@
         "part": "non_ip",
         "source": "Classical/China"
       },
-      "rule_count": 110258,
-      "rules_sha256": "ef1f888a645a19ea4f2af98c87f25f6e2ca5f9a542eb33adee2dcdbdf2ba0e1f"
+      "rule_count": 110259,
+      "rules_sha256": "08ecb53f24b756dd85210eee2005b475129c9c87ce86e747b2da455cb49aa252"
     },
     "NonIP/Classical/ChinaMedia": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26600,
-      "rules_sha256": "667de971dac8127043e48d110de06145ff850cb68db39eb17a3201db7a77ea95"
+      "rule_count": 26605,
+      "rules_sha256": "428fb17cd548f32dcb9626417afe1f549dc5a194ff7d94172dafd7e978e9963c"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26566,
-      "rules_sha256": "3deb1cefd658bc1618b04c81b785d6276fdd7cb54f1d89ad28ef98d971a46f85"
+      "rule_count": 26571,
+      "rules_sha256": "a77f2dffb287af08fd62188532961a36a8a4018de3e76df78c174e63fdcf09b7"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26566,
-      "rules_sha256": "3deb1cefd658bc1618b04c81b785d6276fdd7cb54f1d89ad28ef98d971a46f85"
+      "rule_count": 26571,
+      "rules_sha256": "a77f2dffb287af08fd62188532961a36a8a4018de3e76df78c174e63fdcf09b7"
     },
     "Scholar": {
       "behavior": "domain",
