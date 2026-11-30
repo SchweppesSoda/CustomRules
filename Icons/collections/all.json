@@ -10442,6 +10442,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/54/54fe59c5a8bcc7f7ad3b7d04c54be06da8e5cef67636c0ac2cfa1540fb9de543.png"
     },
     {
+      "name": "lige · Raksmart",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/06/06ba5772314663d2ac320cd8254bc42fe77b7c30f2a4d206a7a2d263b86233f6.png"
+    },
+    {
       "name": "lige · reddit(1)",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/6d/6d1859f651e30197f9e3930496f7aea60ccd0764e9761bcca301b18666aa6163.png"
     },
@@ -11946,6 +11950,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/a2/a2792f073b0231df81b76a125d9a0d334ddd235ece0e4ca4fe16a2e4c77f2bed.png"
     },
     {
+      "name": "lige · qihaoxingqiu",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/58/58c6ad8f4be00ed2a537cc5884dcf0092d9e16bae81a2bdf46d661a4cad4e297.png"
+    },
+    {
       "name": "lige · qingfengyun",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/5e/5e4f9532846ffdd8df624261f9c53d0ba3d65e6c8639c10463d3b0645feb1891.png"
     },
@@ -12098,6 +12106,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/3a/3a90a27e18ba47c1da011496c211e54053383e3aa3e02e8191df25c16dbe2f8d.png"
     },
     {
+      "name": "lige · SparkCloud",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/2f/2f4057b80c78c29a298e40348128d6130dd76de76bfd17489d5353f7ba21b369.png"
+    },
+    {
       "name": "lige · speedcatc(1)",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/2e/2e5bc8dafbd11677dd9ddb04d88568d289cb11a8a9114791a5f9734a5cae86f5.png"
     },
@@ -12236,6 +12248,10 @@
     {
       "name": "lige · v2paw",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/f2/f25fb88a1f73ecd8c19a15a49fad2eaa17a6ed0e9d365508ba7d182e8e06ac52.png"
+    },
+    {
+      "name": "lige · valtrogen",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d2/d2a3f5493e5f095c4fb203ec2d22227972a997251b82198c857ad5092a1bbe17.png"
     },
     {
       "name": "lige · Vikinglinks(1)",
@@ -17998,6 +18014,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/b9/b942f6227ce8db17fbdff34b9018e3a6cfd2aafa3a61e68012e3df82c1c8f630.svg"
     },
     {
+      "name": "thesvg-color · Context7",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/cc/cce8484d4690728d17b4a06edbc5eaef103c1602681e16e055a32237b3012e8f.svg"
+    },
+    {
       "name": "thesvg-color · CopilotKit",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/ac/acdca52a7ef349fe25fb2680a76f5f00ab7a7b50fd22d3600f8538d26531cc85.svg"
     },
@@ -18626,6 +18646,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/68/689d73159178e798093792803681ff0797486ec8234f1ecfe8035dd2c80e142d.svg"
     },
     {
+      "name": "thesvg-dark · Context7",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/1f/1f1cf97ff0579d8858b379d4a213e0d1f7a8d7c62c6292635769e3ffd06c8939.svg"
+    },
+    {
       "name": "thesvg-dark · Contour",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/51/5191f4b26e11a1178b16b19f00a91d9fd0fd1c3d68ef95bae1eb44a5c5f907fa.svg"
     },
@@ -18648,6 +18672,10 @@
     {
       "name": "thesvg-dark · Cursor",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/0a/0aed809927ee8a51342dfb87a8e1a425dda2532e9b6e785e484ef9f1f1dcddc4.svg"
+    },
+    {
+      "name": "thesvg-dark · CustomTkinter",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/34/34010552c40d9cce4d1046b87cec1aeb76c33e19fa88a9ea3bf42deb9c15e532.svg"
     },
     {
       "name": "thesvg-dark · daily.dev",
@@ -18779,7 +18807,7 @@
     },
     {
       "name": "thesvg-dark · GLINR Studios",
-      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d9/d92a8517134e5b309b1ffb6966ddf861ca01101ab02527e5e6b3aa333c1586f5.svg"
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/60/60405e0615cfc733c5740d0f2bd16995c67a773169ea36fa3d9f8fb6e8ee1925.svg"
     },
     {
       "name": "thesvg-dark · Go",
@@ -19314,6 +19342,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/be/bea90903bd48d36934183606ae545ab4ab90cfc105078da0a4a0d6e0b7f94e63.svg"
     },
     {
+      "name": "thesvg-dark · Tata Consultancy Services",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/43/435f5acb752d95f7766ac3ab9ea5ec5ae3f4b038f19be60d49d1eb969a039957.svg"
+    },
+    {
       "name": "thesvg-dark · Teable",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/05/05280004641aa778403e34a54a48a86c4643eeffc121f9b440843271305df06d.svg"
     },
@@ -19638,6 +19670,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d9/d930a86332b070f0594b4ae2fad46ee59dfb190d7779f3383634308027312146.svg"
     },
     {
+      "name": "thesvg-default · Aetheriumos",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/c8/c810f16571ec284ef172b596799db3fb0a87149b52a7308dc9d9b5e508bfb56d.svg"
+    },
+    {
       "name": "thesvg-default · Affinity",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/9b/9b649a9e95f21fd28bd29791d467a24f45696f6dc1a55e23ca1c6365c65258c8.svg"
     },
@@ -19776,6 +19812,10 @@
     {
       "name": "thesvg-default · Amul Info",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/f9/f9d3d4d7a7f3daaacb50a655c6804be380eccb5e0d1b9bfead063cec461db0b7.svg"
+    },
+    {
+      "name": "thesvg-default · AnadoluJet",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/a5/a5c63ff16538dfe28ae7ed67de888b623a441457b57a9513a70ba42a8220e6d1.svg"
     },
     {
       "name": "thesvg-default · Animate",
@@ -20108,6 +20148,10 @@
     {
       "name": "thesvg-default · Basilisk",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/1c/1ca706321b83a74fdbeb204a2dc469a90847c0c0b6e626ecf0803f3334369fdc.svg"
+    },
+    {
+      "name": "thesvg-default · Batchfile",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/17/175f29cc50565539139a6cbd007831c036504c92950b2850b38a10d0a1ef2743.svg"
     },
     {
       "name": "thesvg-default · Battle.net",
@@ -22806,6 +22850,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/ba/ba44cdbae3a06b043908f1abace6e27b487d2236d918aeeeb8200089a3fc0868.svg"
     },
     {
+      "name": "thesvg-default · IntelByte",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/4f/4f6317b52db5d805d6771c72a5428f07d27cab99f75e9e5b838f3d5875a5d9c6.svg"
+    },
+    {
       "name": "thesvg-default · Interactive Brokers",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/2d/2d12ede7e1dcec974160bd34f05120d79d335f4938f27ea747bcd6e650db5330.svg"
     },
@@ -23358,6 +23406,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d3/d35e37200a9676b2adc1e97bba347d138bbb65b7fa573f54c001daffd976adc7.svg"
     },
     {
+      "name": "thesvg-default · Ladybird",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/91/9152a870a05a9ba7ae7c738a0ee38ce2572ce7936a08ea0a9923e23410aa9f3d.svg"
+    },
+    {
       "name": "thesvg-default · LangChain Corporate",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/b9/b90d05595ce505dbaef4332026a2ef9022a2fc9354c39ae581d5b6e10c819366.svg"
     },
@@ -23480,6 +23532,10 @@
     {
       "name": "thesvg-default · LINE Pay",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/b3/b323ffdf1acdd2422d0020465ad352dfa36e89208cc813a9c24d7df96338fc99.svg"
+    },
+    {
+      "name": "thesvg-default · LinguaExam",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/97/97a3213241e84f48a2423e43c7483a02c86a2a36971506193867b0005ed6b850.svg"
     },
     {
       "name": "thesvg-default · LinkAce",
@@ -25066,6 +25122,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/cc/cc09d0a3874b4b433bc67c45a167d973bcc180ec62201d7581fc0cff66f13c9b.svg"
     },
     {
+      "name": "thesvg-default · PFS",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/fd/fd84333ce5ff35d083f87c9120a3e0ed9d84a85d803b8dfa8f8518be91d784b6.svg"
+    },
+    {
       "name": "thesvg-default · pgAdmin",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/aa/aa3ae8d036bff6e5438ae036da28e4dcb40fb285979a2de044f767970c52d430.svg"
     },
@@ -25674,6 +25734,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/3e/3ed634dc79505e9917d0539388e46c715600669ffeccd9cb97c55d4b272c9394.svg"
     },
     {
+      "name": "thesvg-default · Residual Labs",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/53/53f7d2722beb3b0b453566e54e28f446d1a961639c884b359be2eabdd5f20a15.svg"
+    },
+    {
       "name": "thesvg-default · Restream",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/3f/3f472e16f0b6c72aa0214ab23b6b67b4969d56b183351861bc70c708471028ba.svg"
     },
@@ -26000,6 +26064,10 @@
     {
       "name": "thesvg-default · Session Buddy",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/ce/cec966060d2c8f1d9ee3cf048a0e647805aa6b57028185755985fb025a501390.svg"
+    },
+    {
+      "name": "thesvg-default · seus community",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/00/00615cc3037f20c9a2ea5bfa4125cad25a8dcfb75adcf3b301108ef0a7f9f204.svg"
     },
     {
       "name": "thesvg-default · Seznam.cz",
@@ -26522,8 +26590,8 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/e3/e383b1a7be061edd1fb7fc79cabf155d44d4e5f29d37dd76d071d4f9bf2f6f47.svg"
     },
     {
-      "name": "thesvg-default · Tata Consultancy Services",
-      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d5/d5f1753e6795df06a139ca2c008d4bf760cf31bd587a720dbf4d978a538f6ea7.svg"
+      "name": "thesvg-default · Tata Consultancy Services (legacy)",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/36/3693d9b1828c0d50343f3dfa33e5e68576146d9d05c1d20c6e193c624d2340c1.svg"
     },
     {
       "name": "thesvg-default · TaxAct",
@@ -27342,6 +27410,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/cc/cc80be578e443689f5b84dd9be6e6ef0771bb424cc956860243a179ad5aa97de.svg"
     },
     {
+      "name": "thesvg-default · Wenitor",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/6a/6a38d95e0bcecf79a40c698e49a554fb684bcc66405bc4ce456e4909769750b1.svg"
+    },
+    {
       "name": "thesvg-default · Wero",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/f5/f50537f3f4bde986d04b5592f8b091b2e3f3f91e7fd2356e1e016e9d804da6da.svg"
     },
@@ -27680,6 +27752,10 @@
     {
       "name": "thesvg-default · Zyft",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/4f/4f4f0e2398ba4a58607ad3d1f50e0fbf95938dd1c023f267b7916945829a7d76.svg"
+    },
+    {
+      "name": "thesvg-default · Tata Consultancy Services",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d5/d5f1753e6795df06a139ca2c008d4bf760cf31bd587a720dbf4d978a538f6ea7.svg"
     },
     {
       "name": "thesvg-default · ExpressVPN",
@@ -28686,6 +28762,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/62/627cd8b8108038310b98b0bd35f244ee7422b7c0a08355f6beeead1ad0cd457e.svg"
     },
     {
+      "name": "thesvg-light · Context7",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/94/946e2bf9e047b03805d994e1276594537f2185877350e4323db1b06cacfcca47.svg"
+    },
+    {
       "name": "thesvg-light · Countly",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/68/6806680095ea1eb953d648d80783dfbd9244517ef9dfd547233fdaa3db4da9dd.svg"
     },
@@ -28819,7 +28899,7 @@
     },
     {
       "name": "thesvg-light · GLINR Studios",
-      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/a1/a191e57b296ad569cc8e92a0b507ea418efe328b4cbf4a7b11b2fff1760bfc07.svg"
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/1e/1e36652cbfce0c5e9a651fe44e994585471934c10096cf4780cef641090a2ab5.svg"
     },
     {
       "name": "thesvg-light · Go",
@@ -29268,6 +29348,10 @@
     {
       "name": "thesvg-light · Tahcia",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d8/d86da73c692545413e8495006a52d6a5f4deb1f49c6413c47ea4f6b96115e76e.svg"
+    },
+    {
+      "name": "thesvg-light · Tata Consultancy Services",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/74/741fb6d1afcc9d0b4d7bfac0c41a9a7ad385f50fe66f1bac49b937bd3db069ee.svg"
     },
     {
       "name": "thesvg-light · Teable",
