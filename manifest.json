@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 79867,
-      "rules_sha256": "60dc1cc5d0a1234ddad086bfc623df7f90cb60c9188ce8653082cd2ebeb93ec0"
+      "rule_count": 80899,
+      "rules_sha256": "d644daea2383e966422acd3154cf81a87a7d6d4cfe4986ec48fecdcde5e18cf1"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26705,
-      "rules_sha256": "d19613b9069fe86028517d839d166cd4ad8ebd2d87766000a91e925dbe7ad301"
+      "rule_count": 26706,
+      "rules_sha256": "a5499c7efbe1c1351250f6bdad5a02b0da3d5089496f73ca0f82d965e1019d90"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26605,
-      "rules_sha256": "428fb17cd548f32dcb9626417afe1f549dc5a194ff7d94172dafd7e978e9963c"
+      "rule_count": 26606,
+      "rules_sha256": "f87058efdb59910952df99fa9d701870f10b60723c4279a2769f74933c563b6e"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26571,
-      "rules_sha256": "a77f2dffb287af08fd62188532961a36a8a4018de3e76df78c174e63fdcf09b7"
+      "rule_count": 26572,
+      "rules_sha256": "1aca5122d2e11457af4da2d1bd28e8dd2043fef389d79d8871d6e394941cfbec"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26571,
-      "rules_sha256": "a77f2dffb287af08fd62188532961a36a8a4018de3e76df78c174e63fdcf09b7"
+      "rule_count": 26572,
+      "rules_sha256": "1aca5122d2e11457af4da2d1bd28e8dd2043fef389d79d8871d6e394941cfbec"
     },
     "Scholar": {
       "behavior": "domain",
@@ -5257,5 +5257,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "2dade463bf9f9bf1da0cc1dc90c3a5c07f6d532e"
+  "source_commit": "7ea2a927a3b7123fdeb148b75d3bfcefac1e2829"
 }
