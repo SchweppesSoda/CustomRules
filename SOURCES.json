@@ -1,12 +1,12 @@
 {
   "sources": [
     {
-      "sha256": "811ec48a3302841daf87683f8299e9eae2205cd8b67f3c436d81c81de3ee869d",
-      "size": "3520",
+      "sha256": "28e7b04def2ed1c2b40cd0c8d4f24e01ddf85640a39c6d4689b1dd6eec9e8054",
+      "size": "202532",
       "url": "https://api.github.com/repos/MetaCubeX/meta-rules-dat/commits/meta"
     },
     {
-      "sha256": "aac3f2001ca5625c6962a1df388fcfaf5c5e30c881b03d0f932fe1356f81ab02",
+      "sha256": "fe8331ce304fd3a118b168e9b7341fce7be8a7105820633d4478e938582782e1",
       "size": "425",
       "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/ip/Proxy.txt"
     },
@@ -1071,8 +1071,8 @@
       "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Special.list"
     },
     {
-      "sha256": "b87b4fb355830db3919765f9046c81e4957f56db57acc3776b79eb0412a2effc",
-      "size": "1928780",
+      "sha256": "aa4b9c82c60a23903f67909497ea205acc096a2aa519d903540719fbb4529871",
+      "size": "1927516",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light.txt"
     },
     {
