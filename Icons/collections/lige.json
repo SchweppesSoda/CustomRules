@@ -1,5 +1,5 @@
 {
-  "description": "图标更新请关注TG频道：@ligeicon ，您当前版本日期为261123\nMirrored by SchweppesSoda/CustomRules. Source: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json",
+  "description": "图标更新请关注TG频道：@ligeicon ，您当前版本日期为261128\nMirrored by SchweppesSoda/CustomRules. Source: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json",
   "icons": [
     {
       "name": "lige",
@@ -2146,6 +2146,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/54/54fe59c5a8bcc7f7ad3b7d04c54be06da8e5cef67636c0ac2cfa1540fb9de543.png"
     },
     {
+      "name": "Raksmart",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/06/06ba5772314663d2ac320cd8254bc42fe77b7c30f2a4d206a7a2d263b86233f6.png"
+    },
+    {
       "name": "reddit(1)",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/6d/6d1859f651e30197f9e3930496f7aea60ccd0764e9761bcca301b18666aa6163.png"
     },
@@ -3650,6 +3654,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/a2/a2792f073b0231df81b76a125d9a0d334ddd235ece0e4ca4fe16a2e4c77f2bed.png"
     },
     {
+      "name": "qihaoxingqiu",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/58/58c6ad8f4be00ed2a537cc5884dcf0092d9e16bae81a2bdf46d661a4cad4e297.png"
+    },
+    {
       "name": "qingfengyun",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/5e/5e4f9532846ffdd8df624261f9c53d0ba3d65e6c8639c10463d3b0645feb1891.png"
     },
@@ -3802,6 +3810,10 @@
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/3a/3a90a27e18ba47c1da011496c211e54053383e3aa3e02e8191df25c16dbe2f8d.png"
     },
     {
+      "name": "SparkCloud",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/2f/2f4057b80c78c29a298e40348128d6130dd76de76bfd17489d5353f7ba21b369.png"
+    },
+    {
       "name": "speedcatc(1)",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/2e/2e5bc8dafbd11677dd9ddb04d88568d289cb11a8a9114791a5f9734a5cae86f5.png"
     },
@@ -3940,6 +3952,10 @@
     {
       "name": "v2paw",
       "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/f2/f25fb88a1f73ecd8c19a15a49fad2eaa17a6ed0e9d365508ba7d182e8e06ac52.png"
+    },
+    {
+      "name": "valtrogen",
+      "url": "https://raw.githubusercontent.com/SchweppesSoda/CustomRules/master/Icons/library/d2/d2a3f5493e5f095c4fb203ec2d22227972a997251b82198c857ad5092a1bbe17.png"
     },
     {
       "name": "Vikinglinks(1)",
