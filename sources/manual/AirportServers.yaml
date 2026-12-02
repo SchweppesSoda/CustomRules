@@ -9,7 +9,7 @@ payload:
   # BEGIN AUTO-GENERATED PROVIDER DOMAINS
   # Generated from Mihomo proxies[].server; node names, ports, and credentials are omitted.
   # > MESL
-  - DOMAIN-SUFFIX,911-gt2-rs.com
+  - DOMAIN-SUFFIX,911-gt3-rs.com
   # > BitzNet
   - DOMAIN-SUFFIX,bnsepserv.com
   # > SNTP
@@ -19,6 +19,7 @@ payload:
   # > Flower
   - DOMAIN-SUFFIX,aws-agent.net
   # > LiangXin
+  - DOMAIN-SUFFIX,7770006.xyz
   - DOMAIN-SUFFIX,7770008.xyz
   - DOMAIN-SUFFIX,777078.xyz
   - DOMAIN-SUFFIX,lxyun.xyz
