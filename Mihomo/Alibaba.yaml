@@ -35,6 +35,7 @@ payload:
   - +.alibabacloud.com.my
   - +.alibabacloud.com.sg
   - +.alibabacloud.com.tw
+  - +.alibabacloudsso.com
   - +.alibabacorp.com
   - +.alibabadesign.com
   - +.alibabadns.com
