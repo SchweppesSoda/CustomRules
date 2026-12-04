@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 80929,
-      "rules_sha256": "7019955580f6554da550514ba1403c4d2badc93d43dee332ea2f3a4979ac8cfd"
+      "rule_count": 80875,
+      "rules_sha256": "636ff031b4293924e169f7c6c1fcade1ac9a4bd928c2469ac275f9f2ca31d623"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26707,
-      "rules_sha256": "591ebffd3efe6949f0c832942f76b6ea3d7aca0b3fafa698f8baac1f24565c81"
+      "rule_count": 26710,
+      "rules_sha256": "0dd46e56a9410a91f98e58fe95983bd5f72f1e06ea048882232bf9a8d0f588c6"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4084,8 +4084,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 5534,
-      "rules_sha256": "7a276fd1dec30e7cbd6ba0f169f22b68c3cc0886d8650fa70967c94a3e5ee9b3"
+      "rule_count": 5557,
+      "rules_sha256": "ce52dfa2c062130f46ccccbdc7112032bb0b8bbc90ed7c9dbffeb49ebfebc36c"
     },
     "GitHub": {
       "behavior": "domain",
@@ -4205,8 +4205,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 9735,
-      "rules_sha256": "f6a846a7c9ef38bd8c3191a12c9b7d8a2b54a3c5be22c1a16a5406b026aa18d3"
+      "rule_count": 5402,
+      "rules_sha256": "ffb3772a6dee81f958f6a0d566aa0efd66a609410940b87511f539cbac1a3c1b"
     },
     "IP/Claude": {
       "behavior": "ipcidr",
@@ -4227,8 +4227,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 6915,
-      "rules_sha256": "e4086ebe40817e9cabb7cc65057c66c9e0c80aed1b99c117b30e61e089f9029f"
+      "rule_count": 6788,
+      "rules_sha256": "493f5e72f83b5d9990ba46dad27be994d708b7b8388ff76b66c96375d4392a35"
     },
     "IP/GoogleFCM": {
       "behavior": "ipcidr",
@@ -4272,8 +4272,8 @@
       ],
       "ip_selection": "reports/IP/Proxy-selection.json",
       "mrs_behavior": "ipcidr",
-      "rule_count": 8410,
-      "rules_sha256": "8aed35df24230b74122f2acaaed484f5fc566e19b149a6240ef145478f98324a"
+      "rule_count": 8287,
+      "rules_sha256": "0ff39cd426f2b1d4900893b337b0bd0652a4f0ce1d7aa25c5bbe31269a953b88"
     },
     "IP/Telegram": {
       "behavior": "ipcidr",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26607,
-      "rules_sha256": "0ec3491064bf82aaaa5954db861ae03572b6f06197b29b9c1f7755a3ab1f74f4"
+      "rule_count": 26610,
+      "rules_sha256": "dc46172a20f58843508407028c63defa00df352b737e919cd53f6ef5739971c0"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26573,
-      "rules_sha256": "a1883705576e04de4b7d237ffb0d6889b6313ede172bf9b1989a68171804debc"
+      "rule_count": 26576,
+      "rules_sha256": "f4b750c2db2339f7e34e1ee8fd4663dc25879474f67afdd3d79aeec1ff482806"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26573,
-      "rules_sha256": "a1883705576e04de4b7d237ffb0d6889b6313ede172bf9b1989a68171804debc"
+      "rule_count": 26576,
+      "rules_sha256": "f4b750c2db2339f7e34e1ee8fd4663dc25879474f67afdd3d79aeec1ff482806"
     },
     "Scholar": {
       "behavior": "domain",
@@ -5257,5 +5257,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "9a63056ae13a8f130cb285b98d5746d63abb0758"
+  "source_commit": "6615d95a348aeb75cff84c38cee8f9d9bdc93456"
 }
