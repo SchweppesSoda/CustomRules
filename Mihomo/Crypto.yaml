@@ -89,7 +89,9 @@ payload:
   - +.bybit.cloud
   - +.bybit.com
   - +.bybit.eu
+  - +.bybit.kz
   - +.bybit.nl
+  - +.bybit.org
   - +.bybitglobal.com
   - +.bycbe.com
   - +.bycsi.com
@@ -109,6 +111,8 @@ payload:
   - +.deribit.com
   - +.ether.fi
   - +.exodus.com
+  - +.ffbbbdc6d3c353211fe2ba39c9f744cd.com
+  - +.ffe390afd658c19dcbf707e0597b846d.de
   - +.fiat24.com
   - +.gate.com
   - +.gate.io
@@ -194,6 +198,7 @@ payload:
   - +.whitebit.com
   - +.wirex.com
   - +.wirexapp.com
+  - +.wsot2022.com
   - +.xapo.com
   - +.xfers.com
   - +.xlayer.tech

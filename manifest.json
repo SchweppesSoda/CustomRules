@@ -2058,7 +2058,7 @@
         "name": "Bybit",
         "region": null,
         "required": true,
-        "rule_count": 18
+        "rule_count": 23
       },
       {
         "id": "bitget",
@@ -2660,8 +2660,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 231,
-      "rules_sha256": "ce7ac3396a3aaa0b5a06245b5b3148e266a6e9736a150e62bcdcc715211f397f"
+      "rule_count": 235,
+      "rules_sha256": "d334d41f839276e5d354d542e3b2f4379ddf8f906811d95e01078431b911ca79"
     },
     "AICN": {
       "behavior": "domain",
@@ -2682,8 +2682,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 226,
-      "rules_sha256": "5a29460051aadaac76b0d210203853c5a5b1a3861695e6476b8f7b316773fef9"
+      "rule_count": 230,
+      "rules_sha256": "6d2aee89d15d7fc5f3c86eb5f8aab62ef30da6274307b58b52c4ec4ea0596350"
     },
     "AbemaTV": {
       "behavior": "domain",
@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 87880,
-      "rules_sha256": "ac7d7afdade82a3faca0482c4b2c0c13038dc74ecd2d38c946b4430b44c02f16"
+      "rule_count": 104318,
+      "rules_sha256": "77a6742292e8a2e14747525ce2d9e2dfdfca4f52eec648dd6681645d8a6623eb"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3659,8 +3659,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 28,
-      "rules_sha256": "cb8e321da2ef0beab9ff16087bdd82bbc7390bc3bb86bdcbe49e79502c0f5a8a"
+      "rule_count": 32,
+      "rules_sha256": "788ee65e5861f2adc2254ff6c2b1ffb2f286b2bd433b85d7b627e2c4668fb2e2"
     },
     "Classical/PBS": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26713,
-      "rules_sha256": "199a1210293e7ae4a79d79d2fa0472ca6e943eef3c7fd3e9007f1462da021e12"
+      "rule_count": 26715,
+      "rules_sha256": "3fb5949ce4f7c78adfe61b971e1f089246012c96f9d9f6e92e61cb028db760c9"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -3941,8 +3941,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 200,
-      "rules_sha256": "6da2c7431f3b11ed083d799a3f4961df7a778496550fe84d122bf4b5387402ac"
+      "rule_count": 205,
+      "rules_sha256": "b9065670def1fc35fb690f0eda2112363592b42abee538a42d39869cfa2e1b35"
     },
     "DAZN": {
       "behavior": "domain",
@@ -4610,8 +4610,8 @@
         "part": "non_ip",
         "source": "Classical/OpenAI"
       },
-      "rule_count": 25,
-      "rules_sha256": "d89ebb75a37b3a432b3bace8144b53a1e59b9d6b76cd89be3faca28d1b51c602"
+      "rule_count": 29,
+      "rules_sha256": "e0c372e0b5da6f9c42f246351cac2c886d0859b796bbc51a307e415a05b8eedf"
     },
     "NonIP/Classical/Proxy": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26613,
-      "rules_sha256": "6a89e8f14dd632cc116c2a387b3248ea5df4573a4674caa72e61ac92f4396d23"
+      "rule_count": 26615,
+      "rules_sha256": "f63e4985343f1118c39f0a55e8aba92f9757a43a9944691fc0ece456b81980e7"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -4749,8 +4749,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 24,
-      "rules_sha256": "1f67c8cbe21979245bb51efbc7cdd6141aaea816d91c09ba96fabe056297b45f"
+      "rule_count": 28,
+      "rules_sha256": "f93b5cc4551eaac3418f3e1bacdcd30aa1ca619e8d2623b4a99124422384a238"
     },
     "PBS": {
       "behavior": "domain",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26579,
-      "rules_sha256": "f2366972319a998ddd794e868de31103a712132a99ce12d340c4640e9098f80e"
+      "rule_count": 26581,
+      "rules_sha256": "dd3ad0b4c9a16d1438eafcc25da24ee22de183d78647a36f6f25586f4247341f"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26579,
-      "rules_sha256": "f2366972319a998ddd794e868de31103a712132a99ce12d340c4640e9098f80e"
+      "rule_count": 26581,
+      "rules_sha256": "dd3ad0b4c9a16d1438eafcc25da24ee22de183d78647a36f6f25586f4247341f"
     },
     "Scholar": {
       "behavior": "domain",

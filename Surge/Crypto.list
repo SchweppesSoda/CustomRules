@@ -88,7 +88,9 @@ DOMAIN-SUFFIX,bybit.biz
 DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.eu
+DOMAIN-SUFFIX,bybit.kz
 DOMAIN-SUFFIX,bybit.nl
+DOMAIN-SUFFIX,bybit.org
 DOMAIN-SUFFIX,bybitglobal.com
 DOMAIN-SUFFIX,bycbe.com
 DOMAIN-SUFFIX,bycsi.com
@@ -108,6 +110,8 @@ DOMAIN-SUFFIX,crypto.com
 DOMAIN-SUFFIX,deribit.com
 DOMAIN-SUFFIX,ether.fi
 DOMAIN-SUFFIX,exodus.com
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de
 DOMAIN-SUFFIX,fiat24.com
 DOMAIN-SUFFIX,gate.com
 DOMAIN-SUFFIX,gate.io
@@ -193,6 +197,7 @@ DOMAIN-SUFFIX,uphold.com
 DOMAIN-SUFFIX,whitebit.com
 DOMAIN-SUFFIX,wirex.com
 DOMAIN-SUFFIX,wirexapp.com
+DOMAIN-SUFFIX,wsot2022.com
 DOMAIN-SUFFIX,xapo.com
 DOMAIN-SUFFIX,xfers.com
 DOMAIN-SUFFIX,xlayer.tech
