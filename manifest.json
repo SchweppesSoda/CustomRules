@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 104318,
-      "rules_sha256": "77a6742292e8a2e14747525ce2d9e2dfdfca4f52eec648dd6681645d8a6623eb"
+      "rule_count": 95401,
+      "rules_sha256": "d5ca8f36969f6b89c6aa4aaf9b404d5bd7fee275f23cbe2dc5ecf08fb60f1142"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26715,
-      "rules_sha256": "3fb5949ce4f7c78adfe61b971e1f089246012c96f9d9f6e92e61cb028db760c9"
+      "rule_count": 26721,
+      "rules_sha256": "2688ab2f4995cc0e98259a2ce7a874e666c2ed3faca2b120d01d634b5842fb60"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26615,
-      "rules_sha256": "f63e4985343f1118c39f0a55e8aba92f9757a43a9944691fc0ece456b81980e7"
+      "rule_count": 26621,
+      "rules_sha256": "1f2e5b3f385a3993043aa1f3da40cf808ac3bdc917f698b73a962ba726016eaa"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26581,
-      "rules_sha256": "dd3ad0b4c9a16d1438eafcc25da24ee22de183d78647a36f6f25586f4247341f"
+      "rule_count": 26587,
+      "rules_sha256": "b554bb3059579adb056c1a7753b29ab596dc73314976a3dd7f484e501ad32726"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26581,
-      "rules_sha256": "dd3ad0b4c9a16d1438eafcc25da24ee22de183d78647a36f6f25586f4247341f"
+      "rule_count": 26587,
+      "rules_sha256": "b554bb3059579adb056c1a7753b29ab596dc73314976a3dd7f484e501ad32726"
     },
     "Scholar": {
       "behavior": "domain",
