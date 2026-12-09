@@ -7,4 +7,4 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AdBlockLite | 95401 | 65206 | 2168 | 32363 | 77 | 31.7% | 36.2% | shrank by 31.7%; changed by 36.2% |
+| AdBlockLite | 65206 | 88421 | 23634 | 419 | 135 | 0.0% | 36.9% | changed by 36.9% |
