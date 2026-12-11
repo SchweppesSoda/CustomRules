@@ -1,0 +1,8 @@
+.build/
+.tmp/
+__pycache__/
+*.pyc
+
+# Local build/check output and visual previews; shared .codex config stays visible.
+/.codex/visualizations/
+/.codex/show-me-*.html

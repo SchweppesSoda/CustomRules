@@ -1,0 +1,16 @@
+# Optional Datadog telemetry routing for Claude.
+# Applying this set also routes other applications using these services.
+# Datadog: https://docs.datadoghq.com/real_user_monitoring/guide/proxy-rum-data/
+# Browser intake hosts are separate registered domains, not datadoghq.com
+# subdomains. Match the family, including regional and quota subdomains.
+# This is routing coverage, not evidence that telemetry causes region errors.
+payload:
+  # Optional Datadog telemetry: traditional hosts and browser intake families.
+  - DOMAIN-SUFFIX,datadoghq.com
+  - DOMAIN-SUFFIX,datadoghq.eu
+  - DOMAIN-SUFFIX,browser-intake-datadoghq.com
+  - DOMAIN-SUFFIX,browser-intake-datadoghq.eu
+  - DOMAIN-WILDCARD,browser-intake-*-datadoghq.com
+  - DOMAIN-WILDCARD,*.browser-intake-*-datadoghq.com
+  - DOMAIN-WILDCARD,browser-intake-*-datadoghq.eu
+  - DOMAIN-WILDCARD,*.browser-intake-*-datadoghq.eu

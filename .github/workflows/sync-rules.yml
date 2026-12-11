@@ -1,0 +1,164 @@
+name: Auto Build Rules
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'sources/**'
+      - 'scripts/build_rules.py'
+      - 'scripts/build_evidence.py'
+      - 'scripts/verify_build.py'
+      - 'scripts/verify_consumers.py'
+      - 'scripts/publish_build.py'
+      - 'tests/**'
+      - '.github/workflows/sync-rules.yml'
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Record checked out source
+        id: source
+        shell: bash
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6
+        with:
+          python-version: '3.12'
+
+      - name: Run builder unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Install pinned Mihomo compiler
+        id: mihomo
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import tomllib
+          from pathlib import Path
+          tool = tomllib.loads(Path("sources/toolchain.toml").read_text())["mihomo"]
+          print(f"version={tool['version']}")
+          print(f"url={tool['linux_amd64']['url']}")
+          print(f"sha256={tool['linux_amd64']['sha256']}")
+          PY
+          curl --fail --location --retry 3 \
+            --output "$RUNNER_TEMP/mihomo.gz" \
+            "$(python -c 'import tomllib; print(tomllib.load(open("sources/toolchain.toml","rb"))["mihomo"]["linux_amd64"]["url"])')"
+          echo "$(python -c 'import tomllib; print(tomllib.load(open("sources/toolchain.toml","rb"))["mihomo"]["linux_amd64"]["sha256"])')  $RUNNER_TEMP/mihomo.gz" |
+            sha256sum --check -
+          gzip --decompress --stdout "$RUNNER_TEMP/mihomo.gz" > "$RUNNER_TEMP/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo"
+          "$RUNNER_TEMP/mihomo" -v
+
+      - name: Prepare auto-build worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin auto-build:auto-build
+          git worktree add "$RUNNER_TEMP/auto-build" auto-build
+
+      # Includes China inheritance and source-local Egern NonIP/Address partitions.
+      # The fresh snapshot includes every required overseas/ads classifier;
+      # selection and exact partition conservation are publication gates.
+      - name: Build and verify twice including China and Egern partitions
+        id: build
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+          CUSTOMRULES_SNAPSHOT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/build_rules.py \
+            --output "$RUNNER_TEMP/build-a" \
+            --source-cache "$RUNNER_TEMP/source-snapshot" \
+            --baseline "$RUNNER_TEMP/auto-build" \
+            --mihomo "$RUNNER_TEMP/mihomo" \
+            --source-commit "$SOURCE_COMMIT"
+          python scripts/verify_build.py \
+            --output "$RUNNER_TEMP/build-a" \
+            --mihomo "$RUNNER_TEMP/mihomo"
+          python scripts/build_rules.py \
+            --output "$RUNNER_TEMP/build-b" \
+            --source-cache "$RUNNER_TEMP/source-snapshot" --offline \
+            --baseline "$RUNNER_TEMP/auto-build" \
+            --mihomo "$RUNNER_TEMP/mihomo" \
+            --source-commit "$SOURCE_COMMIT"
+          diff --recursive --brief "$RUNNER_TEMP/build-a" "$RUNNER_TEMP/build-b"
+
+      - name: Summarize rule changes
+        if: always() && steps.build.outcome != 'skipped' && steps.build.outcome != ''
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/build-a/reports/Rule-Changes.md" ]]; then
+            cat "$RUNNER_TEMP/build-a/reports/Rule-Changes.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Preserve bounded public build evidence
+        if: always() && steps.build.outcome != 'skipped' && steps.build.outcome != ''
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          git cat-file -e "${SOURCE_COMMIT}^{commit}"
+          baseline_commit="$(git -C "$RUNNER_TEMP/auto-build" rev-parse HEAD)"
+          python scripts/build_evidence.py capture \
+            --source . --cache "$RUNNER_TEMP/source-snapshot" \
+            --baseline "$RUNNER_TEMP/auto-build" --candidate "$RUNNER_TEMP/build-a" \
+            --compiler "$RUNNER_TEMP/mihomo" \
+            --source-commit "$SOURCE_COMMIT" --baseline-commit "$baseline_commit" \
+            --outcome "$BUILD_OUTCOME" --destination "$RUNNER_TEMP/build-evidence"
+          python scripts/build_evidence.py verify "$RUNNER_TEMP/build-evidence"
+
+      - name: Upload public input evidence
+        if: always() && steps.build.outcome != 'skipped' && steps.build.outcome != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: public-build-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-evidence/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Publish changed artifacts
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          set -euo pipefail
+          python scripts/publish_build.py \
+            --build "$RUNNER_TEMP/build-a" \
+            --publish "$RUNNER_TEMP/auto-build"
+          python scripts/verify_build.py \
+            --output "$RUNNER_TEMP/auto-build" \
+            --mihomo "$RUNNER_TEMP/mihomo"
+          git -C "$RUNNER_TEMP/auto-build" config user.name "github-actions[bot]"
+          git -C "$RUNNER_TEMP/auto-build" config user.email "github-actions[bot]@users.noreply.github.com"
+          git -C "$RUNNER_TEMP/auto-build" add --all
+          if git -C "$RUNNER_TEMP/auto-build" diff --cached --quiet; then
+            echo "No generated changes"
+            exit 0
+          fi
+          git -C "$RUNNER_TEMP/auto-build" commit \
+            -m "chore(auto-build): publish rules from ${SOURCE_COMMIT::12}"
+          git -C "$RUNNER_TEMP/auto-build" push origin auto-build

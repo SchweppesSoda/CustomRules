@@ -1,0 +1,31 @@
+payload:
+  # > Airport Node Servers
+  # Source: private ProxyConfig automation; provider URLs and credentials are never published here.
+  # Scope: commercial airport providers from the main config. Self-hosted/landing providers are intentionally excluded.
+
+  # Only the lines between these exact markers may be replaced by private
+  # provider-sync automation. Keep manually protected entries below the end
+  # marker so a missing subscription cannot remove them.
+  # BEGIN AUTO-GENERATED PROVIDER DOMAINS
+  # Generated from Mihomo proxies[].server; node names, ports, and credentials are omitted.
+  # > MESL
+  - DOMAIN-SUFFIX,911-gt3-rs.com
+  # > BitzNet
+  - DOMAIN-SUFFIX,bnsepserv.com
+  # > SNTP
+  - DOMAIN-SUFFIX,presntp.uk
+  # > LinkCube
+  - DOMAIN-SUFFIX,linkcubecloud.dev
+  # > Flower
+  - DOMAIN-SUFFIX,aws-agent.net
+  # > LiangXin
+  - DOMAIN-SUFFIX,7770006.xyz
+  - DOMAIN-SUFFIX,7770008.xyz
+  - DOMAIN-SUFFIX,777078.xyz
+  - DOMAIN-SUFFIX,lxyun.xyz
+  # END AUTO-GENERATED PROVIDER DOMAINS
+
+  # > OixCloud (manual protected; keep outside the auto-generated block)
+  # - DOMAIN-SUFFIX,cloud-nodes.com
+  - DOMAIN-SUFFIX,07c06051-81fd-4aa4-a94e-a0860315df8f.org
+  - DOMAIN-SUFFIX,22b74943-12ad-47f4-b705-f2defb6ffea0.org
