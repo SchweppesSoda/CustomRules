@@ -7,8 +7,10 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AdBlockLite | 90538 | 90846 | 834 | 526 | 17 | 0.0% | 1.5% | - |
-| Classical/Proxy | 26723 | 26724 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| NonIP/Classical/Proxy | 26623 | 26624 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| Proxy | 26589 | 26590 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| ProxyGlobal | 26589 | 26590 | 1 | 0 | 0 | 0.0% | 0.0% | - |
+| AI | 237 | 245 | 8 | 0 | 0 | 0.0% | 3.4% | - |
+| AIGlobal | 232 | 240 | 8 | 0 | 0 | 0.0% | 3.4% | - |
+| AdBlockLite | 90846 | 91026 | 543 | 363 | 5 | 0.0% | 1.0% | - |
+| Classical/Gemini | 53 | 60 | 7 | 0 | 0 | 0.0% | 13.2% | - |
+| Classical/Special | 121 | 125 | 4 | 0 | 0 | 0.0% | 3.3% | - |
+| Gemini | 50 | 57 | 7 | 0 | 0 | 0.0% | 14.0% | - |
+| IP/China | 5424 | 5431 | 10 | 3 | 0 | 0.0% | 0.2% | - |

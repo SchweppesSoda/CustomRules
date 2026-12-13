@@ -2660,8 +2660,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 237,
-      "rules_sha256": "b1aa3635096f514c4c5a4f876ba2b97e29fb80fb58fb332dd78881f4bb9a6634"
+      "rule_count": 245,
+      "rules_sha256": "ce7b091f78077db87884be84fb3656e70fd9405c524ba75da39115e03181a38e"
     },
     "AICN": {
       "behavior": "domain",
@@ -2682,8 +2682,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 232,
-      "rules_sha256": "eed6ded2846428949958286f02c73dcf6423b8f9cf2872134dd5428e258e20c7"
+      "rule_count": 240,
+      "rules_sha256": "f86e1934151518d534b15754dc21824fe40c37cabb0cdcb10ffe5ec6ba5ca775"
     },
     "AbemaTV": {
       "behavior": "domain",
@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 90846,
-      "rules_sha256": "6d8e35ac9945e0b30eb1ea28c8b550093b9bb1bca28a5c200fa22a5bcab0a61b"
+      "rule_count": 91026,
+      "rules_sha256": "91d361b035d64a7b6f9d48af776e4ffab58aaeb43164cbc42be558e6f10a7dc8"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3496,8 +3496,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 53,
-      "rules_sha256": "af27054e19332630b2aa694c8396cb22d4c722a46a5afb8e65ffcd70445f15f1"
+      "rule_count": 60,
+      "rules_sha256": "36d07e835e8fbe8251cb6d176ee4ef20a12c3291ccc37bb14328d5b060b9b5b2"
     },
     "Classical/GitHub": {
       "behavior": "classical",
@@ -3753,8 +3753,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 121,
-      "rules_sha256": "52ec30596eb344a8b3890a738b4ec7774173cc8f561f715c67154645b59b4ba3"
+      "rule_count": 125,
+      "rules_sha256": "2518037fc6fbc7e297e8fd50ff3c01fc8197b4dc1108dd509fcc83a583b3e2d5"
     },
     "Classical/Speedtest": {
       "behavior": "classical",
@@ -4062,8 +4062,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 50,
-      "rules_sha256": "3f453dc9fd301e6ffc15bb6f74be97b543996ab7619ae020e29d2faa90f6ebda"
+      "rule_count": 57,
+      "rules_sha256": "92db9c526ebf0d44c773bfdd2d1f92bedc42f2252a6d0cb10ea7d0a63404b146"
     },
     "GeminiSupplement": {
       "behavior": "classical",
@@ -4205,8 +4205,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 5424,
-      "rules_sha256": "8da1716a2aff72e3cba4741f0e3058f2798ec7d466c9915007bc190b9dda73bb"
+      "rule_count": 5431,
+      "rules_sha256": "e31614c90160dea3259894cdb0f8d7da5770b495ff17a8f16d91ed6c288fc60b"
     },
     "IP/Claude": {
       "behavior": "ipcidr",
