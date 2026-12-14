@@ -6,10 +6,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 13 Dec 2026 07:43 UTC
-# Version: 2026.1213.0743.23
+# Last modified: 14 Dec 2026 03:01 UTC
+# Version: 2026.1214.0301.47
 # Syntax: Domains Wildcard (without subdomains)
-# Number of entries: 91034
+# Number of entries: 91018
 #
 *.telemetry.001-studio.com
 *.ad.001zb.com
@@ -21,6 +21,8 @@
 *.03e7fbp.03e7fb2bb603196d16d1922f57ffb94bb98c2d50.com
 *.066711p.066711fc9394370f20e8b18dd3ad8ac35bbb9697.com
 *.repo.075a3e36a0a52dcbc568c05788e8a713.biz
+*.0.07c225f3.online
+*.9.07c225f3.online
 *.0942b5p.0942b5a707ef15f34ab35d715dcb2a66f5598c16.com
 *.897c4cd046b8467524281c9d5d4cb94d.0dc5127bd3b3bc23fd0c57e8375f595f.de
 *.matomo.0x0f.sk
@@ -1282,7 +1284,6 @@
 *.analystic.365av.net
 *.adssettings.365scores.com
 *.bettingads.365scores.com
-*.bfa880f893.36756d7079.com
 *.ad.2ocx.60.37.cn
 *.analytics.370ke.com
 *.api.37348c5b946467daf024dd617616d6ed968023b3.com
@@ -1789,7 +1790,6 @@
 *.bot.cdn.adeo.cloud
 *.pixel.optimeeze.data.adeo.cloud
 *.tracking.optimeeze.data.adeo.cloud
-*.raven.adeptmind.ai
 *.analytics.aderserve.com
 *.stats.adfc.de
 *.analytics.adfera.de
@@ -14543,7 +14543,6 @@
 *.pwct.pravda.com.ua
 *.tr.price.com.hk
 *.metrics.priceline.com.au
-*.analytics.uat.proadvisor.com.au
 *.analytics.procempa.com.br
 *.analytics.productreview.com.au
 *.otel.qeevo.com.br
@@ -15806,6 +15805,7 @@
 *.agent-telemetry.charter-prod.hosted.cujo.io
 *.sgtm.cultbeauty.com
 *.smetrics.cultura.com
+*.trk.cultura.com
 *.matomo.cloud.culture.fr
 *.analytics.cultureamp.com
 *.analytics.culturearchive.net
@@ -18239,6 +18239,7 @@
 *.analytics.eppika.com
 *.sgtm.epplejeck.de
 *.matomo.epppd.fr
+*.stats.eprice.fi
 *.webanalytics.eprimo.de
 *.statistik.epserver.at
 *.epidm.epsilon.com
@@ -32184,6 +32185,7 @@
 *.sst.printabout.it
 *.sst.printabout.nl
 *.log.printboxteam.com
+*.sstrk.printemps.com
 *.analytics.printfoursouls.com
 *.analytics.printful.com
 *.gtmss.printler.com
@@ -43269,7 +43271,6 @@
 *.071073.com
 *.07138.net
 *.07353.com
-*.07c225f3.online
 *.07e3965bbd.com
 *.07sketches.com
 *.08082c0ad5.com
@@ -44334,6 +44335,7 @@
 *.365jars.com
 *.365news.biz
 *.365rebo.com
+*.36756d7079.com
 *.3692022.com
 *.36ynxfq51xpkmc.cfd
 *.375bixi.com
@@ -44487,7 +44489,6 @@
 *.4151.biz
 *.4151.tv
 *.4171ea7508.com
-*.41y6xq3e4i.com
 *.41yrolo837ewwb72un48.cfd
 *.420cf751fb.com
 *.420reap.com
@@ -45044,7 +45045,6 @@
 *.78111.com
 *.7846kugkrc425475gli7zkkpe.cfd
 *.78587924.xyz
-*.78796.vip
 *.7898a9d175.com
 *.78bk5iji.de
 *.78u8zko7zy1zhhcxpbbuxl.cfd
@@ -45083,7 +45083,6 @@
 *.7klc3u75r.com
 *.7kprtners.com
 *.7kqn7qz4g4.com
-*.7kyqz7yew.com
 *.7lavkpncj.com
 *.7li0ohd.com
 *.7lyonline.com
@@ -45800,7 +45799,6 @@
 *.accustomedmonth.com
 *.accustomedpronounced.com
 *.accustomedspoonscarf.com
-*.accustomjumper.com
 *.acdphtbdzzuhu.space
 *.ace-adserver.com
 *.ace1mg.cloud
@@ -46228,6 +46226,7 @@
 *.adeprimo.se
 *.adeptdoorstep.com
 *.adeptgripthreshold.com
+*.adeptmind.ai
 *.adeqmedia.com
 *.adespresso.com
 *.adetracking.com
@@ -46859,6 +46858,7 @@
 *.adsettings.com
 *.adsexo.com
 *.adseye.com
+*.adsfac.eu
 *.adsfac.net
 *.adsfall.com
 *.adsfast.com
@@ -47749,7 +47749,6 @@
 *.ahfif.org
 *.ahfzarmewfrwz.space
 *.ahgrlvcedusvr.site
-*.ahhptiosx.in
 *.ahimsaslatrate.com
 *.ahingenieriasa.com
 *.ahiwvmjktstlw.site
@@ -47766,7 +47765,6 @@
 *.ahov1.top
 *.ahp-management.com
 *.ahsgkxnrvys.com
-*.ahskummakjt.com
 *.ahsolqaw.in
 *.ahtcwbfctgvnk.site
 *.ahtxpxfxjv.com
@@ -48499,6 +48497,7 @@
 *.ambiguousjaguarimpertinence.com
 *.ambitbio.com
 *.ambitionbookingslick.com
+*.ambitious-flight.pro
 *.ambitioussupreme.com
 *.amblerpisky.cfd
 *.ambolicrighto.com
@@ -48678,7 +48677,6 @@
 *.analyticsq1.com
 *.analyticssystems.net
 *.analyticworks.ca
-*.analytik.xyz
 *.analyzecorona.com
 *.analyzetrace.com
 *.anamacedared.com
@@ -49121,6 +49119,7 @@
 *.appimmobilier.com
 *.appjiagu.com
 *.appkee.cz
+*.apple13.tattoo
 *.applesarmy.com
 *.applesometimes.com
 *.applestoreparis.fr
@@ -50619,7 +50618,6 @@
 *.barwinunvote.com
 *.basaltshelldog.com
 *.basculegybed.com
-*.base.shop
 *.baseballoutlet.pl
 *.baseearsh.com
 *.basemedia.me
@@ -51876,6 +51874,7 @@
 *.blubberspoiled.com
 *.bludgeentraps.com
 *.bludomain7.net
+*.blue-lake.pro
 *.blue-ribbonmacadamizeprovide.com
 *.blueadvertise.com
 *.blueaff.com
@@ -53700,7 +53699,6 @@
 *.catarrhparly.cfd
 *.catawbacalling.com
 *.catchedegyptcoccyx.cyou
-*.catchingupwithkate.com
 *.catchvideo.net
 *.catcut.net
 *.caterlearnt.qpon
@@ -54798,6 +54796,7 @@
 *.clerumzanana.rest
 *.clerusotiose.click
 *.cletkgeeyjqsu.space
+*.clever-black.pro
 *.cleverads.vn
 *.cleverbasin.com
 *.cleverdonut.biz
@@ -57414,7 +57413,6 @@
 *.defusednawabs.com
 *.defygravity.com
 *.degasssnibellore.cfd
-*.degavxiubxyya.com
 *.degermmimosa.com
 *.degeronium.com
 *.degreeenvy.com
@@ -58025,7 +58023,6 @@
 *.disdarrummers.shop
 *.disembroildisembroildissipatespots.com
 *.disguisestoughprocured.com
-*.disgusting-lock.pro
 *.dishfulpavetta.com
 *.dishinglucilia.cfd
 *.dishoneststyle.com
@@ -58270,6 +58267,7 @@
 *.doaphatiroage.net
 *.doathair.com
 *.dobbymuggily.com
+*.dobidoist.com
 *.dobra-bramka-sms.pl
 *.dobrezrodla.com
 *.dobrhoovkxoru.website
@@ -58745,7 +58743,6 @@
 *.drwfkzlumcyob.space
 *.drwkodaraalca.online
 *.drwps.com
-*.dry-contact.com
 *.dryazilim.com
 *.drycoaldevovekenai.cfd
 *.dryfoottakins.cyou
@@ -58864,7 +58861,6 @@
 *.dtdjhb.icu
 *.dtdn.cn
 *.dtdsjoevwjldh.online
-*.dtdwizneu.com
 *.dtenteties.com
 *.dtepaxbmu.in
 *.dthfwbykakuby.online
@@ -59142,7 +59138,6 @@
 *.e-planning.net
 *.e-referrer.com
 *.e-serviceparts.info
-*.e-tabs.com
 *.e-taekwang.com
 *.e-traffix.de
 *.e-varnava.ru
@@ -59863,7 +59858,6 @@
 *.ematicsolutions.com
 *.emban.site
 *.embankmentinscriptioneventful.com
-*.embarrassed-bridge.com
 *.embedararao.click
 *.embeddedhelpful.com
 *.embedor.com
@@ -61189,7 +61183,6 @@
 *.fapcandy.com
 *.fapdu.com
 *.fapello.su
-*.far-great.com
 *.farakav.com
 *.farawayinstallation.com
 *.farawayvolume.pro
@@ -61532,7 +61525,6 @@
 *.fflbmjgdjfsgt.site
 *.fflvibejrazhp.online
 *.ffnetbeteeguu.site
-*.ffrwkoaz.com
 *.ffsrxeamzwtsl.website
 *.ffthhjnnrznmu.space
 *.ffuonqdlvkdpm.online
@@ -61767,7 +61759,6 @@
 *.fingeryrumbler.com
 *.finisesarachisexceed.cfd
 *.finiseshacklog.com
-*.finishedcamp.pro
 *.finishedwindscreen.com
 *.finishingrex.com
 *.finishtradeexpo.com
@@ -62862,6 +62853,7 @@
 *.funnycocoa.info
 *.funnyreign.com
 *.funoriskimo.cfd
+*.funpageexchange.com
 *.funsdata.com
 *.funstage.com
 *.funtoonez.com
@@ -64156,7 +64148,6 @@
 *.gloriousdenim.pro
 *.gloriousflooring.com
 *.gloriousoutfieldtrembling.com
-*.glorycomprehensionembroidery.com
 *.glorytabernacleibadan.org
 *.glossaieducation.com
 *.glossalstrums.cfd
@@ -64617,7 +64608,6 @@
 *.grabmayr.at
 *.grabsmpropea.org
 *.grace-asahikawa.net
-*.graceful-original.pro
 *.gracefulbucket.com
 *.gracefulmeadow.biz
 *.gracefulmouse.com
@@ -64814,7 +64804,6 @@
 *.grogood.com
 *.groleegni.net
 *.grookilteepsou.net
-*.groompempou.com
 *.grooveguides.com
 *.groovespacing.com
 *.groovinads.com
@@ -67308,7 +67297,6 @@
 *.igfmarket.com
 *.iggcszxljlchr.website
 *.iggfwsbqonyyw.online
-*.ighogaish.com
 *.igidx20u6.com
 *.iginimhtppjum.website
 *.igkhupjtzyaaa.space
@@ -68036,7 +68024,6 @@
 *.insightexpressai.com
 *.insightgrit.com
 *.insigit.com
-*.insignificantexam.pro
 *.insignificantpotential.com
 *.insistentdevil.com
 *.insitemetrics.com
@@ -69107,7 +69094,6 @@
 *.jfqzv4v3zyv4lp15e4kr7oezhik1by2zpz2.cfd
 *.jfwkzcygtwvhq.space
 *.jfxefv.icu
-*.jfxhyeeljtia.com
 *.jfzcoyulqblry.space
 *.jgaxcxbbdbsuy.space
 *.jgccfzufqpuds.online
@@ -71258,6 +71244,7 @@
 *.lambyreteach.cyou
 *.lame-map.com
 *.lameconnotation.com
+*.lameterabraum.click
 *.lamettafiglikepepped.cyou
 *.lamistapratal.cyou
 *.lammockdanite.com
@@ -74646,7 +74633,6 @@
 *.monexis.co
 *.moneyhay.net
 *.moneyoyo.com
-*.moneyvi.xyz
 *.monfex.com
 *.mongoosemetrics.com
 *.monicaatron.com
@@ -74801,7 +74787,6 @@
 *.movad.net
 *.movcpm.com
 *.movd21.com
-*.moveislar.com
 *.moversa.com
 *.moviads.pl
 *.moviead55.ru
@@ -76430,7 +76415,6 @@
 *.oboroduki.com
 *.obosnovano.su
 *.obqadqmi.in
-*.obqmapjusdty.in
 *.obscenityforearm.com
 *.obscj.com
 *.observare.de
@@ -76912,7 +76896,6 @@
 *.onlinesupaads.com
 *.onlinetopchoice.com
 *.onlinevisa.com
-*.onlinewebstat.com
 *.onlinewebstats.com
 *.only-fans.uk
 *.onlyforyou.app
@@ -77348,7 +77331,6 @@
 *.overgotcaries.com
 *.overhitmontopa.com
 *.overinkgagers.cyou
-*.overjoyedpsychology.pro
 *.overjoytypicbranta.cfd
 *.overloadenjoy.com
 *.overlypenful.rest
@@ -78102,7 +78084,6 @@
 *.pfcfngllppeol.site
 *.pfedhnufaills.site
 *.pferdedeckende.com
-*.pffbvnlvgcxwi.com
 *.pfionline.com
 *.pfiparts.com
 *.pfjvmhoryhvro.online
@@ -79823,6 +79804,7 @@
 *.qilathqmosllt.site
 *.qim0lvk6m.com
 *.qimtek.se
+*.qinero.com
 *.qingniatouzi.com
 *.qiohgfhvntoyz.space
 *.qip.ru
@@ -79946,7 +79928,6 @@
 *.qshiqigownotd.site
 *.qsifmdjtagkcn.site
 *.qsixcaxkudcdk.online
-*.qslbgfkl.com
 *.qsncpqbnathon.site
 *.qsoenebdyphxp.site
 *.qspqdyprlwuep.online
@@ -83879,6 +83860,7 @@
 *.sponsorpro.de
 *.spoolermoy.com
 *.spoolspelage.com
+*.spoonfulzine.com
 *.sportalmk.com
 *.sportoboz.ru
 *.sportolymp.de
@@ -84955,6 +84937,7 @@
 *.tanagerpoppel.rest
 *.tanburcornily.cfd
 *.tanecarbora.cfd
+*.tanetzc.com
 *.tangentskags.cyou
 *.tangingpashas.qpon
 *.tangiritzy.com
@@ -86176,6 +86159,7 @@
 *.tourn.co
 *.tourn.se
 *.tourspicker.com
+*.tousesabbr.cyou
 *.toushibao.com
 *.tousingazotous.qpon
 *.touslescrolar.rest
@@ -87415,7 +87399,6 @@
 *.unnicesheeny.cyou
 *.unnoisyinvoked.com
 *.unoadsrv.com
-*.unobwhijcfzyb.website
 *.unodepurreic.rest
 *.unownedswipes.cyou
 *.unparedananafleecer.cfd
@@ -89277,6 +89260,7 @@
 *.wenoolgo.icu
 *.weoclk.com
 *.wep.wf
+*.weplayer.cc
 *.werbeflut.net
 *.werefilledwit.org
 *.wereport-atelier.fr
@@ -90088,7 +90072,6 @@
 *.xcec.ru
 *.xceehglvudviv.space
 *.xcelsiusadserver.com
-*.xcgytoiykzxml.website
 *.xchange.ro
 *.xchjfjdfvagmb.online
 *.xcisisoq.in
@@ -90662,6 +90645,9 @@
 *.youqunjx.com
 *.your-adventure.net
 *.youradexchange.com
+*.yourarrivsteyin-35792044.com
+*.yourarrivsteyin-63820149.com
+*.yourarrivsteyin-69124853.com
 *.yourblocksite.com
 *.yourchain.info
 *.yourdatelink.com
@@ -90868,7 +90854,6 @@
 *.zferral.com
 *.zfqmslr.com
 *.zftrddvyha.com
-*.zgdprefibbfuc.com
 *.zgdshoes.com
 *.zhangyuyidong.cn
 *.zhanzhang.net
@@ -90880,7 +90865,6 @@
 *.zhongsijiacheng.com
 *.zhqpnhfgadjdo.space
 *.zhuangxiu567.com
-*.zhuawghhnfipe.com
 *.zhugeapi.net
 *.zhugeio.com
 *.ziametbaff.com
