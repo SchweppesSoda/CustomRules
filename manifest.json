@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 91010,
-      "rules_sha256": "c38c72579782fe63ba68432f37eebd4b0f516054e252b78740578a822372735b"
+      "rule_count": 91401,
+      "rules_sha256": "8f2365f29704ec3c40e0510bd4c80a6b68c0f9952a983940ccfde6fd20e86d48"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -5257,5 +5257,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "f7ab0f5b53cd811bbd00027905efdc76f2da2ba0"
+  "source_commit": "fa08f8e471d6002e59bf895149d0bd28f62b0f64"
 }
