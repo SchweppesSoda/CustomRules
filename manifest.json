@@ -2660,8 +2660,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 245,
-      "rules_sha256": "ce7b091f78077db87884be84fb3656e70fd9405c524ba75da39115e03181a38e"
+      "rule_count": 247,
+      "rules_sha256": "2036e72de45a27fedb63fd876ee7b21c783b6463df0af5f36167b84e59b37f7f"
     },
     "AICN": {
       "behavior": "domain",
@@ -2682,8 +2682,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 240,
-      "rules_sha256": "f86e1934151518d534b15754dc21824fe40c37cabb0cdcb10ffe5ec6ba5ca775"
+      "rule_count": 242,
+      "rules_sha256": "14bec89d4c78549cd154608f7a6530ae9740a768024c3bd71ee6de166de70afd"
     },
     "AbemaTV": {
       "behavior": "domain",
@@ -2704,8 +2704,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 911,
-      "rules_sha256": "fb00ef7078777d40168c91f7fd59f4a1912a5cbbc7a187723d3267bcc0bbe0ae"
+      "rule_count": 910,
+      "rules_sha256": "39124b5eaae5c32b392ffab5e96e3285f37f1448f02fd0b1a4485867bdf5076c"
     },
     "AdBlockLite": {
       "behavior": "domain",
@@ -3496,8 +3496,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 60,
-      "rules_sha256": "36d07e835e8fbe8251cb6d176ee4ef20a12c3291ccc37bb14328d5b060b9b5b2"
+      "rule_count": 61,
+      "rules_sha256": "5bb8470d1f1c732e9396eef0086b2202db647da216d42a88b4cee8b3b143e7d5"
     },
     "Classical/GitHub": {
       "behavior": "classical",
@@ -3523,8 +3523,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 861,
-      "rules_sha256": "c4376b4353fa680e6d6f6ab87ef5db53f7ff0da3b621cb2741e17e8992e1b3af"
+      "rule_count": 864,
+      "rules_sha256": "aeb7abb026eacda27bae261fa5d536ca775cd0de955cb1dae0c812729eec9a6c"
     },
     "Classical/GoogleFCM": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26725,
-      "rules_sha256": "a270cdad2b5d6fb7b5261e7fc1c8a6525aff54d63531a3edce4ae2e18b96e583"
+      "rule_count": 26728,
+      "rules_sha256": "23392a31038a81d18b391de8737a0857b5b79e19c82271d8baeae86719d7c3d5"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -3753,8 +3753,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 125,
-      "rules_sha256": "2518037fc6fbc7e297e8fd50ff3c01fc8197b4dc1108dd509fcc83a583b3e2d5"
+      "rule_count": 123,
+      "rules_sha256": "8d5f17ca31d367c20e179c4e87bc09b9ac4961f6936a6a7c60355ebc06dc6e0a"
     },
     "Classical/Speedtest": {
       "behavior": "classical",
@@ -3854,8 +3854,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 188,
-      "rules_sha256": "0d9276e6da20257fccfd3897884c354131f3a21e717e541f2e9a108bc3658857"
+      "rule_count": 189,
+      "rules_sha256": "63f6c4d7db7c6ab84ee03e9ae5d9057c42f678d3af48360de413d21edc1d2241"
     },
     "Classical/YouTubeMusic": {
       "behavior": "classical",
@@ -3863,8 +3863,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 181,
-      "rules_sha256": "56db1ede20a1a339f2cf68748682cb5f6fef8e1adb46fbf20c92122b11d634d5"
+      "rule_count": 182,
+      "rules_sha256": "465b2f0f927cd2c66c5514408d89a59a74ebf42ce989248597485dbb895c9c9f"
     },
     "Classical/Youku": {
       "behavior": "classical",
@@ -4062,8 +4062,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 57,
-      "rules_sha256": "92db9c526ebf0d44c773bfdd2d1f92bedc42f2252a6d0cb10ea7d0a63404b146"
+      "rule_count": 58,
+      "rules_sha256": "bb0ba9c55a122bfadee156898f59dfc56ff0a30286154825b1396037fa713b62"
     },
     "GeminiSupplement": {
       "behavior": "classical",
@@ -4084,8 +4084,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 5556,
-      "rules_sha256": "bd2d0fa7327b655ffae08889091de93aca25214870e3a628301b964cdbb3d880"
+      "rule_count": 5554,
+      "rules_sha256": "acef1b2fecbe2d3ca547dde163ce0126b55c482ddffb15ee8b66d471f1d82b60"
     },
     "GitHub": {
       "behavior": "domain",
@@ -4117,8 +4117,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 848,
-      "rules_sha256": "de0f8c65cb8f66d3a5851f929b344fe8a7bd023b313da02e2ba21444edeefaad"
+      "rule_count": 851,
+      "rules_sha256": "e2444df3c2db267f34f6a2df9b361167943ad552f37c1792e6b0e2171ad0ed03"
     },
     "GoogleFCM": {
       "behavior": "domain",
@@ -4560,8 +4560,8 @@
         "part": "non_ip",
         "source": "Classical/Google"
       },
-      "rule_count": 856,
-      "rules_sha256": "5685319a1bf4133580cb5bc1e33763c3f2616ebc6a037d91e703b4016b1cb37f"
+      "rule_count": 859,
+      "rules_sha256": "a34cf1a60b96ccdd855f95919d7ce7d056cc7c4eb87df736a678c69ac14accaa"
     },
     "NonIP/Classical/GoogleFCM": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26625,
-      "rules_sha256": "687c1dd83242d75107d99371955dc063587dc8a3109b2e912a1b111bddebcc37"
+      "rule_count": 26628,
+      "rules_sha256": "6bdc24c6cf76a4d43ea5e63290d658cf86768ec9af03281f155ed59fcff76772"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -4690,8 +4690,8 @@
         "part": "non_ip",
         "source": "Classical/YouTube"
       },
-      "rule_count": 185,
-      "rules_sha256": "e96bb59984ce7c899876036d170f8642586f96b2ff797e7b3ac0a6bd69ab38d1"
+      "rule_count": 186,
+      "rules_sha256": "57548afcaa5fc54c63e202b660e136f1987cc42550766d7076e98d2ecca85419"
     },
     "NonIP/Policy/Classical/AsianTV": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26591,
-      "rules_sha256": "192043abd6a255649a58e76a4fcf01cbad008bd1f9827bc1cea42a8b0393d65e"
+      "rule_count": 26594,
+      "rules_sha256": "855fdb2a818b466ff035d78f4e48dc6cf294e075421317e0c1b8d16697eb7751"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26591,
-      "rules_sha256": "192043abd6a255649a58e76a4fcf01cbad008bd1f9827bc1cea42a8b0393d65e"
+      "rule_count": 26594,
+      "rules_sha256": "855fdb2a818b466ff035d78f4e48dc6cf294e075421317e0c1b8d16697eb7751"
     },
     "Scholar": {
       "behavior": "domain",
@@ -5198,8 +5198,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 177,
-      "rules_sha256": "3c29a7896249128059bde686368466c57eb08eae5f777f3ab7fff9118c34c9f6"
+      "rule_count": 178,
+      "rules_sha256": "c44257c7a8728849279facd823a6ea26c70d92a511cdf04a3bba93a0d6200dda"
     },
     "YouTubeMusic": {
       "behavior": "domain",
@@ -5209,8 +5209,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 177,
-      "rules_sha256": "3c29a7896249128059bde686368466c57eb08eae5f777f3ab7fff9118c34c9f6"
+      "rule_count": 178,
+      "rules_sha256": "c44257c7a8728849279facd823a6ea26c70d92a511cdf04a3bba93a0d6200dda"
     },
     "Youku": {
       "behavior": "domain",
@@ -5257,5 +5257,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "fa08f8e471d6002e59bf895149d0bd28f62b0f64"
+  "source_commit": "6812dfccf37a868edeafce14efc99d57580a0e8d"
 }

@@ -1,5 +1,7 @@
 # AUTO-GENERATED REVIEW REPORT. NOT USED FOR ROUTING.
-# Unsupported classical rules excluded from domain/ipcidr artifacts.
+# Excluded upstream rules, including unreviewed Special addresses.
+Classical/Special:unreviewed-address:IP-CIDR,131.143.181.54/32,no-resolve
+Classical/Special:unreviewed-address:IP-CIDR6,2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128,no-resolve
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list:190:DOMAIN-KEYWORD,youtube
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list:194:USER-AGENT,*YouTubeMusic*
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list:195:USER-AGENT,*com.google.ios.youtubemusic*
