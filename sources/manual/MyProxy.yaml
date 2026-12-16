@@ -1,0 +1,9 @@
+payload:
+  # > LinkedIn
+  - DOMAIN-SUFFIX,linkedin.cn
+
+  # > djhdhs.us
+  - DOMAIN-SUFFIX,djhdhs.us
+
+  # > Google Play
+  - DOMAIN,services.googleapis.cn
