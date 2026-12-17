@@ -2660,8 +2660,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 247,
-      "rules_sha256": "2036e72de45a27fedb63fd876ee7b21c783b6463df0af5f36167b84e59b37f7f"
+      "rule_count": 249,
+      "rules_sha256": "58073441d045689dd9db6bc74cfbcb5cb022ba3ac250f6dcbecfa4d91be930db"
     },
     "AICN": {
       "behavior": "domain",
@@ -2671,8 +2671,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 131,
-      "rules_sha256": "d844ef0092fd8863833e2acdaba9b0fb4fb2acb72f0fbaba9b21e03a46d83169"
+      "rule_count": 133,
+      "rules_sha256": "f8fbef445b69fdb77b4a179b40af855ca3d892239810e3d7dbeb4f263581e215"
     },
     "AIGlobal": {
       "behavior": "domain",
@@ -2682,8 +2682,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 242,
-      "rules_sha256": "14bec89d4c78549cd154608f7a6530ae9740a768024c3bd71ee6de166de70afd"
+      "rule_count": 244,
+      "rules_sha256": "e32a0eb291277aefceb12a42919b62e013ed83c69f727b654ee51cd29b7d3221"
     },
     "AbemaTV": {
       "behavior": "domain",
@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 91589,
-      "rules_sha256": "0d0089c5515cdfe7b4ffe8c80591226ba5effa8bb425be5533ccc86c500b9c88"
+      "rule_count": 91479,
+      "rules_sha256": "47cdd508fd99a2cc358a37d8d704f75ea198d03e23fb961c54c23430b7c9702f"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3257,8 +3257,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 110222,
-      "rules_sha256": "e98c0842fd1d439ae9747f839b6eddff2b7b0a1361fcb37de8cb6bb6a8668f3a"
+      "rule_count": 110224,
+      "rules_sha256": "8029dd31f74fdcc123b95da601393fe38597bc1ee1a53e4d97a26c56b261c8c7"
     },
     "ChinaMedia": {
       "behavior": "domain",
@@ -3382,8 +3382,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 110283,
-      "rules_sha256": "19e929b1ca288e61938522d35e39a5baf17d3231e0926eea885bbfa7b7bcd1a0"
+      "rule_count": 110285,
+      "rules_sha256": "2f61bc9b73ef3eb7e1cbbc507f75f23bf8c035a2114dc46662f120e392cdd41c"
     },
     "Classical/ChinaASN": {
       "behavior": "classical",
@@ -3659,8 +3659,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 32,
-      "rules_sha256": "788ee65e5861f2adc2254ff6c2b1ffb2f286b2bd433b85d7b627e2c4668fb2e2"
+      "rule_count": 33,
+      "rules_sha256": "df988fb0e4f0a6aa1e73728541074cfb42dd160e904c9326c9b803bb61b8edb1"
     },
     "Classical/PBS": {
       "behavior": "classical",
@@ -4084,8 +4084,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 5554,
-      "rules_sha256": "acef1b2fecbe2d3ca547dde163ce0126b55c482ddffb15ee8b66d471f1d82b60"
+      "rule_count": 5557,
+      "rules_sha256": "353b4f8faa406afeb7a1649c6ce61aa7a00241429e432ae653a228736b9b5f96"
     },
     "GitHub": {
       "behavior": "domain",
@@ -4496,8 +4496,8 @@
         "part": "non_ip",
         "source": "Classical/China"
       },
-      "rule_count": 110262,
-      "rules_sha256": "241f38eb34489a0b29e07fb173fa65ef071758b9c9a90d1a1a8dd31e74473cf8"
+      "rule_count": 110264,
+      "rules_sha256": "259411fa8095dc898b105d7d658c8ac4e9fc3b306810fcd97ce207312919f4cd"
     },
     "NonIP/Classical/ChinaMedia": {
       "behavior": "classical",
@@ -4610,8 +4610,8 @@
         "part": "non_ip",
         "source": "Classical/OpenAI"
       },
-      "rule_count": 29,
-      "rules_sha256": "e0c372e0b5da6f9c42f246351cac2c886d0859b796bbc51a307e415a05b8eedf"
+      "rule_count": 30,
+      "rules_sha256": "5f36fa4fcb367231194404b9e0d1a6da8adbf845454dd9d619e185476915697e"
     },
     "NonIP/Classical/Proxy": {
       "behavior": "classical",
@@ -4749,8 +4749,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 28,
-      "rules_sha256": "f93b5cc4551eaac3418f3e1bacdcd30aa1ca619e8d2623b4a99124422384a238"
+      "rule_count": 29,
+      "rules_sha256": "52f52a474057c4f605adf97a19290b76be6de3dca43f0353d553a4ddc1cb7bbe"
     },
     "PBS": {
       "behavior": "domain",

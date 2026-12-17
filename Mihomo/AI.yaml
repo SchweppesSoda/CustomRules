@@ -208,6 +208,7 @@ payload:
   - +.openai.com
   - +.openai.com.cdn.cloudflare.net
   - +.openai.org
+  - +.openaifoundation.org
   - +.openaimerge.com
   - +.openart.ai
   - +.openclaw.ai
@@ -233,6 +234,7 @@ payload:
   - +.spicywriter.com
   - +.stitch.withgoogle.com
   - +.syntx.ai
+  - +.tabbit.ai
   - +.talkai.info
   - +.tapnow.ai
   - +.themeforest.net
