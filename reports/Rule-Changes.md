@@ -7,14 +7,11 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AI | 247 | 249 | 2 | 0 | 0 | 0.0% | 0.8% | - |
-| AICN | 131 | 133 | 2 | 0 | 0 | 0.0% | 1.5% | - |
-| AIGlobal | 242 | 244 | 2 | 0 | 0 | 0.0% | 0.8% | - |
-| AdBlockLite | 91589 | 91479 | 46 | 156 | 4 | 0.1% | 0.2% | - |
-| China | 110222 | 110224 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| Classical/China | 110283 | 110285 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| Classical/OpenAI | 32 | 33 | 1 | 0 | 0 | 0.0% | 3.1% | - |
-| GeolocationCN | 5554 | 5557 | 3 | 0 | 0 | 0.0% | 0.1% | - |
-| NonIP/Classical/China | 110262 | 110264 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| NonIP/Classical/OpenAI | 29 | 30 | 1 | 0 | 0 | 0.0% | 3.4% | - |
-| OpenAI | 28 | 29 | 1 | 0 | 0 | 0.0% | 3.6% | - |
+| AdBlockLite | 91479 | 91527 | 224 | 176 | 1 | 0.0% | 0.4% | - |
+| Classical/Proxy | 26735 | 26737 | 2 | 0 | 0 | 0.0% | 0.0% | - |
+| IP/China | 5431 | 5427 | 29 | 33 | 0 | 0.1% | 1.1% | - |
+| IP/Google | 6681 | 6663 | 117 | 135 | 0 | 0.3% | 3.8% | - |
+| IP/Proxy | 8175 | 8169 | 143 | 149 | 0 | 0.1% | 3.6% | - |
+| NonIP/Classical/Proxy | 26635 | 26637 | 2 | 0 | 0 | 0.0% | 0.0% | - |
+| Proxy | 26601 | 26603 | 2 | 0 | 0 | 0.0% | 0.0% | - |
+| ProxyGlobal | 26601 | 26603 | 2 | 0 | 0 | 0.0% | 0.0% | - |

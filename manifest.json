@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 91479,
-      "rules_sha256": "47cdd508fd99a2cc358a37d8d704f75ea198d03e23fb961c54c23430b7c9702f"
+      "rule_count": 91527,
+      "rules_sha256": "04dbc1dba3e92075211c6af700a5124e08767b1ce2bd93f6a38c3bd1d393119b"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26735,
-      "rules_sha256": "656e1a9a98c098ba61a6fe37d299133c54c20567f7a12b58fae2249ca14fd16d"
+      "rule_count": 26737,
+      "rules_sha256": "c9ed69451af71fcd1f7354750d61fe07e444c7ab2824162ab8eccebbe41e1b5b"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4205,8 +4205,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 5431,
-      "rules_sha256": "e31614c90160dea3259894cdb0f8d7da5770b495ff17a8f16d91ed6c288fc60b"
+      "rule_count": 5427,
+      "rules_sha256": "c95029dcbd6577ba6a9f47a20853fb18a36c450690e424f12f779367c958c433"
     },
     "IP/Claude": {
       "behavior": "ipcidr",
@@ -4227,8 +4227,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 6681,
-      "rules_sha256": "64c6f7172b0b2cd83275daeb06c2711f10a24905edeb3340b2e0570227ed2e73"
+      "rule_count": 6663,
+      "rules_sha256": "f3c108bd416beedb1710ae59d3ff42e4ee3ef32922c960d219a340fc443943a4"
     },
     "IP/GoogleFCM": {
       "behavior": "ipcidr",
@@ -4272,8 +4272,8 @@
       ],
       "ip_selection": "reports/IP/Proxy-selection.json",
       "mrs_behavior": "ipcidr",
-      "rule_count": 8175,
-      "rules_sha256": "b2429bd4e2feec333ad885900788e67997dd05b707d8a1c0496b06b3147f47db"
+      "rule_count": 8169,
+      "rules_sha256": "bbf81aecd8c568ac1e01b98192cb8a4c4e0fd0fa0f5379f375f389a411f7c13e"
     },
     "IP/Telegram": {
       "behavior": "ipcidr",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26635,
-      "rules_sha256": "e01366a4fcb36ab493003a78505660d2de06c07b3ae5d06e2d939463060186d0"
+      "rule_count": 26637,
+      "rules_sha256": "8b76e6965508bd3289ee27bde7894467b18ab0709bb2434270492f535c59e745"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26601,
-      "rules_sha256": "53fc7ca12cd18749dc6ec9acd1a3f67723b5e0acf554731a0f795b33890bff47"
+      "rule_count": 26603,
+      "rules_sha256": "a7ab35e529187396cbec7f2b3ad54993564fa3da5d66401d93205497986b5401"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26601,
-      "rules_sha256": "53fc7ca12cd18749dc6ec9acd1a3f67723b5e0acf554731a0f795b33890bff47"
+      "rule_count": 26603,
+      "rules_sha256": "a7ab35e529187396cbec7f2b3ad54993564fa3da5d66401d93205497986b5401"
     },
     "Scholar": {
       "behavior": "domain",
