@@ -27,7 +27,72 @@ function ipAddress(value) {
   if (halves.length === 1 ? parts.length !== 8 || ip.startsWith(':') || ip.endsWith(':') : parts.length >= 8) return '';
   return ip.toLowerCase();
 }
-function country(value) { return /^[A-Z]{2}$/.test(String(value || '').toUpperCase()) ? String(value).toUpperCase() : ''; }
+// ISO 3166-1 alpha-3 → alpha-2. The widget runs offline against cached service
+// results too. Taking the first two letters would confuse AUT (AT) with AUS (AU).
+const ALPHA2 = {
+  ABW: 'AW', AFG: 'AF', AGO: 'AO', AIA: 'AI', ALA: 'AX', ALB: 'AL', AND: 'AD', ARE: 'AE', ARG: 'AR',
+  ARM: 'AM', ASM: 'AS', ATA: 'AQ', ATF: 'TF', ATG: 'AG', AUS: 'AU', AUT: 'AT', AZE: 'AZ', BDI: 'BI',
+  BEL: 'BE', BEN: 'BJ', BES: 'BQ', BFA: 'BF', BGD: 'BD', BGR: 'BG', BHR: 'BH', BHS: 'BS', BIH: 'BA',
+  BLM: 'BL', BLR: 'BY', BLZ: 'BZ', BMU: 'BM', BOL: 'BO', BRA: 'BR', BRB: 'BB', BRN: 'BN', BTN: 'BT',
+  BVT: 'BV', BWA: 'BW', CAF: 'CF', CAN: 'CA', CCK: 'CC', CHE: 'CH', CHL: 'CL', CHN: 'CN', CIV: 'CI',
+  CMR: 'CM', COD: 'CD', COG: 'CG', COK: 'CK', COL: 'CO', COM: 'KM', CPV: 'CV', CRI: 'CR', CUB: 'CU',
+  CUW: 'CW', CXR: 'CX', CYM: 'KY', CYP: 'CY', CZE: 'CZ', DEU: 'DE', DJI: 'DJ', DMA: 'DM', DNK: 'DK',
+  DOM: 'DO', DZA: 'DZ', ECU: 'EC', EGY: 'EG', ERI: 'ER', ESH: 'EH', ESP: 'ES', EST: 'EE', ETH: 'ET',
+  FIN: 'FI', FJI: 'FJ', FLK: 'FK', FRA: 'FR', FRO: 'FO', FSM: 'FM', GAB: 'GA', GBR: 'GB', GEO: 'GE',
+  GGY: 'GG', GHA: 'GH', GIB: 'GI', GIN: 'GN', GLP: 'GP', GMB: 'GM', GNB: 'GW', GNQ: 'GQ', GRC: 'GR',
+  GRD: 'GD', GRL: 'GL', GTM: 'GT', GUF: 'GF', GUM: 'GU', GUY: 'GY', HKG: 'HK', HMD: 'HM', HND: 'HN',
+  HRV: 'HR', HTI: 'HT', HUN: 'HU', IDN: 'ID', IMN: 'IM', IND: 'IN', IOT: 'IO', IRL: 'IE', IRN: 'IR',
+  IRQ: 'IQ', ISL: 'IS', ISR: 'IL', ITA: 'IT', JAM: 'JM', JEY: 'JE', JOR: 'JO', JPN: 'JP', KAZ: 'KZ',
+  KEN: 'KE', KGZ: 'KG', KHM: 'KH', KIR: 'KI', KNA: 'KN', KOR: 'KR', KWT: 'KW', LAO: 'LA', LBN: 'LB',
+  LBR: 'LR', LBY: 'LY', LCA: 'LC', LIE: 'LI', LKA: 'LK', LSO: 'LS', LTU: 'LT', LUX: 'LU', LVA: 'LV',
+  MAC: 'MO', MAF: 'MF', MAR: 'MA', MCO: 'MC', MDA: 'MD', MDG: 'MG', MDV: 'MV', MEX: 'MX', MHL: 'MH',
+  MKD: 'MK', MLI: 'ML', MLT: 'MT', MMR: 'MM', MNE: 'ME', MNG: 'MN', MNP: 'MP', MOZ: 'MZ', MRT: 'MR',
+  MSR: 'MS', MTQ: 'MQ', MUS: 'MU', MWI: 'MW', MYS: 'MY', MYT: 'YT', NAM: 'NA', NCL: 'NC', NER: 'NE',
+  NFK: 'NF', NGA: 'NG', NIC: 'NI', NIU: 'NU', NLD: 'NL', NOR: 'NO', NPL: 'NP', NRU: 'NR', NZL: 'NZ',
+  OMN: 'OM', PAK: 'PK', PAN: 'PA', PCN: 'PN', PER: 'PE', PHL: 'PH', PLW: 'PW', PNG: 'PG', POL: 'PL',
+  PRI: 'PR', PRK: 'KP', PRT: 'PT', PRY: 'PY', PSE: 'PS', PYF: 'PF', QAT: 'QA', REU: 'RE', ROU: 'RO',
+  RUS: 'RU', RWA: 'RW', SAU: 'SA', SDN: 'SD', SEN: 'SN', SGP: 'SG', SGS: 'GS', SHN: 'SH', SJM: 'SJ',
+  SLB: 'SB', SLE: 'SL', SLV: 'SV', SMR: 'SM', SOM: 'SO', SPM: 'PM', SRB: 'RS', SSD: 'SS', STP: 'ST',
+  SUR: 'SR', SVK: 'SK', SVN: 'SI', SWE: 'SE', SWZ: 'SZ', SXM: 'SX', SYC: 'SC', SYR: 'SY', TCA: 'TC',
+  TCD: 'TD', TGO: 'TG', THA: 'TH', TJK: 'TJ', TKL: 'TK', TKM: 'TM', TLS: 'TL', TON: 'TO', TTO: 'TT',
+  TUN: 'TN', TUR: 'TR', TUV: 'TV', TWN: 'TW', TZA: 'TZ', UGA: 'UG', UKR: 'UA', UMI: 'UM', URY: 'UY',
+  USA: 'US', UZB: 'UZ', VAT: 'VA', VCT: 'VC', VEN: 'VE', VGB: 'VG', VIR: 'VI', VNM: 'VN', VUT: 'VU',
+  WLF: 'WF', WSM: 'WS', YEM: 'YE', ZAF: 'ZA', ZMB: 'ZM', ZWE: 'ZW',
+};
+function country(value) {
+  const code = clean(value).toUpperCase();
+  if (/^[A-Z]{2}$/.test(code)) return code;
+  return ALPHA2[code] || '';
+}
+
+const REGION_NAMES = {
+  US: '美国', CA: '加拿大', CN: '中国', HK: '香港', MO: '澳门', TW: '台湾', JP: '日本', KR: '韩国',
+  SG: '新加坡', MY: '马来西亚', TH: '泰国', VN: '越南', IN: '印度', PH: '菲律宾', ID: '印尼',
+  GB: '英国', DE: '德国', FR: '法国', NL: '荷兰', CH: '瑞士', RU: '俄罗斯', IT: '意大利',
+  AU: '澳大利亚', NZ: '新西兰', BR: '巴西', TR: '土耳其', AE: '阿联酋',
+};
+const CITY_NAMES = {
+  'US:los angeles': '洛杉矶', 'US:san jose': '圣何塞', 'US:san francisco': '旧金山', 'US:seattle': '西雅图',
+  'US:new york': '纽约', 'US:new york city': '纽约', 'US:chicago': '芝加哥', 'US:houston': '休斯敦',
+  'US:dallas': '达拉斯', 'US:miami': '迈阿密', 'US:las vegas': '拉斯维加斯', 'US:ashburn': '阿什本',
+  'US:atlanta': '亚特兰大', 'US:fremont': '弗里蒙特', 'US:santa clara': '圣克拉拉', 'US:phoenix': '凤凰城',
+  'US:portland': '波特兰', 'US:boston': '波士顿', 'US:washington': '华盛顿', 'US:honolulu': '檀香山',
+  'CA:toronto': '多伦多', 'CA:vancouver': '温哥华', 'CA:montreal': '蒙特利尔',
+  'JP:tokyo': '东京', 'JP:osaka': '大阪', 'JP:nagoya': '名古屋', 'JP:yokohama': '横滨',
+  'KR:seoul': '首尔', 'KR:incheon': '仁川', 'TW:taipei': '台北', 'TW:new taipei': '新北',
+  'TW:taichung': '台中', 'TW:kaohsiung': '高雄', 'HK:hong kong': '香港', 'HK:kowloon': '九龙',
+  'SG:singapore': '新加坡', 'MO:macau': '澳门', 'TH:bangkok': '曼谷', 'MY:kuala lumpur': '吉隆坡',
+  'GB:london': '伦敦', 'DE:frankfurt': '法兰克福', 'DE:frankfurt am main': '法兰克福',
+  'FR:paris': '巴黎', 'NL:amsterdam': '阿姆斯特丹', 'AU:sydney': '悉尼', 'AU:melbourne': '墨尔本',
+};
+function exitLocation(info) {
+  const name = clean(info.country), city = clean(info.city).replace(/\s+/g, ' ');
+  const cc = country(info.countryCode) || country(name) || (/^United States(?: of America)?$/i.test(name) ? 'US' : '');
+  const region = REGION_NAMES[cc] || cc || name;
+  const place = CITY_NAMES[cc + ':' + city.toLowerCase()] || city;
+  const location = [region, place === region || city === name ? '' : place].filter(Boolean).join(' · ');
+  return { cc, location };
+}
 function ipv4Address(value) { const ip = ipAddress(value); return ip && !ip.includes(':') ? ip : ''; }
 function asn(value) { const s = String(value || '').replace(/^AS/i, ''); return /^\d{1,10}$/.test(s) ? `AS${s}` : ''; }
 function carrier(value) {
@@ -97,15 +162,14 @@ async function proxyInfo(ctx, policy) {
   if (ip) {
     // These fields describe this exact response's IP. Never mix another self-IP lookup.
     const score = typeof j.fraudScore === 'number' && Number.isFinite(j.fraudScore) && j.fraudScore >= 0 && j.fraudScore <= 100 ? j.fraudScore : null;
-    return { ip, cc: country(j.countryCode), location: [clean(j.country), clean(j.city)].filter(Boolean).join(' · '), asn: asn(j.asn), organization: clean(j.asOrganization),
+    return { ip, ...exitLocation(j), asn: asn(j.asn), organization: clean(j.asOrganization),
       residential: typeof j.isResidential === 'boolean' ? j.isResidential : null, score, source: 'IPPure', delay };
   }
   // Legacy free endpoint is only a fallback. It cannot supply an IPPure score.
   const fallback = await jsonRequest(ctx, 'http://ip-api.com/json/?lang=zh-CN', policy);
   const fallbackIP = fallback?.status === 'success' ? ipv4Address(fallback.query) : '';
   if (!fallbackIP) return { ip: '', cc: '', location: '', asn: '', organization: '', residential: null, score: null, source: '', delay };
-  return { ip: fallbackIP, cc: country(fallback?.countryCode),
-    location: [clean(fallback?.country), clean(fallback?.city)].filter(Boolean).join(' · '), asn: asn(String(fallback?.as || '').split(' ')[0]),
+  return { ip: fallbackIP, ...exitLocation(fallback), asn: asn(String(fallback?.as || '').split(' ')[0]),
     organization: clean(fallback?.org || fallback?.isp), residential: null, score: null, source: 'ip-api', delay };
 }
 const unknown = (reason = 'unrecognized') => ({ state: 'unknown', cc: '', reason });
@@ -159,7 +223,7 @@ function serviceResult(r, id) {
   if (r.status !== 200) return unknown(`http_${r.status}`);
   if (!body.trim()) return unknown('empty');
   if (id === 'GPT' || id === 'CL') {
-    const cc = country(body.match(/^loc=([A-Z]{2})\s*$/m)?.[1]);
+    const cc = country(body.match(/^loc=([A-Z]{2,3})\s*$/im)?.[1]);
     // Cloudflare trace is regional evidence, not a product unlock test.
     return cc ? { state: 'region', cc } : unknown();
   }
@@ -174,8 +238,11 @@ function serviceResult(r, id) {
     if (supported === 'true' || /Disney\+/i.test(title) && cc) return { state: 'reachable', cc };
   }
   if (id === 'GM') {
-    const cc = body.match(/,\s*2,\s*1,\s*200,\s*"([A-Z]{3})"/)?.[1];
-    if (cc) return { state: 'region', cc };
+    const raw = body.match(/,\s*2,\s*1,\s*200,\s*"([A-Z]{2,3})"/i)?.[1];
+    if (raw) {
+      const cc = country(raw);
+      return cc ? { state: 'region', cc } : unknown();
+    }
     if (/BardChatUi|boq_assistant-bard/i.test(body)) return { state: 'reachable', cc: '' };
   }
   if (id === 'NF') {
@@ -240,7 +307,11 @@ function clock(at) { const d = new Date(at); return `${String(d.getHours()).padS
 
 function serviceStatus(result = unknown()) {
   switch (result.state) {
-    case 'region': return [result.cc, C.region];
+    case 'region': {
+      // Previous Gemini results may remain in the service cache until the next probe.
+      const cc = country(result.cc);
+      return cc ? [cc, C.region] : ['未知', C.dim];
+    }
     case 'reachable': return [result.cc ? result.cc + ' ✓' : '✓', C.green];
     case 'restricted': return ['受限', C.red];
     case 'limited': return ['部分', C.amber];

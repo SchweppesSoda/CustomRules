@@ -27,6 +27,62 @@ test('one IPPure response supplies all exit fields; direct and selected policies
   assert.equal(result.checks.GPT.cc, 'JP');
   assert.equal(result.checks.DP.cc, 'JP'); // Parsed from the Disney page, not the proxy IP.
 });
+test('compact US exit and matching AI region codes render in every size', async t => {
+  const f = setup(t);
+  f.state.replies.set('ippure.com', { body: {
+    ip: f.state.ip, countryCode: 'US', country: 'United States', city: 'Los Angeles', asn: 64496,
+  } });
+  f.state.replies.set('cdn-cgi/trace', { body: 'loc=US\n' });
+  f.state.replies.set('gemini', { body: '[0,2,1,200,"USA"]' });
+  const model = await radar.collectRadar(f.ctx);
+  assert.equal(model.proxy.location, '美国 · 洛杉矶');
+  assert.equal(f.calls.length, 11);
+  for (const layout of ['small', 'medium', 'large']) {
+    const tree = radar.renderRadar(model, { env: { RADAR_LAYOUT: layout } });
+    assert.ok(texts(tree).includes('美国 · 洛杉矶'));
+    assert.doesNotMatch(JSON.stringify(tree), /United States|Los Angeles|USA/);
+    if (layout === 'small') assert.deepEqual(texts(tree.children[3]).slice(3), ['GPT US', 'CL US', 'GM US']);
+    else assert.deepEqual(serviceCells(tree).slice(3).map(texts), [['ChatGPT', 'US'], ['Claude', 'US'], ['Gemini', 'US']]);
+  }
+});
+test('exit labels deduplicate city states, accept localized fallback and retain unmapped cities', async t => {
+  const f = setup(t);
+  for (const [countryCode, country, city, expected] of [
+    ['sg', 'Singapore', 'Singapore', '新加坡'],
+    ['HK', 'Hong Kong', '香港', '香港'],
+    ['JP', 'Japan', 'Tokyo', '日本 · 东京'],
+    ['US', 'United States', '  LOS   ANGELES ', '美国 · 洛杉矶'],
+    ['', 'United States of America', 'Los Angeles', '美国 · 洛杉矶'],
+    ['CA', 'Canada', 'London', '加拿大 · London'],
+    ['AT', 'Austria', '', 'AT'],
+  ]) {
+    f.state.replies.set('ippure.com', { body: { ip: f.state.ip, countryCode, country, city } });
+    assert.equal((await radar.collectRadar(f.ctx)).proxy.location, expected);
+  }
+  f.state.replies.delete('ippure.com');
+  f.state.pureFails = true;
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '美国 · 洛杉矶');
+});
+test('AI regions follow each service, including previous three-letter cache entries', async t => {
+  const f = setup(t);
+  f.state.replies.set('chatgpt', { body: 'loc=US\n' });
+  f.state.replies.set('claude', { body: 'loc=GB\n' });
+  f.state.replies.set('gemini', { body: '[0,2,1,200,"AUT"]' });
+  const model = await radar.collectRadar(f.ctx);
+  assert.deepEqual(serviceCells(radar.renderRadar(model, f.ctx)).slice(3).map(texts),
+    [['ChatGPT', 'US'], ['Claude', 'GB'], ['Gemini', 'AT']]);
+  const [key, raw] = [...f.store][0], cache = JSON.parse(raw);
+  cache.services.data.GM.cc = 'USA';
+  f.store.set(key, JSON.stringify(cache));
+  f.calls.length = 0;
+  assert.deepEqual(texts(serviceCells(await radar.default(f.ctx))[5]), ['Gemini', 'US']);
+  assert.equal(serviceCalls(f.calls).length, 0);
+  f.ctx.script.name = '网络诊断雷达 · 立即检测';
+  f.state.replies.set('gemini', { body: '[0,2,1,200,"SG"]' });
+  assert.equal((await radar.collectRadar(f.ctx)).checks.GM.cc, 'SG');
+  f.state.replies.set('gemini', { body: '[0,2,1,200,"ZZZ"]' });
+  assert.equal((await radar.collectRadar(f.ctx)).checks.GM.state, 'unknown');
+});
 test('GPT timeout is unknown even when exit lookup succeeds', async t => {
   const f = setup(t); f.state.replies.set('chatgpt', new Error('timeout'));
   const result = await radar.collectRadar(f.ctx);
@@ -254,12 +310,12 @@ test('service cells keep labels paired with evidence in all sizes', async t => {
     const cells = serviceCells(tree);
     assert.deepEqual(cells.map(texts), [
       ['Netflix', '部分'], ['Disney+', '受限'], ['TikTok', 'JP ✓'],
-      ['ChatGPT', 'JP'], ['Claude', 'JP'], ['Gemini', 'JPN'],
+      ['ChatGPT', 'JP'], ['Claude', 'JP'], ['Gemini', 'JP'],
     ]);
     assert.ok(cells.every(cell => cell.direction === (layout === 'large' ? 'row' : 'column')));
   }
   const small = radar.renderRadar(model, { widgetFamily: 'systemSmall' });
-  assert.deepEqual(texts(small.children[3]), ['NF 部分', 'DP 受限', 'TK JP ✓', 'GPT JP', 'CL JP', 'GM JPN']);
+  assert.deepEqual(texts(small.children[3]), ['NF 部分', 'DP 受限', 'TK JP ✓', 'GPT JP', 'CL JP', 'GM JP']);
   assert.ok(texts(small).includes(model.proxy.ip));
   assert.ok(!texts(small).includes(model.local.ip));
 });

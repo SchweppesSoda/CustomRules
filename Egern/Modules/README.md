@@ -15,6 +15,7 @@
 
 直连固定使用 `DIRECT`。代理出口和六项服务共用 `RADAR_POLICY`，默认值为 `Proxy`，须在当前配置中存在。检测不会自动跟随各业务分流组。
 
+- 代理出口优先显示中文短名，例如“美国 · 洛杉矶”。地区与城市同名时只显示一次。未收录的地区优先显示两位代码，城市保留原名。服务区统一使用两位地区码，分别取自各服务的响应。
 - 两侧的毫秒值分别是请求百度首页和 Cloudflare 探测地址的耗时。收到 HTTP 错误时显示状态码，无响应且用满两秒时显示“超时”，其他请求异常显示“请求失败”。
 - 出口默认查询 IPv4：先请求 `https://my.123169.xyz/v1/info`（[clash-ip-checker 采用的 IPPure 镜像](https://github.com/tombcato/clash-ip-checker/blob/docker/core/sources/ippure.py)），失败再尝试 `my.ippure.com/v1/info`，最后使用原 ip-api HTTP 备用接口。所有响应仍必须校验为 IPv4，不能仅依赖域名的地址族。均失败时显示 `IPv4 未知`，不回填 IPv6、不继续服务检测。
 - IPPure 同一次响应提供 IP、ASN、组织、地区、住宅属性、评分。ip-api 备用响应会清空住宅属性和评分，不沿用其它 IP 的评分。`isResidential` 只表示住宅分类，不证明“原生 IP”。[IPPure 官方说明](https://ippure.com/faq)不计算 IPv6 的 IPPure 系数。
