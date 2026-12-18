@@ -1,22 +1,19 @@
 /**
  * 网络诊断雷达 — Egern 原生 Widget DSL。
- * 延续 Network-Pro.js 衍生版的蓝色本地 / 紫色代理布局。
+ * 同时显示直连与代理的地址、请求耗时和每项服务的探测依据。
  * 出口信息来自同一响应；服务标记表示 HTTP 探测，不承诺播放或账号可用。
  */
 const CACHE_KEY = 'NetworkRadar.v2.3';
-const SERVICE_IDS = ['NF', 'DP', 'TK', 'GPT', 'CL', 'GM'];
+const SERVICE_NAMES = { NF: 'Netflix', DP: 'Disney+', TK: 'TikTok', GPT: 'ChatGPT', CL: 'Claude', GM: 'Gemini' };
+const SERVICE_IDS = Object.keys(SERVICE_NAMES);
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36';
 const C = {
-  ink: { light: '#202C40', dark: '#F4F7FB' }, dim: { light: '#56647A', dark: '#ADBBD0' },
-  blue: { light: '#1763BE', dark: '#83BAFF' }, purple: { light: '#8642B5', dark: '#CBA2FF' },
-  green: { light: '#24713E', dark: '#67DB91' }, amber: { light: '#8B5909', dark: '#F2C56D' },
-  red: { light: '#B73037', dark: '#FF9298' }, fill: { light: '#E7ECF3', dark: '#263143' },
-  bg: { light: '#F6F8FD', dark: '#111318' },
-  glowBlue: { light: '#E5EDFC', dark: '#172B44' }, glowPurple: { light: '#F0E9F9', dark: '#241D33' },
-  localFill: { light: '#E0ECFC', dark: '#1B2B43' }, proxyFill: { light: '#EDE3F8', dark: '#2C2340' },
-  localHeading: { light: '#C9DFF9', dark: '#263F5E' }, proxyHeading: { light: '#DFCEF2', dark: '#41305A' },
-  greenFill: { light: '#DDEEE3', dark: '#20382F' }, amberFill: { light: '#F3E8D2', dark: '#3C3323' },
-  redFill: { light: '#F7DFE2', dark: '#43282E' },
+  bg: { light: '#FAFCFE', dark: '#101923' }, ink: { light: '#122438', dark: '#F1F6FC' },
+  dim: { light: '#51677C', dark: '#A4B7CA' }, surface: { light: '#EAF0F6', dark: '#1D2B3B' },
+  track: { light: '#C8D4E0', dark: '#405269' },
+  local: { light: '#1463BA', dark: '#80BCFF' }, proxy: { light: '#00786E', dark: '#54E0CE' },
+  green: { light: '#13764B', dark: '#68E3A5' }, amber: { light: '#915004', dark: '#FFCB74' },
+  red: { light: '#BB303C', dark: '#FF959F' }, region: { light: '#6942AC', dark: '#C2A8FF' },
 };
 function clean(value, max = 120) {
   return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '';
@@ -80,8 +77,11 @@ async function jsonRequest(ctx, url, policy) {
   try { return JSON.parse(r.body); } catch { return null; }
 }
 async function latency(ctx, url, policy) {
-  const start = Date.now(), r = await request(ctx, url, policy, 2000);
-  return r && r.status >= 200 && r.status < 400 ? `${Date.now() - start} ms` : '超时';
+  const timeout = 2000, start = Date.now(), r = await request(ctx, url, policy, timeout);
+  const elapsed = Date.now() - start;
+  if (!r && elapsed >= timeout) return '超时';
+  if (!r || !Number.isInteger(r.status) || r.status < 100) return '请求失败';
+  return r.status >= 200 && r.status < 400 ? `${elapsed} ms` : `HTTP ${r.status}`;
 }
 async function localInfo(ctx) {
   const [j, delay] = await Promise.all([jsonRequest(ctx, 'https://myip.ipip.net/json', 'DIRECT'), latency(ctx, 'https://www.baidu.com', 'DIRECT')]);
@@ -237,68 +237,139 @@ function displayIP(ip, large, masked) {
   return ip;
 }
 function clock(at) { const d = new Date(at); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
-function compact(value, max) { const s = clean(value); return s.length > max ? s.slice(0, max - 1) + '…' : s || '未知'; }
-export function renderRadar(model, ctx) {
-  const { net, local, proxy, policy, checks } = model, env = ctx.env || {};
-  const hint = String(env.RADAR_LAYOUT || 'auto').toLowerCase();
-  const large = hint === 'large' || (hint !== 'medium' && /large|extra/i.test(ctx.widgetFamily || ctx.family || ctx.widget?.family || ''));
-  const masked = String(env.RADAR_MASK_IP || 'false') === 'true', val = x => clean(x) || '未知';
-  const tx = (text, size = large ? 11.5 : 10.5, col = C.ink, weight = 'medium') => ({ type: 'text', text: String(text), font: { size, weight }, textColor: col, maxLines: 1 });
-  const stack = (children, direction = 'column', gap = 4, more = {}) => ({ type: 'stack', direction, alignItems: direction === 'column' ? 'start' : 'center', gap, children, ...more });
-  const icon = (name, col = C.blue, s = large ? 12 : 11) => ({ type: 'image', src: `sf-symbol:${name}`, color: col, width: s, height: s });
-  // The root gives remaining height to one flat table. Its row cells have a
-  // fixed, readable height; surplus space is shared between data rows, never
-  // inflated service cards. Avoid nested flexible columns with intrinsic height.
-  const lineHeight = large ? 20 : 13;
-  const columnGap = large ? 12 : 10;
-  const bounded = (text, size, col = C.ink, weight = 'medium', align = 'right') => ({ ...tx(text, size, col, weight), flex: 1, textAlign: align, minScale: 1 });
-  const rowIcons = { 环境: net.wifi ? 'wifi' : 'antenna.radiowaves.left.and.right', 内网: 'iphone', 公网: 'globe.asia.australia.fill', 位置: 'map.fill', 运营: 'antenna.radiowaves.left.and.right', 网关: 'wifi.router.fill', 延迟: 'timer', 出口: 'paperplane.fill', '出口 IP': 'paperplane.fill', 落地: 'mappin.and.ellipse', ASN: 'network', 组织: 'server.rack', 策略: 'arrow.triangle.branch', 来源: 'doc.text.magnifyingglass' };
-  const row = (label, value, col = C.blue) => stack([icon(rowIcons[label], col, large ? 12 : 10), tx(label, large ? 11.5 : 10, C.dim), bounded(value, large ? 12 : 10.5)], 'row', 3, { height: lineHeight, flex: 1, padding: [0, 4] });
-  const rrow = (label, value) => row(label, value, C.purple);
-  const header = stack([icon('waveform.path.ecg', C.blue, large ? 21 : 17), bounded('网络诊断雷达', large ? 20 : 17, C.ink, 'bold', 'left'), tx(proxy.ip ? `${clock(model.at)}${!large && model.cached ? ' · 缓' : ''}` : 'IPv4 未知', 10, proxy.ip ? C.dim : C.amber)], 'row', 6,
-    { height: large ? 34 : 30, padding: [0, 0, 8, 0] });
-  const localRows = [row('环境', compact(net.label, 22)), row('内网', displayIP(net.local, large, masked)), row('公网', displayIP(local.ip, large, masked)), row('位置', val(local.location)), row('运营', val(local.organization)), ...(large ? [row('网关', displayIP(net.gateway, large, masked))] : []), row('延迟', val(local.delay))];
-  const proxyRows = [rrow('出口', displayIP(proxy.ip, large, masked)), rrow('落地', val(proxy.location)), rrow('组织', val(proxy.organization)), rrow('ASN', val(proxy.asn)), rrow('策略', val(policy)), ...(large ? [rrow('来源', val(proxy.source))] : []), rrow('延迟', val(proxy.delay))];
-  const columnHeading = (title, name, col) => stack([icon(name, col, 14), bounded(title, 14, col, 'semibold', 'left')], 'row', 5,
-    { flex: 1, height: 22, padding: [0, 4], backgroundColor: col === C.blue ? C.localHeading : C.proxyHeading, borderRadius: 6 });
-  const columns = stack([
-    ...(large ? [stack([columnHeading('本地网络', rowIcons.环境, C.blue), columnHeading('代理出口', 'paperplane.fill', C.purple)], 'row', columnGap, { height: 22 })] : []),
-    ...localRows.map((left, i) => stack([left, proxyRows[i]], 'row', columnGap, { flex: 1 })),
-  ], 'column', large ? 3 : 1, { flex: 1, borderRadius: 8,
-    // Paint behind the flat table; background layers consume no vertical space.
-    backgroundGradient: { type: 'linear', colors: [C.localFill, C.localFill, C.proxyFill, C.proxyFill], stops: [0, 0.46, 0.54, 1], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 0 } } });
-  const residential = proxy.residential, score = proxy.score;
+
+function serviceStatus(result = unknown()) {
+  switch (result.state) {
+    case 'region': return [result.cc, C.region];
+    case 'reachable': return [result.cc ? result.cc + ' ✓' : '✓', C.green];
+    case 'restricted': return ['受限', C.red];
+    case 'limited': return ['部分', C.amber];
+    default: {
+      const reasons = { no_exit: '未测', challenge: '验证', timeout: '超时', connection: '连接', redirect: '跳转', rate_limit: '限流', empty: '空响应', unrecognized: '解析' };
+      return [reasons[result.reason] || (/^http_\d{3}$/.test(result.reason) ? result.reason.slice(5) : '未知'), C.dim];
+    }
+  }
+}
+
+function text(value, size, color = C.ink, weight = 'medium') {
+  return { type: 'text', text: value && value !== '未知' ? value : '—', font: { size, weight }, textColor: color, maxLines: 1, minScale: 1 };
+}
+function fit(value, size, color, weight, textAlign = 'left') {
+  return { ...text(value, size, color, weight), flex: 1, textAlign };
+}
+function row(children, gap, box = {}) {
+  return { type: 'stack', direction: 'row', alignItems: 'center', children, gap, ...box };
+}
+function column(children, gap, box = {}) {
+  return { type: 'stack', direction: 'column', alignItems: 'start', children, gap, ...box };
+}
+function symbol(name, color, size) {
+  return { type: 'image', src: 'sf-symbol:' + name, color, width: size, height: size };
+}
+function radarIcon(size) {
+  const src = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
+    "<circle cx='16' cy='16' r='16' fill='#007F76'/><circle cx='16' cy='16' r='11.5' fill='none' stroke='#8BEADD' stroke-width='1.4'/>" +
+    "<circle cx='16' cy='16' r='6' fill='none' stroke='#8BEADD' stroke-width='1.4'/><path d='M16 16V5A11 11 0 0 1 25 9Z' fill='#54D9BD'/>" +
+    "<path d='M16 16L25 9' stroke='white' stroke-width='2' stroke-linecap='round'/><circle cx='11' cy='20' r='2.3' fill='white'/></svg>";
+  return { type: 'image', src, width: size, height: size };
+}
+function quality(proxy, large, small) {
+  const { residential, score } = proxy;
   const property = residential === true ? '住宅网络' : residential === false ? '机房 / 商业' : '属性未知';
-  const propertyIcon = residential === true ? 'house.fill' : residential === false ? 'building.2.fill' : 'questionmark.circle.fill';
-  const propertyColor = residential === true ? C.green : residential === false ? C.amber : C.dim;
-  const scoreColor = score === null ? C.dim : score >= 70 ? C.red : score >= 40 ? C.amber : C.green;
-  const scoreIcon = score === null ? 'questionmark.shield' : score >= 70 ? 'exclamationmark.shield.fill' : 'checkmark.shield.fill';
-  const scoreText = score === null ? '无数据' : `${score} · ${score >= 70 ? '高风险' : score >= 40 ? '中风险' : '低风险'}`;
-  const statusFill = col => col === C.green ? C.greenFill : col === C.amber ? C.amberFill : col === C.red ? C.redFill : C.fill;
-  const qualityItem = (name, text, col) => stack([icon(name, col, large ? 12 : 10), bounded(text, large ? 11 : 10.5, col, 'medium', 'left')], 'row', 4,
-    { flex: 1, height: large ? 22 : 14, padding: [large ? 3 : 0, 4], backgroundColor: statusFill(col), borderRadius: large ? 6 : 5 });
-  const quality = stack([qualityItem(propertyIcon, property, propertyColor), qualityItem(scoreIcon, `IPPure ${scoreText}`, scoreColor)], 'row', columnGap,
-    { height: large ? 22 : 14 });
-  const serviceIcons = { NF: 'film.fill', DP: 'sparkles.tv', TK: 'music.note', GPT: 'bubble.left.and.bubble.right.fill', CL: 'asterisk', GM: 'sparkles' };
-  const reasonText = result => ({ no_exit: '未测', challenge: '验证', timeout: '超时', connection: '连接', redirect: '跳转', rate_limit: '限流', empty: '空', unrecognized: '解析' }[result.reason] || (result.reason?.startsWith('http_') ? result.reason.slice(5) : '?'));
-  const service = (label, ids) => stack([...(large ? [stack([tx(label, 10, C.dim)], 'row', 0, { width: 22, height: 18 })] : []), ...ids.map(id => {
-    const result = checks[id] || unknown();
-    const mark = !model.enabled ? '—' : result.state === 'region' ? result.cc : result.state === 'reachable' ? `${result.cc ? result.cc + ' ' : ''}✓` : result.state === 'restricted' ? '×' : result.state === 'limited' ? '◐' : reasonText(result);
-    const col = !model.enabled || result.state === 'unknown' ? C.dim : result.state === 'region' ? C.purple : result.state === 'reachable' ? C.green : result.state === 'restricted' ? C.red : C.amber;
-    const serviceFill = !model.enabled || result.state === 'unknown' ? C.fill : result.state === 'restricted' ? C.redFill : result.state === 'limited' ? C.amberFill
-      : ['NF', 'DP', 'TK'].includes(id) ? C.localFill : C.proxyFill;
-    return stack([...(large ? [icon(serviceIcons[id], label === '影视' ? C.blue : C.purple, 12)] : []), bounded(`${id} ${mark}`, large ? 11 : 10, col, 'medium', large ? 'left' : 'center')], 'row', large ? 4 : 0,
-      { flex: 1, height: large ? 18 : 14, padding: [0, large ? 4 : 0], borderRadius: 5, backgroundColor: serviceFill });
-  })], 'row', large ? 6 : 3, { height: large ? 18 : 14 });
-  const servicePanel = large ? stack([service('影视', ['NF', 'DP', 'TK']), service('AI', ['GPT', 'CL', 'GM'])], 'column', 2, { height: 38 })
-    : service('', SERVICE_IDS);
-  let footer = !model.enabled ? '服务检测已关闭' : !proxy.ip ? 'IPv4 未知 · 未检测服务' : `${model.cached ? '缓存' : '检测'} ${clock(model.checkedAt)} · ✓ 页面 / 地区码不代表解锁`;
-  if (large && proxy.ip && proxy.source !== 'IPPure') footer = '备用 IP 来源 · IPPure 评分不可用';
-  // Minimum content budgets: medium 152 pt, large 325 pt. Extra height goes
-  // to the main table, so 155/170 and 345/376 pt surfaces keep a compact footer.
-  return { type: 'widget', padding: large ? [8, 10] : [4, 10], gap: large ? 5 : 1, backgroundColor: C.bg,
-    backgroundGradient: { type: 'linear', colors: [C.glowBlue, C.bg, C.glowPurple], stops: [0, 0.55, 1], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } },
-    refreshAfter: new Date(model.at + 60_000).toISOString(), children: [header, columns, quality, servicePanel,
-      ...(large ? [stack([icon('clock', C.dim, 10), bounded(footer, 9.5, C.dim, 'medium', 'left')], 'row', 4, { height: 12 })] : [])] };
+  const icon = residential === true ? 'house.fill' : residential === false ? 'building.2.fill' : 'questionmark.circle';
+  const rated = Number.isFinite(score);
+  const [level, color] = !rated ? ['无评分', C.dim] : score >= 70 ? ['高风险', C.red]
+    : score >= 40 ? ['中风险', C.amber] : ['低风险', C.green];
+  const size = large ? 12 : 10.5;
+  const items = small ? [] : [symbol(icon, C.dim, size), fit(property, size)];
+  items.push(text('IPPure', size, C.dim), text(rated ? score + ' · ' + level : level, size, color, 'semibold'));
+  if (rated && !small) {
+    // Keep zero and a missing score distinct. Never pass zero flex to a segment.
+    const part = (flex, backgroundColor) => row([], 0, { flex, height: 5, backgroundColor });
+    items.push(row([...(score > 0 ? [part(score, color)] : []), ...(score < 100 ? [part(100 - score, C.track)] : [])],
+      0, { width: large ? 56 : 40, height: 5, borderRadius: 2.5 }));
+  }
+  return row(items, large ? 7 : 4, { height: large ? 28 : 18, padding: [0, large ? 9 : 6, 0, large ? 9 : 6], backgroundColor: C.surface, borderRadius: large ? 8 : 5 });
+}
+function servicePanel(model, large, small) {
+  if (!model.enabled || !model.proxy.ip) {
+    const message = model.enabled ? '缺少 IPv4，服务未检测' : '服务检测已关闭';
+    return row([symbol('pause.circle', C.dim, 13), fit(message, small ? 10 : 12, C.dim)], 5, { height: large ? 28 : 20 });
+  }
+  const cell = id => {
+    const [status, color] = serviceStatus(model.checks[id]);
+    const name = SERVICE_NAMES[id];
+    if (large) return row([fit(name, 11.5), text(status, 11, color, 'semibold')], 3,
+      { height: 23, flex: 1, padding: [0, 6, 0, 6], backgroundColor: C.surface, borderRadius: 6 });
+    if (small) return row([fit(id + ' ' + (status === '空响应' ? '空' : status), 10, color, 'semibold', 'center')], 0, { height: 14, flex: 1 });
+    return column([text(name, 10, C.dim), text(status, 10.5, color, 'semibold')], 1, { height: 26, flex: 1, alignItems: 'center' });
+  };
+  if (!small && !large) return row(SERVICE_IDS.map(cell), 1, { height: 26 });
+  const lines = [0, 3].map(start => row(SERVICE_IDS.slice(start, start + 3).map(cell), large ? 5 : 1, { height: large ? 23 : 14 }));
+  if (small) return column(lines, 2, { height: 30 });
+  const stamp = (model.cached ? '含缓存 · 最早 ' : '检测于 ') + clock(model.checkedAt);
+  return column([
+    row([fit('服务探测', 13, C.ink, 'semibold'), text(stamp, 11, C.dim)], 6, { height: 17 }),
+    ...lines,
+    row([fit('✓ 页面可达   ·   地区码来自服务响应', 10.5, C.dim)], 0, { height: 14 }),
+  ], 4, { height: 89 });
+}
+
+function routes(model, large, small, masked) {
+  const { net, local, proxy, policy } = model;
+  const ip = value => displayIP(value, large, masked);
+  const heading = (icon, title, color, delay) => row([
+    symbol(icon, color, large ? 15 : 12), fit(title, large ? 13 : 11, color, 'semibold'),
+    text(delay, large ? 12 : 10.5, / ms$/.test(delay) ? color : C.amber, 'semibold'),
+  ], 4, { height: large ? 17 : 14, flex: 1 });
+  const address = value => row([fit(value, large ? 17 : 14, C.ink, 'bold')], 0, { height: large ? 22 : 17, ...(!small && { flex: 1 }) });
+  const detail = (label, value) => row([text(label, large ? 11.5 : 10, C.dim), fit(value, large ? 12 : 10.5, C.ink, 'medium', 'right')], 5,
+    { height: large ? 16 : 13, flex: 1 });
+  const location = (value, suffix) => row([fit(value, large ? 12 : 10.5, C.dim),
+    ...(!large ? [fit(suffix, 10.5, C.dim, 'medium', 'right')] : [])], 3, { height: large ? 16 : 13, flex: 1 });
+  const exit = proxy.ip ? ip(proxy.ip) : 'IPv4 未知';
+  const proxyHeading = heading('paperplane.fill', '代理出口', C.proxy, proxy.delay);
+  if (small) {
+    // A single route keeps the exit address legible on a square widget.
+    return column([proxyHeading, address(exit), detail('落地', proxy.location), detail('策略', policy)], 1, { flex: 1 });
+  }
+
+  // Share the remaining height row by row so both sides keep the same baselines.
+  const pair = (left, right, box = { flex: 1 }) => row([left, right], large ? 20 : 16, box);
+  return column([
+    pair(heading(net.wifi ? 'wifi' : 'antenna.radiowaves.left.and.right', '本地直连', C.local, local.delay), proxyHeading),
+    pair(address(local.ip ? ip(local.ip) : '公网未知'), address(exit), { height: large ? 22 : 18 }),
+    pair(location(local.location, local.organization), location(proxy.location, proxy.asn)),
+    pair(detail('网络', net.label), detail('组织', proxy.organization)),
+    pair(detail('内网', ip(net.local)), detail('策略', policy)),
+    ...(large ? [
+      pair(detail('运营商', local.organization), detail('ASN', proxy.asn)),
+      pair(detail('网关', ip(net.gateway)), detail('来源', proxy.source)),
+    ] : []),
+  ], large ? 2 : 0, { flex: 1 });
+}
+
+export function renderRadar(model, ctx) {
+  const env = ctx.env || {}, hint = String(env.RADAR_LAYOUT || 'auto').toLowerCase();
+  const family = ctx.widgetFamily || ctx.family || ctx.widget?.family || '';
+  const auto = !['small', 'medium', 'large'].includes(hint);
+  const large = hint === 'large' || (auto && /large|extra/i.test(family));
+  const small = hint === 'small' || (auto && /small/i.test(family));
+  const masked = String(env.RADAR_MASK_IP) === 'true';
+  const title = small ? '网络雷达' : '网络诊断雷达';
+  const time = clock(model.at);
+  let stamp = time;
+  if (!large && model.cached) {
+    stamp = '缓存 ' + clock(model.checkedAt);
+    if (!small) stamp += '   更新 ' + time;
+  }
+  const header = row([radarIcon(large ? 24 : 17), fit(title, large ? 18 : small ? 12 : 14, C.ink, 'bold'),
+    text(stamp, large ? 12 : 10, C.dim)], large ? 7 : 5, { height: large ? 25 : 18 });
+  const x = large ? 14 : small ? 10 : 11, y = large ? 11 : small ? 7 : 5;
+  return {
+    type: 'widget', backgroundColor: C.bg, padding: [y, x, y, x], gap: large ? 7 : small ? 3 : 2,
+    refreshAfter: new Date(model.at + 60_000).toISOString(),
+    children: [header, routes(model, large, small, masked), quality(model.proxy, large, small), servicePanel(model, large, small)],
+  };
 }
 export default async function(ctx) { return renderRadar(await collectRadar(ctx), ctx); }

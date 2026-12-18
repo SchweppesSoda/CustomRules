@@ -7,6 +7,9 @@ function setup(t, opts) {
   t.mock.method(Date, 'now', () => f.state.now);
   return f;
 }
+function serviceCells(tree) {
+  return walk(tree.children[3]).filter(n => n.flex === 1 && n.children?.length === 2);
+}
 test('one IPPure response supplies all exit fields; direct and selected policies stay separate', async t => {
   const f = setup(t), result = await radar.collectRadar(f.ctx);
   assert.equal(result.proxy.ip, f.state.ip);
@@ -29,7 +32,7 @@ test('GPT timeout is unknown even when exit lookup succeeds', async t => {
   const result = await radar.collectRadar(f.ctx);
   assert.equal(result.checks.GPT.state, 'unknown');
   const tree = radar.renderRadar(result, f.ctx);
-  assert.ok(texts(tree).includes('GPT 连接'));
+  assert.deepEqual(texts(serviceCells(tree)[3]), ['ChatGPT', '连接']);
 });
 test('all requests failing returns valid widget without any successful check', async t => {
   const f = setup(t, { allFail: true });
@@ -37,7 +40,32 @@ test('all requests failing returns valid widget without any successful check', a
   assert.equal(tree.type, 'widget');
   assert.equal(texts(tree).some(s => s.includes('✓')), false);
   assert.equal(serviceCalls(f.calls).length, 0);
-  assert.equal(texts(tree).includes('IPPure 无数据'), true);
+  for (const value of ['IPv4 未知', 'IPPure', '无评分', '缺少 IPv4，服务未检测']) assert.ok(texts(tree).includes(value));
+  assert.equal(texts(tree).filter(v => v === '请求失败').length, 2);
+  assert.equal(texts(tree).includes('超时'), false);
+});
+test('HTTP errors, transport failures and successful timings remain distinct', async t => {
+  const f = setup(t);
+  f.state.replies.set('baidu', { status: 503 });
+  f.state.replies.set('generate_204', new Error('offline'));
+  const model = await radar.collectRadar(f.ctx);
+  assert.equal(model.local.delay, 'HTTP 503');
+  assert.equal(model.proxy.delay, '请求失败');
+  for (const layout of ['medium', 'large']) {
+    const headers = radar.renderRadar(model, { env: { RADAR_LAYOUT: layout } }).children[1].children[0];
+    assert.deepEqual(texts(headers), ['本地直连', 'HTTP 503', '代理出口', '请求失败']);
+  }
+});
+test('a request failing after its time budget shows a timeout', async t => {
+  const f = setup(t), get = f.ctx.http.get;
+  f.ctx.http.get = async (url, options) => {
+    if (url.includes('generate_204')) {
+      f.state.now += options.timeout;
+      throw new Error('deadline');
+    }
+    return get(url, options);
+  };
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.delay, '超时');
 });
 test('challenge pages, empty success, redirects and 500 errors cannot become reachable', async t => {
   const f = setup(t);
@@ -128,7 +156,7 @@ test('manual force bypasses caches, disable makes zero service requests', async 
   f.ctx.env.RADAR_SERVICES_ENABLED = 'false'; f.calls.length = 0;
   const tree = await radar.default(f.ctx);
   assert.equal(serviceCalls(f.calls).length, 0);
-  assert.equal(texts(tree).filter(v => v.endsWith(' —')).length, 6);
+  assert.deepEqual(texts(tree.children[3]), ['服务检测已关闭']);
 });
 test('cache expiry and explicit zero TTL request fresh data', async t => {
   const f = setup(t);
@@ -146,17 +174,26 @@ test('storage failures do not prevent rendering or leak raw errors', async t => 
   assert.equal(tree.type, 'widget');
   assert.equal(JSON.stringify(tree).includes('PRIVATE'), false);
 });
-test('accepted medium layout has six rows per column and icons, ASN, organization and services', async t => {
-  const f = setup(t), tree = await radar.default(f.ctx);
-  const columns = tree.children[1];
-  assert.equal(columns.children.length, 6);
-  for (const row of columns.children) {
-    assert.equal(row.children.length, 2);
-    assert.ok(row.children.every(cell => cell.children[0].type === 'image'));
+test('medium and large align direct and proxy timings, IPs and metadata', async t => {
+  const f = setup(t), model = await radar.collectRadar(f.ctx);
+  for (const layout of ['medium', 'large']) {
+    const tree = radar.renderRadar(model, { env: { RADAR_LAYOUT: layout } });
+    const rows = tree.children[1].children;
+    assert.equal(rows.length, layout === 'large' ? 7 : 5);
+    for (const row of rows) {
+      assert.equal(row.children.length, 2);
+      assert.equal(row.children[0].height, row.children[1].height);
+      assert.ok(row.children.every(cell => cell.flex === 1));
+    }
+    assert.deepEqual(texts(rows[0]), ['本地直连', '0 ms', '代理出口', '0 ms']);
+    assert.deepEqual(texts(rows[1]), [model.local.ip, model.proxy.ip]);
+    assert.ok(rows[0].children.every(c => c.children[0].src.startsWith('sf-symbol:')));
+    for (const value of ['内网', '组织', '策略', '中国电信', 'AS64496', model.net.label, model.proxy.organization]) {
+      assert.ok(texts(tree).includes(value), value);
+    }
+    for (const label of ['网关', '来源']) assert.equal(texts(tree).includes(label), layout === 'large');
+    assert.ok(tree.children[0].children[0].src.startsWith('data:image/svg+xml,'));
   }
-  for (const value of ['内网', '组织', 'ASN', '策略', '中国电信', 'AS64496']) assert.equal(texts(tree).includes(value), true, value);
-  for (const id of ['NF', 'DP', 'TK', 'GPT', 'CL', 'GM']) assert.ok(texts(tree).some(v => v.startsWith(id + ' ')), id);
-  assert.equal(walk(tree).filter(n => n.type === 'image').every(n => n.src.startsWith('sf-symbol:')), true);
 });
 test('both layouts keep every data value on one line, including organization and unexpected IPv6', async t => {
   const f = setup(t);
@@ -165,9 +202,10 @@ test('both layouts keep every data value on one line, including organization and
   model.proxy.ip = '2001:db8:85a3:8d3:1319:8a2e:370:7348';
   model.proxy.organization = 'Very Long International Organization Name';
   const tree = radar.renderRadar(model, f.ctx), values = texts(tree);
-  assert.equal(values.filter(v => v.startsWith('IPPure ')).length, 1);
+  assert.equal(texts(tree.children[2]).filter(v => v === 'IPPure').length, 1);
+  assert.deepEqual(texts(tree.children[1].children.at(-1).children[1]), ['来源', 'IPPure']);
   assert.equal(values.filter(v => v === '机房 / 商业').length, 1);
-  assert.equal(values.filter(v => v.startsWith('GPT ')).length, 1);
+  assert.equal(values.filter(v => v === 'ChatGPT').length, 1);
   assert.equal(values.includes('网关'), true);
   const ip = walk(tree).find(n => n.text === model.proxy.ip);
   assert.equal(ip.maxLines, 1);
@@ -207,31 +245,33 @@ test('IPv4 mirror failure can fall back to a validated IPv4 official response', 
   assert.equal(model.proxy.source, 'IPPure');
 });
 
-test('service names and results stay in the same text block in aligned cells', async t => {
-  const f = setup(t);
+test('service cells keep labels paired with evidence in all sizes', async t => {
+  const f = setup(t), model = await radar.collectRadar(f.ctx);
+  model.checks.NF.state = 'limited';
+  model.checks.DP.state = 'restricted';
   for (const layout of ['medium', 'large']) {
-    f.ctx.env.RADAR_LAYOUT = layout;
-    const tree = await radar.default(f.ctx);
-    const panel = tree.children[3];
-    if (layout === 'medium') {
-      assert.equal(panel.children.length, 6);
-      assert.equal(panel.height, 14);
-      assert.ok(panel.children.every(cell => cell.flex === 1 && cell.children[0].type === 'text'));
-      continue;
-    }
-    const rows = panel.children;
-    assert.equal(rows.length, 2);
-    assert.equal(panel.height, 38);
-    assert.equal(rows[0].children[0].width, rows[1].children[0].width);
-    for (const row of rows) {
-      assert.equal(row.children.length, 4);
-      for (const cell of row.children.slice(1)) {
-        assert.equal(cell.flex, 1);
-        assert.equal(cell.children[0].type, 'image');
-        assert.match(cell.children[1].text, /^(NF|DP|TK|GPT|CL|GM) (?:(?:[A-Z]{2} )?[✓×◐?—]|[A-Z]{2,3})$/);
-        assert.equal(cell.children[1].textAlign, 'left');
-      }
-    }
+    const tree = radar.renderRadar(model, { env: { RADAR_LAYOUT: layout } });
+    const cells = serviceCells(tree);
+    assert.deepEqual(cells.map(texts), [
+      ['Netflix', '部分'], ['Disney+', '受限'], ['TikTok', 'JP ✓'],
+      ['ChatGPT', 'JP'], ['Claude', 'JP'], ['Gemini', 'JPN'],
+    ]);
+    assert.ok(cells.every(cell => cell.direction === (layout === 'large' ? 'row' : 'column')));
+  }
+  const small = radar.renderRadar(model, { widgetFamily: 'systemSmall' });
+  assert.deepEqual(texts(small.children[3]), ['NF 部分', 'DP 受限', 'TK JP ✓', 'GPT JP', 'CL JP', 'GM JPN']);
+  assert.ok(texts(small).includes(model.proxy.ip));
+  assert.ok(!texts(small).includes(model.local.ip));
+});
+test('score shading handles both endpoints, risk thresholds and unavailable data', async t => {
+  const f = setup(t), model = await radar.collectRadar(f.ctx);
+  for (const [score, level] of [[0, '低风险'], [39, '低风险'], [40, '中风险'], [69, '中风险'], [70, '高风险'], [100, '高风险'], [null, '无评分']]) {
+    model.proxy.score = score;
+    const bar = radar.renderRadar(model, f.ctx).children[2];
+    assert.ok(texts(bar).includes(score === null ? level : score + ' · ' + level));
+    const meter = bar.children.find(c => c.type === 'stack');
+    if (score === null) assert.equal(meter, undefined);
+    else assert.deepEqual(meter.children.map(c => c.flex), [score, 100 - score].filter(Boolean));
   }
 });
 test('masking hides all displayed address values without changing detection', async t => {
@@ -278,32 +318,35 @@ function checkAllocation(node, allocatedHeight) {
   }
 }
 
-test('native layout reserves every row, bounds title and values, and fits medium/large height budgets', async t => {
-  const f = setup(t, { ip: '2001:db8:85a3:8d3:1319:8a2e:370:7348' });
-  const model = await radar.collectRadar(f.ctx);
+test('long fields and failure states fit all three native widget height budgets', async t => {
+  const f = setup(t), model = await radar.collectRadar(f.ctx);
   model.net.label = 'Very long wireless network name '.repeat(5);
   model.proxy.organization = 'Very long organization name '.repeat(5);
   model.local.location = '很长的地区名称'.repeat(10);
-  for (const [family, budget] of [['systemMedium', 155], ['systemLarge', 329]]) {
-    f.ctx.env.RADAR_LAYOUT = 'auto'; f.ctx.widgetFamily = family;
-    const tree = radar.renderRadar(model, f.ctx);
-    assert.ok(reservedHeight(tree) <= budget);
-    for (const height of [budget, budget + 15, budget + 47]) checkAllocation(tree, height);
-    const title = walk(tree).find(n => n.text === '网络诊断雷达');
-    assert.equal(title.flex, 1); assert.equal(title.maxLines, 1);
-    const location = walk(tree).find(n => n.text === model.local.location);
-    assert.equal(location.flex, 1); assert.equal(location.maxLines, 1);
-    // Only the main table absorbs surplus root height. Footer rows stay compact.
-    assert.deepEqual(tree.children.filter(c => c.flex), [tree.children[1]]);
-    assert.ok(walk(tree).filter(n => n.type === 'stack' && !n.height).every(n => n.flex === 1));
+  const offline = await radar.collectRadar(fixture({ allFail: true }).ctx);
+  for (const [family, budget] of [['systemSmall', 155], ['systemMedium', 155], ['systemLarge', 329], ['systemExtraLarge', 376]]) {
+    for (const data of [model, offline, { ...model, enabled: false }]) {
+      const tree = radar.renderRadar(data, { widgetFamily: family });
+      assert.ok(reservedHeight(tree) <= budget);
+      for (const height of [budget, budget + 15, budget + 47]) checkAllocation(tree, height);
+      const title = tree.children[0].children[1];
+      assert.equal(title.text, family === 'systemSmall' ? '网络雷达' : '网络诊断雷达');
+      assert.equal(title.flex, 1);
+      assert.ok(walk(tree).filter(n => n.type === 'text').every(n => n.maxLines === 1 && n.minScale === 1));
+      assert.deepEqual(tree.children.filter(c => c.flex), [tree.children[1]]);
+      if (data === model && family !== 'systemSmall') {
+        for (const value of [model.local.location, model.net.label, model.proxy.organization]) {
+          assert.equal(walk(tree).find(n => n.text === value).flex, 1);
+        }
+      }
+    }
   }
 });
-
 test('normal pages containing CAPTCHA resources remain usable, real interstitials do not', async t => {
   const f = setup(t), r = await radar.collectRadar(f.ctx);
   for (const id of ['NF', 'DP', 'TK']) assert.equal(r.checks[id].state, 'reachable', id);
   for (const id of ['GPT', 'CL', 'GM']) assert.equal(r.checks[id].state, 'region', id);
-  assert.ok(texts(radar.renderRadar(r, f.ctx)).includes('CL JP'));
+  assert.deepEqual(texts(serviceCells(radar.renderRadar(r, f.ctx))[4]), ['Claude', 'JP']);
   f.ctx.script.name = '网络诊断雷达 · 立即检测';
   f.state.replies.set('disney', { status: 403, body: '<html><title>Just a moment...</title><script src="/cdn-cgi/challenge-platform/x"></script></html>' });
   assert.equal((await radar.collectRadar(f.ctx)).checks.DP.reason, 'challenge');
@@ -339,21 +382,25 @@ test('plain HTTP failures and unexpected content retain diagnostic reasons, not 
   assert.equal(r.checks.DP.reason, 'http_403');
   assert.equal(r.checks.TK.reason, 'rate_limit');
   assert.equal(r.checks.GM.reason, 'unrecognized');
-  const values = texts(radar.renderRadar(r, f.ctx));
-  for (const expected of ['DP 403', 'TK 限流', 'GM 解析']) assert.ok(values.includes(expected));
+  const cells = serviceCells(radar.renderRadar(r, f.ctx)).map(texts);
+  assert.deepEqual(cells[1], ['Disney+', '403']);
+  assert.deepEqual(cells[2], ['TikTok', '限流']);
+  assert.deepEqual(cells[5], ['Gemini', '解析']);
 });
 
-test('large columns have seven aligned rows with latency last; medium reserves title breathing room', async t => {
-  const f = setup(t), model = await radar.collectRadar(f.ctx);
-  const medium = radar.renderRadar(model, f.ctx);
-  assert.ok(medium.children[0].padding[2] + medium.gap >= 9);
-  assert.equal(walk(medium).find(n => n.text === '网络诊断雷达').font.size, 17);
-  f.ctx.env.RADAR_LAYOUT = 'large';
-  const large = radar.renderRadar(model, f.ctx);
-  const rows = large.children[1].children.slice(1);
-  assert.equal(rows.length, 7);
-  for (const row of rows) assert.equal(row.children[0].height, row.children[1].height);
-  assert.ok(rows.at(-1).children.every(cell => texts(cell).includes('延迟')));
-  assert.ok(texts(rows.at(-2).children[1]).includes('来源'));
-  assert.equal(walk(large).find(n => n.text === '网络诊断雷达').font.size, 20);
+test('backup IP source leaves cache age and disabled state visible', async t => {
+  const f = setup(t, { pureFails: true });
+  await radar.collectRadar(f.ctx);
+  f.state.now += 120_000;
+  const model = await radar.collectRadar(f.ctx);
+  assert.equal(model.cached, true);
+  for (const layout of ['small', 'medium', 'large']) {
+    const ctx = { env: { RADAR_LAYOUT: layout } };
+    const tree = radar.renderRadar(model, ctx);
+    assert.ok(texts(tree).some(v => v.includes('缓存')));
+    assert.ok(texts(tree).includes('无评分'));
+    if (layout === 'large') assert.ok(texts(tree).includes('ip-api'));
+    const off = radar.renderRadar({ ...model, cached: false, enabled: false }, ctx);
+    assert.deepEqual(texts(off.children[3]), ['服务检测已关闭']);
+  }
 });

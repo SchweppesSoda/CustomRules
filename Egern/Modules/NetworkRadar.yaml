@@ -1,5 +1,5 @@
 ﻿name: 网络诊断雷达
-description: 本地网络、IPv4 出口 / ASN / IPPure 评分及影视 / AI 探测。全部字段单行省略，放大标题，正文分配剩余高度，服务区紧凑显示；“立即检测”绕过缓存。服务页面与地区信息分开显示，不等于解锁。
+description: 对照直连与代理的公网地址和请求耗时，查看出口属性、IPPure 风险分和六项服务的探测结果。“立即检测”跳过缓存。
 author: SchweppesSoda
 homepage: https://github.com/SchweppesSoda/CustomRules
 icon: waveform.path.ecg
@@ -7,12 +7,13 @@ icon: waveform.path.ecg
 env_schema:
   RADAR_LAYOUT:
     name: 显示布局
-    description: auto 自动识别小组件尺寸；large 强制大号布局；medium 强制中号布局。
+    description: auto 跟随桌面组件尺寸。小号显示出口摘要，中号对照两条线路，大号补充网关、信息来源与服务详情。
     default_value: auto
     options:
       - auto
       - large
       - medium
+      - small
   RADAR_POLICY:
     name: 出口检测策略
     description: 填写配置中实际存在的策略名。出口信息、代理延迟和全部服务探测均走此策略；本地公网与延迟固定 DIRECT。
@@ -24,7 +25,7 @@ env_schema:
     options: ["false", "true"]
   RADAR_SERVICES_ENABLED:
     name: 影视与 AI 探测
-    description: 关闭时仅获取网络与出口信息，服务显示 —。勾表示页面可达，紫色地区码仅为地区信息；失败显示验证、连接、限流等原因。
+    description: 关闭后仅获取网络与出口信息。勾表示页面可达，单独的地区码仅表示地区。验证、连接、限流等提示表示未能确认结果。
     default_value: "true"
     options: ["true", "false"]
   RADAR_LOCAL_CACHE_SECONDS:
@@ -39,12 +40,12 @@ env_schema:
 scriptings:
   - generic:
       name: 网络诊断雷达
-      script_url: https://raw.githubusercontent.com/SchweppesSoda/CustomRules/refs/heads/main/Egern/Modules/NetworkRadar.js?v=20260909-radar-v2.6
+      script_url: https://raw.githubusercontent.com/SchweppesSoda/CustomRules/refs/heads/main/Egern/Modules/NetworkRadar.js
       update_interval: 300
       timeout: 30
   - generic:
       name: 网络诊断雷达 · 立即检测
-      script_url: https://raw.githubusercontent.com/SchweppesSoda/CustomRules/refs/heads/main/Egern/Modules/NetworkRadar.js?v=20260909-radar-v2.6
+      script_url: https://raw.githubusercontent.com/SchweppesSoda/CustomRules/refs/heads/main/Egern/Modules/NetworkRadar.js
       update_interval: 300
       timeout: 30
 
