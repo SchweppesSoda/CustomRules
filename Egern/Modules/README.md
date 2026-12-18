@@ -15,10 +15,11 @@
 
 直连固定使用 `DIRECT`。代理出口和六项服务共用 `RADAR_POLICY`，默认值为 `Proxy`，须在当前配置中存在。检测不会自动跟随各业务分流组。
 
-- 代理出口优先显示中文短名，例如“美国 · 洛杉矶”。地区与城市同名时只显示一次。未收录的地区优先显示两位代码，城市保留原名。服务区统一使用两位地区码，分别取自各服务的响应。
+- 代理出口通过同一策略并行查询 IPPure 和 [IP-API](https://ip-api.com/docs/api:json)。IP-API 使用免费 HTTP 接口和 `lang=zh-CN`，自行识别出口，URL 中不携带 IPPure 的地址。只有响应成功且两个有效 IPv4 完全一致时，才采用 IP-API 的中文国家和城市名。同名时只显示一次。
+- IP-API 超时、出口不一致或缺少中文地名时，缺失字段回到 IPPure 的结果。国家名优先利用系统 `Intl.DisplayNames` 和 IPPure 地区码显示中文，系统不支持时保留地区码。城市保留原文。服务区使用两位地区码，分别取自各服务的响应。
 - 两侧的毫秒值分别是请求百度首页和 Cloudflare 探测地址的耗时。收到 HTTP 错误时显示状态码，无响应且用满两秒时显示“超时”，其他请求异常显示“请求失败”。
-- 出口默认查询 IPv4：先请求 `https://my.123169.xyz/v1/info`（[clash-ip-checker 采用的 IPPure 镜像](https://github.com/tombcato/clash-ip-checker/blob/docker/core/sources/ippure.py)），失败再尝试 `my.ippure.com/v1/info`，最后使用原 ip-api HTTP 备用接口。所有响应仍必须校验为 IPv4，不能仅依赖域名的地址族。均失败时显示 `IPv4 未知`，不回填 IPv6、不继续服务检测。
-- IPPure 同一次响应提供 IP、ASN、组织、地区、住宅属性、评分。ip-api 备用响应会清空住宅属性和评分，不沿用其它 IP 的评分。`isResidential` 只表示住宅分类，不证明“原生 IP”。[IPPure 官方说明](https://ippure.com/faq)不计算 IPv6 的 IPPure 系数。
+- 出口、ASN、组织、住宅属性与评分取自同一份 IPPure 响应。优先查询 [IPv4 镜像](https://my.123169.xyz/v1/info)，未取得有效 IPv4 时再查[官方接口](https://ippure.com/MyIP-Info-API)。`isResidential` 只表示住宅分类。[IPPure 官方说明](https://ippure.com/faq)不计算 IPv6 的 IPPure 系数。
+- 两个 IPPure 入口均不可用时，保留 IP-API 独立返回的 IPv4、ASN 和组织，来源显示为 `ip-api`，不显示未经比对的地名、住宅属性和评分。所有来源都未返回有效 IPv4 时显示“IPv4 未知”，跳过服务探测。
 - IPv4 查询约束只针对出口信息：Egern 公开的 `ctx.http` 没有逐请求指定地址族的参数，影视 / AI 仍通过指定策略连接原站点，不能保证各站请求均为 IPv4，结果不应当作已确认的“IPv4 解锁”。模块不修改全局 IPv6 或 DNS 设置。
 - IPPure 风险分低于 40 为低风险，40 至 69 为中风险，70 至 100 为高风险。条形长度随分数增加。缺失、类型错误或超界显示“无评分”。评分仅供参考。
 - `✓` 表示页面可达，紫色地区码表示服务报告的地区。两者均无法确认播放、登录或订阅权限。“受限”表示服务明确限制该地区。“部分”表示 Netflix 的一个样本片目返回 404，另一个可达。

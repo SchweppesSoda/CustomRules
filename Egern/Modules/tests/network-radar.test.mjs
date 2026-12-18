@@ -10,14 +10,18 @@ function setup(t, opts) {
 function serviceCells(tree) {
   return walk(tree.children[3]).filter(n => n.flex === 1 && n.children?.length === 2);
 }
-test('one IPPure response supplies all exit fields; direct and selected policies stay separate', async t => {
+test('independent self-IP requests use the selected policy, without sending the first IP to the second', async t => {
   const f = setup(t), result = await radar.collectRadar(f.ctx);
   assert.equal(result.proxy.ip, f.state.ip);
   assert.equal(result.proxy.asn, 'AS64496');
   assert.equal(result.proxy.score, 18);
   assert.equal(result.proxy.organization, 'Example Network');
-  assert.equal(f.calls.some(c => c.url.includes('ip-api.com')), false);
-  assert.equal(f.calls.length, 11);
+  assert.equal(result.proxy.location, '日本 · 东京');
+  const geo = f.calls.filter(c => c.url.includes('ip-api.com'));
+  assert.equal(geo.length, 1);
+  assert.equal(geo[0].url, 'http://ip-api.com/json/?lang=zh-CN');
+  assert.ok(geo[0].timeout > 0 && geo[0].timeout <= 4000);
+  assert.equal(f.calls.length, 12);
   for (const call of f.calls) {
     assert.equal(call.policy, /ipip.net|baidu.com/.test(call.url) ? 'DIRECT' : 'Proxy');
     assert.equal(call.redirect, 'manual');
@@ -32,11 +36,12 @@ test('compact US exit and matching AI region codes render in every size', async 
   f.state.replies.set('ippure.com', { body: {
     ip: f.state.ip, countryCode: 'US', country: 'United States', city: 'Los Angeles', asn: 64496,
   } });
+  f.state.replies.set('ip-api.com', { body: { status: 'success', query: f.state.ip, country: '美国', city: '洛杉矶' } });
   f.state.replies.set('cdn-cgi/trace', { body: 'loc=US\n' });
   f.state.replies.set('gemini', { body: '[0,2,1,200,"USA"]' });
   const model = await radar.collectRadar(f.ctx);
   assert.equal(model.proxy.location, '美国 · 洛杉矶');
-  assert.equal(f.calls.length, 11);
+  assert.equal(f.calls.length, 12);
   for (const layout of ['small', 'medium', 'large']) {
     const tree = radar.renderRadar(model, { env: { RADAR_LAYOUT: layout } });
     assert.ok(texts(tree).includes('美国 · 洛杉矶'));
@@ -45,23 +50,57 @@ test('compact US exit and matching AI region codes render in every size', async 
     else assert.deepEqual(serviceCells(tree).slice(3).map(texts), [['ChatGPT', 'US'], ['Claude', 'US'], ['Gemini', 'US']]);
   }
 });
-test('exit labels deduplicate city states, accept localized fallback and retain unmapped cities', async t => {
+test('same IPv4 accepts only localized country and city, never IP-API network or quality fields', async t => {
   const f = setup(t);
-  for (const [countryCode, country, city, expected] of [
-    ['sg', 'Singapore', 'Singapore', '新加坡'],
-    ['HK', 'Hong Kong', '香港', '香港'],
-    ['JP', 'Japan', 'Tokyo', '日本 · 东京'],
-    ['US', 'United States', '  LOS   ANGELES ', '美国 · 洛杉矶'],
-    ['', 'United States of America', 'Los Angeles', '美国 · 洛杉矶'],
-    ['CA', 'Canada', 'London', '加拿大 · London'],
-    ['AT', 'Austria', '', 'AT'],
+  f.state.replies.set('ippure.com', { body: {
+    ip: f.state.ip, countryCode: 'US', country: 'United States', city: 'San Diego',
+    asn: 64496, asOrganization: 'Original', fraudScore: 0, isResidential: false,
+  } });
+  f.state.replies.set('ip-api.com', { body: {
+    status: 'success', query: f.state.ip, country: '美国', city: '圣迭戈', as: 'AS64497', org: 'Other',
+    fraudScore: 99, isResidential: true,
+  } });
+  const { proxy } = await radar.collectRadar(f.ctx);
+  assert.deepEqual(proxy, {
+    ip: f.state.ip, cc: 'US', location: '美国 · 圣迭戈', asn: 'AS64496', organization: 'Original',
+    residential: false, score: 0, source: 'IPPure', delay: '0 ms',
+  });
+  f.state.ip = '203.0.113.43';
+  f.state.replies.set('ippure.com', { body: { ip: f.state.ip, countryCode: 'JP', country: 'Japan', city: 'Tokyo' } });
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '日本 · Tokyo');
+});
+test('ignore mismatched, missing, failed or non-IPv4 locations even with warm service results', async t => {
+  const f = setup(t), geo = { status: 'success', query: f.state.ip, country: '别处', city: '外地' };
+  const original = (await radar.collectRadar(f.ctx)).proxy;
+  for (const reply of [
+    { body: { ...geo, query: '203.0.113.43' } }, { body: { ...geo, query: '2001:db8::1' } },
+    { body: { ...geo, query: undefined } }, { body: { ...geo, query: '999.2.3.4' } },
+    { body: { ...geo, status: 'fail' } }, { body: '{bad' }, { status: 429, body: geo }, new Error('timeout'),
   ]) {
-    f.state.replies.set('ippure.com', { body: { ip: f.state.ip, countryCode, country, city } });
+    f.state.replies.set('ip-api.com', reply);
+    const result = await radar.collectRadar(f.ctx);
+    assert.deepEqual(result.proxy, original);
+    assert.equal(result.cached, true);
+  }
+});
+test('Chinese names are optional per field and a city state is displayed once', async t => {
+  const f = setup(t);
+  for (const [cc, name, city, translated, expected] of [
+    ['SG', 'Singapore', 'Singapore', { country: '新加坡', city: '新加坡' }, '新加坡'],
+    ['US', 'United States', 'San Diego', { country: '美国' }, '美国 · San Diego'],
+    ['AT', 'Austria', 'Vienna', { city: '维也纳' }, '奥地利 · 维也纳'],
+    ['CA', 'Canada', 'London', { country: 'Canada', city: 'Other' }, '加拿大 · London'],
+  ]) {
+    f.state.replies.set('ippure.com', { body: { ip: f.state.ip, countryCode: cc, country: name, city } });
+    f.state.replies.set('ip-api.com', { body: { status: 'success', query: f.state.ip, ...translated } });
     assert.equal((await radar.collectRadar(f.ctx)).proxy.location, expected);
   }
-  f.state.replies.delete('ippure.com');
-  f.state.pureFails = true;
-  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '美国 · 洛杉矶');
+});
+test('without Intl.DisplayNames a mismatched lookup falls back to IPPure code and city', async t => {
+  const f = setup(t);
+  t.mock.method(Intl, 'DisplayNames', function () { throw new Error('unavailable'); });
+  f.state.replies.set('ippure.com', { body: { ip: f.state.ip, countryCode: 'US', country: 'United States', city: 'Seattle' } });
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, 'US · Seattle');
 });
 test('AI regions follow each service, including previous three-letter cache entries', async t => {
   const f = setup(t);
@@ -149,6 +188,9 @@ test('fallback has its own exit IP and never inherits the previous IPPure score'
   const r = await radar.collectRadar(f.ctx);
   assert.equal(r.proxy.ip, '198.51.100.88');
   assert.equal(r.proxy.asn, 'AS64497');
+  assert.equal(r.proxy.location, '');
+  assert.equal(r.proxy.cc, '');
+  assert.equal(f.calls.filter(c => c.url.includes('ip-api.com')).length, 1);
   assert.equal(r.proxy.score, null);
   assert.equal(r.proxy.residential, null);
   assert.equal(r.cached, false);
@@ -176,7 +218,8 @@ test('normal refresh rechecks actual exit, while warm local and service caches s
   const f = setup(t);
   await radar.collectRadar(f.ctx); f.calls.length = 0; f.state.now += 1000;
   const r = await radar.collectRadar(f.ctx);
-  assert.equal(f.calls.length, 2);
+  assert.equal(f.calls.length, 3);
+  assert.equal(f.calls.filter(c => c.url.includes('ip-api.com')).length, 1);
   assert.equal(r.cached, true);
   assert.equal(serviceCalls(f.calls).length, 0);
   f.state.ip = '203.0.113.43'; f.calls.length = 0;
@@ -197,18 +240,19 @@ test('network and selected policy changes invalidate caches even at the same exi
   await radar.collectRadar(f.ctx); f.calls.length = 0;
   f.ctx.device.wifi.ssid = 'Other Wi-Fi';
   await radar.collectRadar(f.ctx);
-  assert.equal(f.calls.length, 11);
+  assert.equal(f.calls.length, 12);
   f.ctx.env.RADAR_POLICY = 'MyProxy'; f.calls.length = 0;
   await radar.collectRadar(f.ctx);
   assert.equal(serviceCalls(f.calls).every(c => c.policy === 'MyProxy'), true);
-  assert.equal(f.calls.length, 11);
+  assert.equal(f.calls.find(c => c.url.includes('ip-api.com')).policy, 'MyProxy');
+  assert.equal(f.calls.length, 12);
 });
 test('manual force bypasses caches, disable makes zero service requests', async t => {
   const f = setup(t);
   await radar.collectRadar(f.ctx); f.calls.length = 0;
   f.ctx.script.name = '网络诊断雷达 · 立即检测';
   await radar.collectRadar(f.ctx);
-  assert.equal(f.calls.length, 11);
+  assert.equal(f.calls.length, 12);
   f.ctx.env.RADAR_SERVICES_ENABLED = 'false'; f.calls.length = 0;
   const tree = await radar.default(f.ctx);
   assert.equal(serviceCalls(f.calls).length, 0);
@@ -218,10 +262,10 @@ test('cache expiry and explicit zero TTL request fresh data', async t => {
   const f = setup(t);
   await radar.collectRadar(f.ctx); f.calls.length = 0; f.state.now += 601_000;
   assert.equal((await radar.collectRadar(f.ctx)).cached, false);
-  assert.equal(f.calls.length, 11);
+  assert.equal(f.calls.length, 12);
   f.ctx.env.RADAR_LOCAL_CACHE_SECONDS = '0'; f.ctx.env.RADAR_SERVICE_CACHE_SECONDS = '0'; f.calls.length = 0;
   await radar.collectRadar(f.ctx);
-  assert.equal(f.calls.length, 11);
+  assert.equal(f.calls.length, 12);
 });
 test('storage failures do not prevent rendering or leak raw errors', async t => {
   const f = setup(t);

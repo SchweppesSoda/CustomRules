@@ -1,7 +1,7 @@
 /**
  * 网络诊断雷达 — Egern 原生 Widget DSL。
  * 同时显示直连与代理的地址、请求耗时和每项服务的探测依据。
- * 出口信息来自同一响应；服务标记表示 HTTP 探测，不承诺播放或账号可用。
+ * IPPure 提供出口质量，IP-API 仅为相同 IPv4 补充中文地名。
  */
 const CACHE_KEY = 'NetworkRadar.v2.3';
 const SERVICE_NAMES = { NF: 'Netflix', DP: 'Disney+', TK: 'TikTok', GPT: 'ChatGPT', CL: 'Claude', GM: 'Gemini' };
@@ -65,33 +65,21 @@ function country(value) {
   return ALPHA2[code] || '';
 }
 
-const REGION_NAMES = {
-  US: '美国', CA: '加拿大', CN: '中国', HK: '香港', MO: '澳门', TW: '台湾', JP: '日本', KR: '韩国',
-  SG: '新加坡', MY: '马来西亚', TH: '泰国', VN: '越南', IN: '印度', PH: '菲律宾', ID: '印尼',
-  GB: '英国', DE: '德国', FR: '法国', NL: '荷兰', CH: '瑞士', RU: '俄罗斯', IT: '意大利',
-  AU: '澳大利亚', NZ: '新西兰', BR: '巴西', TR: '土耳其', AE: '阿联酋',
-};
-const CITY_NAMES = {
-  'US:los angeles': '洛杉矶', 'US:san jose': '圣何塞', 'US:san francisco': '旧金山', 'US:seattle': '西雅图',
-  'US:new york': '纽约', 'US:new york city': '纽约', 'US:chicago': '芝加哥', 'US:houston': '休斯敦',
-  'US:dallas': '达拉斯', 'US:miami': '迈阿密', 'US:las vegas': '拉斯维加斯', 'US:ashburn': '阿什本',
-  'US:atlanta': '亚特兰大', 'US:fremont': '弗里蒙特', 'US:santa clara': '圣克拉拉', 'US:phoenix': '凤凰城',
-  'US:portland': '波特兰', 'US:boston': '波士顿', 'US:washington': '华盛顿', 'US:honolulu': '檀香山',
-  'CA:toronto': '多伦多', 'CA:vancouver': '温哥华', 'CA:montreal': '蒙特利尔',
-  'JP:tokyo': '东京', 'JP:osaka': '大阪', 'JP:nagoya': '名古屋', 'JP:yokohama': '横滨',
-  'KR:seoul': '首尔', 'KR:incheon': '仁川', 'TW:taipei': '台北', 'TW:new taipei': '新北',
-  'TW:taichung': '台中', 'TW:kaohsiung': '高雄', 'HK:hong kong': '香港', 'HK:kowloon': '九龙',
-  'SG:singapore': '新加坡', 'MO:macau': '澳门', 'TH:bangkok': '曼谷', 'MY:kuala lumpur': '吉隆坡',
-  'GB:london': '伦敦', 'DE:frankfurt': '法兰克福', 'DE:frankfurt am main': '法兰克福',
-  'FR:paris': '巴黎', 'NL:amsterdam': '阿姆斯特丹', 'AU:sydney': '悉尼', 'AU:melbourne': '墨尔本',
-};
-function exitLocation(info) {
-  const name = clean(info.country), city = clean(info.city).replace(/\s+/g, ' ');
-  const cc = country(info.countryCode) || country(name) || (/^United States(?: of America)?$/i.test(name) ? 'US' : '');
-  const region = REGION_NAMES[cc] || cc || name;
-  const place = CITY_NAMES[cc + ':' + city.toLowerCase()] || city;
-  const location = [region, place === region || city === name ? '' : place].filter(Boolean).join(' · ');
-  return { cc, location };
+function chineseName(value) {
+  const name = clean(value);
+  return /[\u3400-\u9fff]/.test(name) ? name : '';
+}
+function regionName(cc) {
+  if (!cc) return '';
+  try {
+    return chineseName(new Intl.DisplayNames(['zh-CN'], { type: 'region' }).of(cc)) || cc;
+  } catch { return cc; } // Some widget runtimes lack Intl.DisplayNames or Chinese locale data.
+}
+function exitLocation(pure, localized) {
+  const cc = country(pure.countryCode);
+  const region = chineseName(localized?.country) || chineseName(pure.country) || regionName(cc) || clean(pure.country);
+  const city = chineseName(localized?.city) || clean(pure.city);
+  return { cc, location: [region, city !== region && city !== pure.country ? city : ''].filter(Boolean).join(' · ') };
 }
 function ipv4Address(value) { const ip = ipAddress(value); return ip && !ip.includes(':') ? ip : ''; }
 function asn(value) { const s = String(value || '').replace(/^AS/i, ''); return /^\d{1,10}$/.test(s) ? `AS${s}` : ''; }
@@ -136,8 +124,8 @@ async function request(ctx, url, policy, timeout = 4000) {
     return { status: Number(r.status), body, location: clean(r.headers?.get?.('location') || r.headers?.location || r.headers?.Location, 1000) };
   } catch { return null; }
 }
-async function jsonRequest(ctx, url, policy) {
-  const r = await request(ctx, url, policy);
+async function jsonRequest(ctx, url, policy, timeout) {
+  const r = await request(ctx, url, policy, timeout);
   if (!r || r.status !== 200) return null;
   try { return JSON.parse(r.body); } catch { return null; }
 }
@@ -153,24 +141,29 @@ async function localInfo(ctx) {
   const loc = Array.isArray(j?.data?.location) ? j.data.location : [];
   return { ip: ipAddress(j?.data?.ip), location: [clean(loc[1]), clean(loc[2])].filter(Boolean).join(' · '), organization: carrier(loc[loc.length - 1]), delay };
 }
+async function ipPureInfo(ctx, policy) {
+  const first = await jsonRequest(ctx, 'https://my.123169.xyz/v1/info', policy);
+  return ipv4Address(first?.ip) ? first : jsonRequest(ctx, 'https://my.ippure.com/v1/info', policy);
+}
 async function proxyInfo(ctx, policy) {
-  // IPPure's IPv4 mirror is also used by clash-ip-checker. Validate the response
-  // family even if its DNS changes; never accept IPv6 quality data in this view.
-  const [first, delay] = await Promise.all([jsonRequest(ctx, 'https://my.123169.xyz/v1/info', policy), latency(ctx, 'https://cp.cloudflare.com/generate_204', policy)]);
-  const j = ipv4Address(first?.ip) ? first : await jsonRequest(ctx, 'https://my.ippure.com/v1/info', policy);
+  // Query each endpoint's observed address. Passing the IPPure IP to IP-API
+  // would hide different exits selected by a load-balanced policy.
+  const [j, geo, delay] = await Promise.all([
+    ipPureInfo(ctx, policy),
+    jsonRequest(ctx, 'http://ip-api.com/json/?lang=zh-CN', policy, 2500),
+    latency(ctx, 'https://cp.cloudflare.com/generate_204', policy),
+  ]);
   const ip = ipv4Address(j?.ip);
+  const geoIP = geo?.status === 'success' ? ipv4Address(geo.query) : '';
   if (ip) {
-    // These fields describe this exact response's IP. Never mix another self-IP lookup.
+    const localized = geoIP === ip ? geo : null;
     const score = typeof j.fraudScore === 'number' && Number.isFinite(j.fraudScore) && j.fraudScore >= 0 && j.fraudScore <= 100 ? j.fraudScore : null;
-    return { ip, ...exitLocation(j), asn: asn(j.asn), organization: clean(j.asOrganization),
+    return { ip, ...exitLocation(j, localized), asn: asn(j.asn), organization: clean(j.asOrganization),
       residential: typeof j.isResidential === 'boolean' ? j.isResidential : null, score, source: 'IPPure', delay };
   }
-  // Legacy free endpoint is only a fallback. It cannot supply an IPPure score.
-  const fallback = await jsonRequest(ctx, 'http://ip-api.com/json/?lang=zh-CN', policy);
-  const fallbackIP = fallback?.status === 'success' ? ipv4Address(fallback.query) : '';
-  if (!fallbackIP) return { ip: '', cc: '', location: '', asn: '', organization: '', residential: null, score: null, source: '', delay };
-  return { ip: fallbackIP, ...exitLocation(fallback), asn: asn(String(fallback?.as || '').split(' ')[0]),
-    organization: clean(fallback?.org || fallback?.isp), residential: null, score: null, source: 'ip-api', delay };
+  // Preserve the independent IP/ASN fallback, without an unverified location or score.
+  return { ip: geoIP, cc: '', location: '', asn: geoIP ? asn(clean(geo.as).split(' ')[0]) : '',
+    organization: geoIP ? clean(geo.org || geo.isp) : '', residential: null, score: null, source: geoIP ? 'ip-api' : '', delay };
 }
 const unknown = (reason = 'unrecognized') => ({ state: 'unknown', cc: '', reason });
 function challengePage(body) {
