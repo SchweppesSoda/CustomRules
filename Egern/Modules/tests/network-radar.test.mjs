@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { radar, fixture, texts, walk, serviceCalls } from './fixtures.mjs';
 
+const directProbe = 'https://wifi.vivo.com.cn/generate_204';
+const proxyProbe = 'https://cp.cloudflare.com/generate_204';
+
 function setup(t, opts) {
   const f = fixture(opts);
   t.mock.method(Date, 'now', () => f.state.now);
@@ -24,7 +27,7 @@ test('independent self-IP requests use the selected policy, without sending the 
   assert.equal(f.calls.length, 12);
   for (const call of f.calls) {
     assert.ok(call.url.startsWith('https://'));
-    assert.equal(call.policy, /ipip.net|baidu.com/.test(call.url) ? 'DIRECT' : 'Proxy');
+    assert.equal(call.policy, call.url === 'https://myip.ipip.net/json' || call.url === directProbe ? 'DIRECT' : 'Proxy');
     assert.equal(call.redirect, 'manual');
     assert.equal(call.credentials, 'omit');
     assert.equal('followRedirect' in call, false);
@@ -181,10 +184,41 @@ test('all requests failing returns valid widget without any successful check', a
   assert.equal(texts(tree).filter(v => v === '请求失败').length, 2);
   assert.equal(texts(tree).includes('超时'), false);
 });
+test('direct probe requires 204 and never follows a portal redirect or affects proxy timing', async t => {
+  const f = setup(t);
+  f.ctx.env.RADAR_POLICY = 'MyProxy';
+  f.ctx.script.name = '网络诊断雷达 · 立即检测';
+  for (const status of [204, 200, 302, 400]) {
+    f.calls.length = 0;
+    f.state.replies.set('=' + directProbe, { status, body: status === 200 ? 'Sign in' : '',
+      location: status === 302 ? 'https://portal.invalid/login' : '' });
+    const model = await radar.collectRadar(f.ctx);
+    assert.equal(model.local.delay, status === 204 ? '0 ms' : 'HTTP ' + status);
+    assert.equal(model.proxy.delay, '0 ms');
+    assert.deepEqual(f.calls.filter(c => c.timeout === 2000).map(c => [c.url, c.policy, c.redirect]), [
+      [directProbe, 'DIRECT', 'manual'], [proxyProbe, 'MyProxy', 'manual'],
+    ]);
+    assert.ok(!f.calls.some(c => c.url.includes('portal.invalid')));
+  }
+});
+test('a cached error from the former direct probe is discarded without flushing service results', async t => {
+  const f = setup(t);
+  await radar.collectRadar(f.ctx);
+  const [key, raw] = [...f.store][0], cache = JSON.parse(raw);
+  delete cache.local.probe;
+  cache.local.data.delay = 'HTTP 400';
+  f.store.set(key, JSON.stringify(cache));
+  f.calls.length = 0;
+  const refreshed = await radar.collectRadar(f.ctx);
+  assert.equal(refreshed.local.delay, '0 ms');
+  assert.equal(f.calls.filter(c => c.url === directProbe).length, 1);
+  assert.equal(serviceCalls(f.calls).length, 0);
+  assert.equal(JSON.parse(f.store.get(key)).local.probe, directProbe);
+});
 test('HTTP errors, transport failures and successful timings remain distinct', async t => {
   const f = setup(t);
-  f.state.replies.set('baidu', { status: 503 });
-  f.state.replies.set('generate_204', new Error('offline'));
+  f.state.replies.set('=' + directProbe, { status: 503 });
+  f.state.replies.set('=' + proxyProbe, new Error('offline'));
   const model = await radar.collectRadar(f.ctx);
   assert.equal(model.local.delay, 'HTTP 503');
   assert.equal(model.proxy.delay, '请求失败');
@@ -196,7 +230,7 @@ test('HTTP errors, transport failures and successful timings remain distinct', a
 test('a request failing after its time budget shows a timeout', async t => {
   const f = setup(t), get = f.ctx.http.get;
   f.ctx.http.get = async (url, options) => {
-    if (url.includes('generate_204')) {
+    if (url === proxyProbe) {
       f.state.now += options.timeout;
       throw new Error('deadline');
     }

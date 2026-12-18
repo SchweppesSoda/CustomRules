@@ -4,6 +4,7 @@
  * IPPure 提供出口质量，ipwho.is 仅为相同 IPv4 补充中文地名。
  */
 const CACHE_KEY = 'NetworkRadar.v2.3';
+const DIRECT_PROBE = 'https://wifi.vivo.com.cn/generate_204';
 const SERVICE_NAMES = { NF: 'Netflix', DP: 'Disney+', TK: 'TikTok', GPT: 'ChatGPT', CL: 'Claude', GM: 'Gemini' };
 const SERVICE_IDS = Object.keys(SERVICE_NAMES);
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36';
@@ -130,15 +131,19 @@ async function jsonRequest(ctx, url, policy, timeout) {
   if (!r || r.status !== 200) return null;
   try { return JSON.parse(r.body); } catch { return null; }
 }
-async function latency(ctx, url, policy) {
+async function latency(ctx, url, policy, expectedStatus) {
   const timeout = 2000, start = Date.now(), r = await request(ctx, url, policy, timeout);
   const elapsed = Date.now() - start;
   if (!r && elapsed >= timeout) return '超时';
   if (!r || !Number.isInteger(r.status) || r.status < 100) return '请求失败';
-  return r.status >= 200 && r.status < 400 ? `${elapsed} ms` : `HTTP ${r.status}`;
+  const ok = expectedStatus === undefined ? r.status >= 200 && r.status < 400 : r.status === expectedStatus;
+  return ok ? `${elapsed} ms` : `HTTP ${r.status}`;
 }
 async function localInfo(ctx) {
-  const [j, delay] = await Promise.all([jsonRequest(ctx, 'https://myip.ipip.net/json', 'DIRECT'), latency(ctx, 'https://www.baidu.com', 'DIRECT')]);
+  const [j, delay] = await Promise.all([
+    jsonRequest(ctx, 'https://myip.ipip.net/json', 'DIRECT'),
+    latency(ctx, DIRECT_PROBE, 'DIRECT', 204),
+  ]);
   const loc = Array.isArray(j?.data?.location) ? j.data.location : [];
   return { ip: ipAddress(j?.data?.ip), location: [clean(loc[1]), clean(loc[2])].filter(Boolean).join(' · '), organization: carrier(loc[loc.length - 1]), delay };
 }
@@ -282,11 +287,12 @@ export async function collectRadar(ctx) {
   const localTTL = numberOption(env.RADAR_LOCAL_CACHE_SECONDS, 60, 0, 600);
   const serviceTTL = numberOption(env.RADAR_SERVICE_CACHE_SECONDS, 600, 0, 3600);
   const scope = JSON.stringify([net.identity, policy]), cache = await readCache(ctx, scope);
+  const reuseLocal = !force && cache.local?.probe === DIRECT_PROBE && fresh(cache.local, localTTL, now) && cache.local.data?.ip;
   const [local, proxy] = await Promise.all([
-    !force && fresh(cache.local, localTTL, now) && cache.local.data?.ip ? cache.local.data : localInfo(ctx),
+    reuseLocal ? cache.local.data : localInfo(ctx),
     proxyInfo(ctx, policy, cache, force, now),
   ]);
-  if (local.ip && local !== cache.local?.data) cache.local = { at: now, data: local };
+  if (local.ip && !reuseLocal) cache.local = { at: now, probe: DIRECT_PROBE, data: local };
   let checks = Object.fromEntries(SERVICE_IDS.map(id => [id, unknown('no_exit')])), checkedAt = now, cached = false;
   const enabled = String(env.RADAR_SERVICES_ENABLED || 'true') !== 'false';
   if (enabled && proxy.ip) {

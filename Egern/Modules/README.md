@@ -17,7 +17,7 @@
 
 - 雷达只通过 HTTPS 发起请求。代理出口通过同一策略查询 IPPure 和 [ipwho.is](https://ipwhois.io/documentation)。后者用 `lang=zh-CN` 查询自身观察到的出口，URL 中不传入 IPPure 地址。只有查询成功且两个有效 IPv4 完全一致时，才采用中文国家和城市名。同名时只显示一次。
 - ipwho.is 超时、限流、出口不一致或缺少中文地名时，缺失字段回到 IPPure 的结果。国家名优先利用系统 `Intl.DisplayNames` 和 IPPure 地区码显示中文，系统不支持时保留地区码。城市保留原文。服务区使用两位地区码，分别取自各服务的响应。
-- 两侧的毫秒值分别是请求百度首页和 Cloudflare 探测地址的耗时。收到 HTTP 错误时显示状态码，无响应且用满两秒时显示“超时”，其他请求异常显示“请求失败”。
+- 本地直连用 `DIRECT` 请求 [vivo HTTPS 探测地址](https://wifi.vivo.com.cn/generate_204)，仅返回 204 时显示耗时。登录页或重定向等其他响应显示状态码。代理出口仍请求 [Cloudflare 探测地址](https://cp.cloudflare.com/generate_204)。两侧均以毫秒显示 HTTPS 请求耗时，无响应用满两秒时显示“超时”，其他请求异常显示“请求失败”。
 - 出口、ASN、组织、住宅属性与评分取自同一份 IPPure 响应。优先查询 [IPv4 镜像](https://my.123169.xyz/v1/info)，未取得有效 IPv4 时再查[官方接口](https://ippure.com/MyIP-Info-API)。`isResidential` 只表示住宅分类。[IPPure 官方说明](https://ippure.com/faq)不计算 IPv6 的 IPPure 系数。
 - 两个 IPPure 入口均不可用时，保留 ipwho.is 独立返回的 IPv4、ASN 和组织，来源显示为 `ipwho.is`，不显示未经比对的地名、住宅属性和评分。所有来源都未返回有效 IPv4 时显示“IPv4 未知”，跳过服务探测。
 - IPv4 查询约束只针对出口信息：Egern 公开的 `ctx.http` 没有逐请求指定地址族的参数，影视 / AI 仍通过指定策略连接原站点，不能保证各站请求均为 IPv4，结果不应当作已确认的“IPv4 解锁”。模块不修改全局 IPv6 或 DNS 设置。
