@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 91527,
-      "rules_sha256": "04dbc1dba3e92075211c6af700a5124e08767b1ce2bd93f6a38c3bd1d393119b"
+      "rule_count": 91837,
+      "rules_sha256": "5c32b15982be4de0db7bdf2ce33e4ff5dc6386bc842c423c1ff240f394aac426"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3069,8 +3069,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 302,
-      "rules_sha256": "048aa6f043cbc3fc62107e26119d9826ab0581d47ffd46f330c1582a459505b8"
+      "rule_count": 304,
+      "rules_sha256": "1e2c45babe51efa3a83c98165bb7cc539249d6cccd5769f10f118d0967a18e60"
     },
     "AppleIntelligence": {
       "behavior": "domain",
@@ -3091,8 +3091,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 11,
-      "rules_sha256": "e62f747e6cf2300b844b4fe4c232bc11169142d6bd7bdc019524f129a850bbaa"
+      "rule_count": 12,
+      "rules_sha256": "40f5f28dfb4ce71f7eaa6824d1fc72cbe14f0c8d97b171768c3ca2155b1c8af8"
     },
     "ApplePush": {
       "behavior": "domain",
@@ -3326,8 +3326,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 13,
-      "rules_sha256": "7d346267f95a3c3ae0381218d75fed108c37c72354380899cfb9714bb0b12004"
+      "rule_count": 14,
+      "rules_sha256": "b6a17ec95740cf099b9af25d3f0c3a3b2bdd5dbebfc9adbeabb77a24af7a9905"
     },
     "Classical/AppleNews": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26737,
-      "rules_sha256": "c9ed69451af71fcd1f7354750d61fe07e444c7ab2824162ab8eccebbe41e1b5b"
+      "rule_count": 26792,
+      "rules_sha256": "e4daa530ba5d85c8e5e7ed3a6b05f45845107b256374ffe31ca54265bd995631"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26637,
-      "rules_sha256": "8b76e6965508bd3289ee27bde7894467b18ab0709bb2434270492f535c59e745"
+      "rule_count": 26692,
+      "rules_sha256": "c3c98f3dd5379c2d30f3a5b55cb83d3e6b4d6e2179e78e7fbe6ba1e7cb4e69b2"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -4834,8 +4834,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 23,
-      "rules_sha256": "0345478f320c05c18765c33da9eed76fd24d996cbaf1bc39f6e35651d9d5780e"
+      "rule_count": 24,
+      "rules_sha256": "50a29638c859b2ce70d7fb0bb6b16240f925ebf954ce59eefab1b23606090be0"
     },
     "Policy/Classical/AsianTV": {
       "aggregation": {
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26603,
-      "rules_sha256": "a7ab35e529187396cbec7f2b3ad54993564fa3da5d66401d93205497986b5401"
+      "rule_count": 26658,
+      "rules_sha256": "90aa95912cb7e9c4fbf90d785663acd6ddd58076803ebc27d6cebad1517d9e24"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26603,
-      "rules_sha256": "a7ab35e529187396cbec7f2b3ad54993564fa3da5d66401d93205497986b5401"
+      "rule_count": 26658,
+      "rules_sha256": "90aa95912cb7e9c4fbf90d785663acd6ddd58076803ebc27d6cebad1517d9e24"
     },
     "Scholar": {
       "behavior": "domain",
@@ -5257,5 +5257,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "6812dfccf37a868edeafce14efc99d57580a0e8d"
+  "source_commit": "0698e89103c741106c27de934586e84bcf84e349"
 }

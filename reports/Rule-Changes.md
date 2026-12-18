@@ -7,11 +7,12 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AdBlockLite | 91479 | 91527 | 224 | 176 | 1 | 0.0% | 0.4% | - |
-| Classical/Proxy | 26735 | 26737 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| IP/China | 5431 | 5427 | 29 | 33 | 0 | 0.1% | 1.1% | - |
-| IP/Google | 6681 | 6663 | 117 | 135 | 0 | 0.3% | 3.8% | - |
-| IP/Proxy | 8175 | 8169 | 143 | 149 | 0 | 0.1% | 3.6% | - |
-| NonIP/Classical/Proxy | 26635 | 26637 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| Proxy | 26601 | 26603 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| ProxyGlobal | 26601 | 26603 | 2 | 0 | 0 | 0.0% | 0.0% | - |
+| AdBlockLite | 91527 | 91837 | 522 | 212 | 2 | 0.0% | 0.8% | - |
+| AppleCN | 302 | 304 | 2 | 0 | 0 | 0.0% | 0.7% | - |
+| AppleMusic | 11 | 12 | 1 | 0 | 0 | 0.0% | 9.1% | - |
+| Classical/AppleMusic | 13 | 14 | 1 | 0 | 0 | 0.0% | 7.7% | - |
+| Classical/Proxy | 26737 | 26792 | 57 | 2 | 1 | 0.0% | 0.2% | - |
+| NonIP/Classical/Proxy | 26637 | 26692 | 57 | 2 | 1 | 0.0% | 0.2% | - |
+| Policy/Classical/AppleTV | 23 | 24 | 1 | 0 | 0 | 0.0% | 4.3% | - |
+| Proxy | 26603 | 26658 | 57 | 2 | 1 | 0.0% | 0.2% | - |
+| ProxyGlobal | 26603 | 26658 | 57 | 2 | 1 | 0.0% | 0.2% | - |
