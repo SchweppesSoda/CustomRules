@@ -1,7 +1,7 @@
 /**
  * 网络诊断雷达 — Egern 原生 Widget DSL。
  * 同时显示直连与代理的地址、请求耗时和每项服务的探测依据。
- * IPPure 提供出口质量，IP-API 仅为相同 IPv4 补充中文地名。
+ * IPPure 提供出口质量，ipwho.is 仅为相同 IPv4 补充中文地名。
  */
 const CACHE_KEY = 'NetworkRadar.v2.3';
 const SERVICE_NAMES = { NF: 'Netflix', DP: 'Disney+', TK: 'TikTok', GPT: 'ChatGPT', CL: 'Claude', GM: 'Gemini' };
@@ -118,6 +118,7 @@ async function saveCache(ctx, cache) {
 }
 function fresh(record, ttl, now) { return ttl > 0 && record?.at > 0 && now >= record.at && now - record.at < ttl * 1000; }
 async function request(ctx, url, policy, timeout = 4000) {
+  if (!url.startsWith('https://')) return null;
   try {
     const r = await ctx.http.get(url, { policy, timeout, redirect: 'manual', credentials: 'omit', headers: { 'User-Agent': UA, Accept: '*/*', 'Accept-Language': 'en-US,en;q=0.9' } });
     const body = typeof r.text === 'function' ? await r.text() : typeof r.body === 'string' ? r.body : '';
@@ -145,25 +146,36 @@ async function ipPureInfo(ctx, policy) {
   const first = await jsonRequest(ctx, 'https://my.123169.xyz/v1/info', policy);
   return ipv4Address(first?.ip) ? first : jsonRequest(ctx, 'https://my.ippure.com/v1/info', policy);
 }
-async function proxyInfo(ctx, policy) {
-  // Query each endpoint's observed address. Passing the IPPure IP to IP-API
-  // would hide different exits selected by a load-balanced policy.
-  const [j, geo, delay] = await Promise.all([
+async function proxyInfo(ctx, policy, cache, force, now) {
+  // Ask for the observed IP, never pass IPPure's address to the other service.
+  const lookup = () => jsonRequest(ctx, 'https://ipwho.is/?lang=zh-CN&fields=success,ip,country,city,connection.asn,connection.org,connection.isp', policy, 2500);
+  const saved = !force && fresh(cache.geo, 300, now) ? cache.geo : null;
+  const [j, initialGeo, delay] = await Promise.all([
     ipPureInfo(ctx, policy),
-    jsonRequest(ctx, 'http://ip-api.com/json/?lang=zh-CN', policy, 2500),
+    saved ? null : lookup(),
     latency(ctx, 'https://cp.cloudflare.com/generate_204', policy),
   ]);
   const ip = ipv4Address(j?.ip);
-  const geoIP = geo?.status === 'success' ? ipv4Address(geo.query) : '';
+  // A cached location is usable only after rechecking the current IPPure IPv4.
+  const reuse = !!ip && saved?.ip === ip;
+  const geo = saved && !reuse ? await lookup() : initialGeo;
+  const geoIP = geo?.success === true ? ipv4Address(geo.ip) : '';
+  if (!reuse) {
+    delete cache.geo;
+    if (ip && geoIP === ip) {
+      const country = chineseName(geo.country), city = chineseName(geo.city);
+      if (country || city) cache.geo = { at: now, ip, country, city };
+    }
+  }
   if (ip) {
-    const localized = geoIP === ip ? geo : null;
     const score = typeof j.fraudScore === 'number' && Number.isFinite(j.fraudScore) && j.fraudScore >= 0 && j.fraudScore <= 100 ? j.fraudScore : null;
-    return { ip, ...exitLocation(j, localized), asn: asn(j.asn), organization: clean(j.asOrganization),
+    return { ip, ...exitLocation(j, cache.geo), asn: asn(j.asn), organization: clean(j.asOrganization),
       residential: typeof j.isResidential === 'boolean' ? j.isResidential : null, score, source: 'IPPure', delay };
   }
   // Preserve the independent IP/ASN fallback, without an unverified location or score.
-  return { ip: geoIP, cc: '', location: '', asn: geoIP ? asn(clean(geo.as).split(' ')[0]) : '',
-    organization: geoIP ? clean(geo.org || geo.isp) : '', residential: null, score: null, source: geoIP ? 'ip-api' : '', delay };
+  const connection = geoIP ? geo.connection : null;
+  return { ip: geoIP, cc: '', location: '', asn: asn(connection?.asn),
+    organization: clean(connection?.org || connection?.isp), residential: null, score: null, source: geoIP ? 'ipwho.is' : '', delay };
 }
 const unknown = (reason = 'unrecognized') => ({ state: 'unknown', cc: '', reason });
 function challengePage(body) {
@@ -272,7 +284,7 @@ export async function collectRadar(ctx) {
   const scope = JSON.stringify([net.identity, policy]), cache = await readCache(ctx, scope);
   const [local, proxy] = await Promise.all([
     !force && fresh(cache.local, localTTL, now) && cache.local.data?.ip ? cache.local.data : localInfo(ctx),
-    proxyInfo(ctx, policy), // Recheck egress even if a group's name is unchanged.
+    proxyInfo(ctx, policy, cache, force, now),
   ]);
   if (local.ip && local !== cache.local?.data) cache.local = { at: now, data: local };
   let checks = Object.fromEntries(SERVICE_IDS.map(id => [id, unknown('no_exit')])), checkedAt = now, cached = false;

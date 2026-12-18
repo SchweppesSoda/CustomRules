@@ -17,12 +17,13 @@ test('independent self-IP requests use the selected policy, without sending the 
   assert.equal(result.proxy.score, 18);
   assert.equal(result.proxy.organization, 'Example Network');
   assert.equal(result.proxy.location, '日本 · 东京');
-  const geo = f.calls.filter(c => c.url.includes('ip-api.com'));
+  const geo = f.calls.filter(c => c.url.includes('ipwho.is'));
   assert.equal(geo.length, 1);
-  assert.equal(geo[0].url, 'http://ip-api.com/json/?lang=zh-CN');
+  assert.equal(geo[0].url, 'https://ipwho.is/?lang=zh-CN&fields=success,ip,country,city,connection.asn,connection.org,connection.isp');
   assert.ok(geo[0].timeout > 0 && geo[0].timeout <= 4000);
   assert.equal(f.calls.length, 12);
   for (const call of f.calls) {
+    assert.ok(call.url.startsWith('https://'));
     assert.equal(call.policy, /ipip.net|baidu.com/.test(call.url) ? 'DIRECT' : 'Proxy');
     assert.equal(call.redirect, 'manual');
     assert.equal(call.credentials, 'omit');
@@ -36,7 +37,7 @@ test('compact US exit and matching AI region codes render in every size', async 
   f.state.replies.set('ippure.com', { body: {
     ip: f.state.ip, countryCode: 'US', country: 'United States', city: 'Los Angeles', asn: 64496,
   } });
-  f.state.replies.set('ip-api.com', { body: { status: 'success', query: f.state.ip, country: '美国', city: '洛杉矶' } });
+  f.state.replies.set('ipwho.is', { body: { success: true, ip: f.state.ip, country: '美国', city: '洛杉矶' } });
   f.state.replies.set('cdn-cgi/trace', { body: 'loc=US\n' });
   f.state.replies.set('gemini', { body: '[0,2,1,200,"USA"]' });
   const model = await radar.collectRadar(f.ctx);
@@ -50,14 +51,14 @@ test('compact US exit and matching AI region codes render in every size', async 
     else assert.deepEqual(serviceCells(tree).slice(3).map(texts), [['ChatGPT', 'US'], ['Claude', 'US'], ['Gemini', 'US']]);
   }
 });
-test('same IPv4 accepts only localized country and city, never IP-API network or quality fields', async t => {
+test('same IPv4 accepts only localized country and city, never ipwho.is network or quality fields', async t => {
   const f = setup(t);
   f.state.replies.set('ippure.com', { body: {
     ip: f.state.ip, countryCode: 'US', country: 'United States', city: 'San Diego',
     asn: 64496, asOrganization: 'Original', fraudScore: 0, isResidential: false,
   } });
-  f.state.replies.set('ip-api.com', { body: {
-    status: 'success', query: f.state.ip, country: '美国', city: '圣迭戈', as: 'AS64497', org: 'Other',
+  f.state.replies.set('ipwho.is', { body: {
+    success: true, ip: f.state.ip, country: '美国', city: '圣迭戈', connection: { asn: 64497, org: 'Other' },
     fraudScore: 99, isResidential: true,
   } });
   const { proxy } = await radar.collectRadar(f.ctx);
@@ -70,14 +71,14 @@ test('same IPv4 accepts only localized country and city, never IP-API network or
   assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '日本 · Tokyo');
 });
 test('ignore mismatched, missing, failed or non-IPv4 locations even with warm service results', async t => {
-  const f = setup(t), geo = { status: 'success', query: f.state.ip, country: '别处', city: '外地' };
+  const f = setup(t), geo = { success: true, ip: f.state.ip, country: '别处', city: '外地' };
   const original = (await radar.collectRadar(f.ctx)).proxy;
   for (const reply of [
-    { body: { ...geo, query: '203.0.113.43' } }, { body: { ...geo, query: '2001:db8::1' } },
-    { body: { ...geo, query: undefined } }, { body: { ...geo, query: '999.2.3.4' } },
-    { body: { ...geo, status: 'fail' } }, { body: '{bad' }, { status: 429, body: geo }, new Error('timeout'),
+    { body: { ...geo, ip: '203.0.113.43' } }, { body: { ...geo, ip: '2001:db8::1' } },
+    { body: { ...geo, ip: undefined } }, { body: { ...geo, ip: '999.2.3.4' } },
+    { body: { ...geo, success: false } }, { body: '{bad' }, { status: 429, body: geo }, new Error('timeout'),
   ]) {
-    f.state.replies.set('ip-api.com', reply);
+    f.state.replies.set('ipwho.is', reply);
     const result = await radar.collectRadar(f.ctx);
     assert.deepEqual(result.proxy, original);
     assert.equal(result.cached, true);
@@ -85,6 +86,7 @@ test('ignore mismatched, missing, failed or non-IPv4 locations even with warm se
 });
 test('Chinese names are optional per field and a city state is displayed once', async t => {
   const f = setup(t);
+  f.ctx.script.name = '网络诊断雷达 · 立即检测';
   for (const [cc, name, city, translated, expected] of [
     ['SG', 'Singapore', 'Singapore', { country: '新加坡', city: '新加坡' }, '新加坡'],
     ['US', 'United States', 'San Diego', { country: '美国' }, '美国 · San Diego'],
@@ -92,9 +94,49 @@ test('Chinese names are optional per field and a city state is displayed once', 
     ['CA', 'Canada', 'London', { country: 'Canada', city: 'Other' }, '加拿大 · London'],
   ]) {
     f.state.replies.set('ippure.com', { body: { ip: f.state.ip, countryCode: cc, country: name, city } });
-    f.state.replies.set('ip-api.com', { body: { status: 'success', query: f.state.ip, ...translated } });
+    f.state.replies.set('ipwho.is', { body: { success: true, ip: f.state.ip, ...translated } });
     assert.equal((await radar.collectRadar(f.ctx)).proxy.location, expected);
   }
+});
+test('a location redirect to HTTP is never followed, even when IPPure is unavailable', async t => {
+  const f = setup(t, { pureFails: true });
+  f.state.replies.set('ipwho.is', { status: 302, location: 'http://ipwho.is/' });
+  const result = await radar.collectRadar(f.ctx);
+  assert.equal(result.proxy.ip, '');
+  assert.equal(result.proxy.location, '');
+  assert.equal(serviceCalls(f.calls).length, 0);
+  assert.equal(f.calls.filter(c => c.url.includes('ipwho.is')).length, 1);
+  assert.ok(f.calls.every(c => c.url.startsWith('https://') && c.redirect === 'manual'));
+});
+test('cached Chinese labels require a fresh matching IPv4, expire and respect force refresh', async t => {
+  const f = setup(t);
+  const reply = city => f.state.replies.set('ipwho.is', { body: { success: true, ip: f.state.ip, country: '日本', city } });
+  const geoCalls = () => f.calls.filter(c => c.url.includes('ipwho.is')).length;
+  reply('东京');
+  await radar.collectRadar(f.ctx);
+  f.calls.length = 0;
+  reply('大阪');
+  f.state.now += 299_000;
+  f.state.score = 91;
+  const warm = await radar.collectRadar(f.ctx);
+  assert.equal(warm.proxy.score, 91);
+  assert.equal(warm.proxy.location, '日本 · 东京');
+  assert.equal(geoCalls(), 0);
+  f.state.now += 1000;
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '日本 · 大阪');
+  assert.equal(geoCalls(), 1);
+  f.ctx.script.name = '网络诊断雷达 · 立即检测';
+  reply('名古屋');
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '日本 · 名古屋');
+  assert.equal(geoCalls(), 2);
+  f.ctx.script.name = '网络诊断雷达';
+  f.state.ip = '203.0.113.45';
+  reply('横滨');
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '日本 · 横滨');
+  assert.equal(geoCalls(), 3);
+  f.state.pureFails = true;
+  assert.equal((await radar.collectRadar(f.ctx)).proxy.location, '');
+  assert.equal(geoCalls(), 4);
 });
 test('without Intl.DisplayNames a mismatched lookup falls back to IPPure code and city', async t => {
   const f = setup(t);
@@ -188,9 +230,12 @@ test('fallback has its own exit IP and never inherits the previous IPPure score'
   const r = await radar.collectRadar(f.ctx);
   assert.equal(r.proxy.ip, '198.51.100.88');
   assert.equal(r.proxy.asn, 'AS64497');
+  assert.equal(r.proxy.organization, 'Fallback Network');
+  assert.equal(r.proxy.source, 'ipwho.is');
+  assert.ok(f.calls.every(c => c.url.startsWith('https://')));
   assert.equal(r.proxy.location, '');
   assert.equal(r.proxy.cc, '');
-  assert.equal(f.calls.filter(c => c.url.includes('ip-api.com')).length, 1);
+  assert.equal(f.calls.filter(c => c.url.includes('ipwho.is')).length, 1);
   assert.equal(r.proxy.score, null);
   assert.equal(r.proxy.residential, null);
   assert.equal(r.cached, false);
@@ -209,7 +254,7 @@ test('invalid IP and malformed JSON fall back instead of accepting unbound score
   const f = setup(t);
   for (const bad of ['999.1.1.1', 'abcd', '1:2:3', '1::2::3', ':1::2', '1:2:3:4:5:6:7:8:']) {
     f.state.ip = bad;
-    assert.equal((await radar.collectRadar(f.ctx)).proxy.source, 'ip-api');
+    assert.equal((await radar.collectRadar(f.ctx)).proxy.source, 'ipwho.is');
   }
   f.state.replies.set('ippure.com', { status: 200, body: '{invalid' });
   assert.equal((await radar.collectRadar(f.ctx)).proxy.score, null);
@@ -219,7 +264,7 @@ test('normal refresh rechecks actual exit, while warm local and service caches s
   await radar.collectRadar(f.ctx); f.calls.length = 0; f.state.now += 1000;
   const r = await radar.collectRadar(f.ctx);
   assert.equal(f.calls.length, 3);
-  assert.equal(f.calls.filter(c => c.url.includes('ip-api.com')).length, 1);
+  assert.equal(f.calls.filter(c => c.url.includes('ipwho.is')).length, 1);
   assert.equal(r.cached, true);
   assert.equal(serviceCalls(f.calls).length, 0);
   f.state.ip = '203.0.113.43'; f.calls.length = 0;
@@ -244,7 +289,7 @@ test('network and selected policy changes invalidate caches even at the same exi
   f.ctx.env.RADAR_POLICY = 'MyProxy'; f.calls.length = 0;
   await radar.collectRadar(f.ctx);
   assert.equal(serviceCalls(f.calls).every(c => c.policy === 'MyProxy'), true);
-  assert.equal(f.calls.find(c => c.url.includes('ip-api.com')).policy, 'MyProxy');
+  assert.equal(f.calls.find(c => c.url.includes('ipwho.is')).policy, 'MyProxy');
   assert.equal(f.calls.length, 12);
 });
 test('manual force bypasses caches, disable makes zero service requests', async t => {
@@ -328,7 +373,7 @@ test('IPv4 IPPure endpoint is preferred and IPv6 responses never populate IPv4 q
   assert.equal(model.proxy.ip, '198.51.100.88');
   assert.equal(model.proxy.score, null);
   assert.equal(model.proxy.residential, null);
-  f.state.replies.set('ip-api.com', { status: 200, body: { status: 'success', query: '2001:db8::5678', countryCode: 'JP', org: 'Wrong family' } });
+  f.state.replies.set('ipwho.is', { status: 200, body: { success: true, ip: '2001:db8::5678', connection: { org: 'Wrong family' } } });
   f.calls.length = 0;
   model = await radar.collectRadar(f.ctx);
   assert.equal(model.proxy.ip, '');
@@ -499,7 +544,7 @@ test('backup IP source leaves cache age and disabled state visible', async t => 
     const tree = radar.renderRadar(model, ctx);
     assert.ok(texts(tree).some(v => v.includes('缓存')));
     assert.ok(texts(tree).includes('无评分'));
-    if (layout === 'large') assert.ok(texts(tree).includes('ip-api'));
+    if (layout === 'large') assert.ok(texts(tree).includes('ipwho.is'));
     const off = radar.renderRadar({ ...model, cached: false, enabled: false }, ctx);
     assert.deepEqual(texts(off.children[3]), ['服务检测已关闭']);
   }

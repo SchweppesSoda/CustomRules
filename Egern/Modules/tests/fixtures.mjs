@@ -24,7 +24,10 @@ export function fixture(options = {}) {
       else if (url.includes('ippure.com') || url.includes('my.123169.xyz')) {
         if (state.pureFails) throw new Error('Mock IPPure offline');
         body = { ip: state.ip, countryCode: 'JP', country: '日本', city: '东京', asn: 64496, asOrganization: 'Example Network', isResidential: state.residential, fraudScore: state.score };
-      } else if (url.includes('ip-api.com')) body = { status: 'success', query: '198.51.100.88', countryCode: 'US', country: '美国', city: '洛杉矶', org: 'Fallback Network', as: 'AS64497 Fallback Network' };
+      } else if (url.includes('ipwho.is')) body = {
+        success: true, ip: '198.51.100.88', country: '美国', city: '洛杉矶',
+        connection: { asn: 64497, org: 'Fallback Network', isp: 'Fallback ISP' },
+      };
       else if (url.includes('netflix')) body = `<html><title>Netflix</title><script>var recaptchaSiteKey="public";</script><body data-videoid="${url.match(/title\/(\d+)/)?.[1]}"></body></html>`;
       else if (url.includes('disneyplus')) body = '<html><title>Disney+ | Stream Movies</title><script>{"region":"jp","recaptchaEnabled":true}</script></html>';
       else if (url.includes('gemini')) body = '<html><title>Gemini</title><script>window.WIZ_global_data={"regionData":[0,2,1,200,"JPN"]};</script></html>';
