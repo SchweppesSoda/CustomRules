@@ -7,8 +7,11 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AdBlockLite | 91837 | 92080 | 581 | 338 | 0 | 0.0% | 1.0% | - |
-| Classical/Proxy | 26792 | 26793 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| NonIP/Classical/Proxy | 26692 | 26693 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| Proxy | 26658 | 26659 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| ProxyGlobal | 26658 | 26659 | 1 | 0 | 0 | 0.0% | 0.0% | - |
+| AI | 249 | 257 | 8 | 0 | 0 | 0.0% | 3.2% | - |
+| AIGlobal | 244 | 252 | 8 | 0 | 0 | 0.0% | 3.3% | - |
+| AdBlockLite | 92080 | 92860 | 1148 | 368 | 26 | 0.0% | 1.6% | - |
+| Classical/Proxy | 26793 | 26806 | 13 | 0 | 0 | 0.0% | 0.0% | - |
+| GeolocationCN | 5557 | 5559 | 2 | 0 | 0 | 0.0% | 0.0% | - |
+| NonIP/Classical/Proxy | 26693 | 26706 | 13 | 0 | 0 | 0.0% | 0.0% | - |
+| Proxy | 26659 | 26672 | 13 | 0 | 0 | 0.0% | 0.0% | - |
+| ProxyGlobal | 26659 | 26672 | 13 | 0 | 0 | 0.0% | 0.0% | - |
