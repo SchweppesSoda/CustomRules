@@ -7,15 +7,8 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AI | 257 | 258 | 1 | 0 | 0 | 0.0% | 0.4% | - |
-| AICN | 133 | 140 | 8 | 1 | 0 | 0.0% | 6.8% | - |
-| AIGlobal | 252 | 253 | 1 | 0 | 0 | 0.0% | 0.4% | - |
-| AdBlockLite | 92860 | 103339 | 11040 | 561 | 63 | 0.0% | 12.5% | - |
-| China | 110224 | 110223 | 0 | 1 | 0 | 0.0% | 0.0% | - |
-| Classical/China | 110285 | 110284 | 0 | 1 | 0 | 0.0% | 0.0% | - |
-| Classical/Proxy | 26806 | 26836 | 30 | 0 | 0 | 0.0% | 0.1% | - |
-| GeolocationCN | 5559 | 5566 | 7 | 0 | 0 | 0.0% | 0.1% | - |
-| NonIP/Classical/China | 110264 | 110263 | 0 | 1 | 0 | 0.0% | 0.0% | - |
-| NonIP/Classical/Proxy | 26706 | 26736 | 30 | 0 | 0 | 0.0% | 0.1% | - |
-| Proxy | 26672 | 26702 | 30 | 0 | 0 | 0.0% | 0.1% | - |
-| ProxyGlobal | 26672 | 26702 | 30 | 0 | 0 | 0.0% | 0.1% | - |
+| AdBlockLite | 103339 | 103010 | 227 | 556 | 0 | 0.3% | 0.8% | - |
+| Classical/Proxy | 26836 | 26837 | 1 | 0 | 0 | 0.0% | 0.0% | - |
+| NonIP/Classical/Proxy | 26736 | 26737 | 1 | 0 | 0 | 0.0% | 0.0% | - |
+| Proxy | 26702 | 26703 | 1 | 0 | 0 | 0.0% | 0.0% | - |
+| ProxyGlobal | 26702 | 26703 | 1 | 0 | 0 | 0.0% | 0.0% | - |
