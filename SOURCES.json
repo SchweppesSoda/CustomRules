@@ -6,7 +6,7 @@
       "url": "https://api.github.com/repos/MetaCubeX/meta-rules-dat/commits/meta"
     },
     {
-      "sha256": "bfff11eba74c69d50f0592dd04b5a4dd736a01435e4d1dd87a07fb55f7ad55d9",
+      "sha256": "155128dfc298e6a54c894d4b4b7da1f013e384d462871f235b1ccf6927fcfb98",
       "size": "425",
       "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/ip/Proxy.txt"
     },
@@ -1071,8 +1071,8 @@
       "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Special.list"
     },
     {
-      "sha256": "3ab0a02da1b7c787fd5ffd46308761d4886dc27b721400496ef40a1a79351d9a",
-      "size": "2324598",
+      "sha256": "2482e57a20a29534c69d832ccce6e12d11a61b8e8eba9de0acff7055352dced0",
+      "size": "2324651",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light.txt"
     },
     {
