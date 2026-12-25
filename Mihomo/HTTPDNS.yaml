@@ -1,7 +1,6 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: HTTPDNS
 payload:
-  - httpdns.calorietech.com
   - +.apidns.kwd.inkuai.com
   - +.dns.iqiyi.com
   - +.dns.jd.com

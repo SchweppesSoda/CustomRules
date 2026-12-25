@@ -336,7 +336,6 @@ payload:
   - +.24hrs.ca
   - +.24porn.com
   - +.24porn.pro
-  - +.265.com
   - +.265sdwe3.com
   - +.2789av.com
   - +.27mmwmmw.top
@@ -971,6 +970,7 @@ payload:
   - +.adinst.com
   - +.admeld.com
   - +.admetrica.ru
+  - +.admin.recaptcha.net
   - +.admob-cn.com
   - +.admob.com
   - +.adobe-aemassets-value.com
@@ -1945,10 +1945,13 @@ payload:
   - +.apexlegends.com
   - +.apexprint.com.hk
   - +.api-extractor.com
+  - +.api-secure.recaptcha.net
+  - +.api-verify.recaptcha.net
   - +.api.ai
   - +.api.moomoobull.com
   - +.api.news
   - +.api.palworldgame.com
+  - +.api.recaptcha.net
   - +.api.shuaiapi.com
   - +.apiary.io
   - +.apiauto.ru
@@ -2325,7 +2328,6 @@ payload:
   - +.appmediagroup.com
   - +.approvedusedbmw.com
   - +.apps.evozi.com
-  - +.apps5.oingo.com
   - +.appshopper.com
   - +.appsmail.ru
   - +.appsocks.net
@@ -2773,7 +2775,6 @@ payload:
   - +.av6k.com
   - +.av6k.vip
   - +.avaaz.org
-  - +.avail.googleflights.net
   - +.avangard.ru
   - +.avast.com
   - +.avatara.com
@@ -3747,6 +3748,7 @@ payload:
   - +.binance.vision
   - +.binanceapi.com
   - +.binancecnt.com
+  - +.binancefuture.com
   - +.binanceru.net
   - +.binancezh.be
   - +.binancezh.biz
@@ -5726,7 +5728,6 @@ payload:
   - +.click-sec.com
   - +.click-url.com
   - +.clickedu.co.uk
-  - +.clickserve.cc-dt.com
   - +.climate-server.com
   - +.cline.bot
   - +.clinica-tibet.ru
@@ -6412,7 +6413,6 @@ payload:
   - +.dart.dev
   - +.dartlang.org
   - +.dartpad.dev
-  - +.dartsearch-cn.net
   - +.dartsearch.net
   - +.darwindimensions.com
   - +.darwinsource.com
@@ -6705,6 +6705,7 @@ payload:
   - +.delltechnologies.com
   - +.delltechnologiescapital.com
   - +.delltechnologiesworld.com
+  - +.delta-dubbing.online
   - +.deltacredit.ru
   - +.deluxe.com.hk
   - +.delvenetworks.com
@@ -10356,7 +10357,6 @@ payload:
   - +.gongkou-cc.sbs
   - +.gonglchuangl.net
   - +.gongm.in
-  - +.gongyichuangyi.net
   - +.gonike.com
   - +.gonzo-movies.com
   - +.gonzo.com
@@ -10599,9 +10599,7 @@ payload:
   - +.googleadservices-cn.com
   - +.googleadservices.com
   - +.googleanalytics.com
-  - +.googleapis-cn.com
   - +.googleapis.com
-  - +.googleapps-cn.com
   - +.googleapps.com
   - +.googlearth.com
   - +.googleartproject.com
@@ -10622,7 +10620,6 @@ payload:
   - +.googlefiber.com
   - +.googlefiber.net
   - +.googlefinland.com
-  - +.googleflights-cn.net
   - +.googlegroups.com
   - +.googlehosted.com
   - +.googleideas.com
@@ -10798,11 +10795,9 @@ payload:
   - +.gshow.com.br
   - +.gslink.us
   - +.gsrc.io
-  - +.gstatic-cn.com
   - +.gstatic.com
   - +.gsuite.com
   - +.gt536.top
-  - +.gtm.oasisfeng.com
   - +.gtricks.com
   - +.gtv.org
   - +.gtv1.org
@@ -10841,9 +10836,7 @@ payload:
   - +.gvlib.com
   - +.gvm.com.tw
   - +.gvt0.com
-  - +.gvt1-cn.com
   - +.gvt1.com
-  - +.gvt2-cn.com
   - +.gvt2.com
   - +.gvt3.com
   - +.gvt5.com
@@ -11381,7 +11374,6 @@ payload:
   - +.hjb246.top
   - +.hjb7e9.top
   - +.hk-pub.com
-  - +.hk.chinamobile.com
   - +.hk.gradconnection.com
   - +.hk.jiepang.com
   - +.hk01.com
@@ -19314,7 +19306,6 @@ payload:
   - +.qiangwaikan.com
   - +.qiangyou.org
   - +.qianmo.tw
-  - +.qiao-cn.com
   - +.qinav.com
   - +.qingse.one
   - +.qise100.com
@@ -19338,7 +19329,6 @@ payload:
   - +.qorno.com
   - +.qporno.xxx
   - +.qprize.com
-  - +.qpx.googleflights.net
   - +.qq.co.za
   - +.qq33qq.com
   - +.qqbs.asia
@@ -19658,8 +19648,6 @@ payload:
   - +.rebates.jp
   - +.rebirth-fy.com
   - +.rebrandly.com
-  - +.recaptcha-cn.net
-  - +.recaptcha.net
   - +.recelebrity.com
   - +.reckitt.net
   - +.reckittbenckiser.com
@@ -19689,6 +19677,7 @@ payload:
   - +.redditspace.com
   - +.redditstatic.com
   - +.redditstatus.com
+  - +.reddituploads.com
   - +.redfaptube.com
   - +.redgifs.com
   - +.redhat.com
@@ -21863,7 +21852,6 @@ payload:
   - +.supersexeamateur.com
   - +.supersrv.de
   - +.superstation.com.tw
-  - +.supertop.co
   - +.superuser.com
   - +.supervpn.net
   - +.superzooi.com
@@ -23724,6 +23712,7 @@ payload:
   - +.veporn.com
   - +.vepornhd.club
   - +.veporno.net
+  - +.vercel-analytics.com
   - +.vercel-dns.com
   - +.vercel-insights.com
   - +.vercel-status.com
@@ -23733,6 +23722,7 @@ payload:
   - +.vercel.com
   - +.vercel.dev
   - +.vercel.events
+  - +.vercel.link
   - +.vercel.live
   - +.vercel.pub
   - +.vercel.sh
@@ -25186,7 +25176,6 @@ payload:
   - +.www.antd.org
   - +.www.aolnews.com
   - +.www.cmoinc.org
-  - +.www.destinationurl.com
   - +.www.eastturkistan.net
   - +.www.gmiddle.com
   - +.www.gmiddle.net
@@ -25197,7 +25186,6 @@ payload:
   - +.www.moztw.org
   - +.www.oxid.it
   - +.www.powerpointninja.com
-  - +.www.pxcc.com
   - +.www.s4miniarchive.com
   - +.www.sb
   - +.www.tablesgenerator.com

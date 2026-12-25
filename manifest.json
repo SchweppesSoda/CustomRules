@@ -2042,7 +2042,7 @@
         "name": "Binance",
         "region": null,
         "required": true,
-        "rule_count": 45
+        "rule_count": 46
       },
       {
         "id": "okx",
@@ -2660,8 +2660,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 258,
-      "rules_sha256": "9da12099db68d7e298bd6ce546fc840c0b0e49b96432ef4799746c54b09a7d36"
+      "rule_count": 261,
+      "rules_sha256": "ecb4b659bdf5096ef1fe56ccdc7cc2f150a07b75fba66d5ebb3e440f109adc72"
     },
     "AICN": {
       "behavior": "domain",
@@ -2682,8 +2682,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 253,
-      "rules_sha256": "afdfb47945c62a23688892e4ac80f6cdde7833dc2cff1fe3930f20757f13777c"
+      "rule_count": 256,
+      "rules_sha256": "4ff3b846847da2f62d1e99af2e9f2c742b140c278d59c70d029e67c74348ff14"
     },
     "AbemaTV": {
       "behavior": "domain",
@@ -2715,8 +2715,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 103277,
-      "rules_sha256": "4c76ef92d9cad8be3e72009278721beaad2a59775961b9727d90a131def666eb"
+      "rule_count": 103788,
+      "rules_sha256": "7840a916cf4b64708dbab9e00581c34ccaa7d387d924c261f1074d3bb55fb232"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3015,7 +3015,7 @@
       ],
       "mrs_behavior": "domain",
       "rule_count": 11,
-      "rules_sha256": "32a56fa1c608aff605b3b16bfa00448c5cffbb6d99ea70df55ed26c968a142cd"
+      "rules_sha256": "f9f4be20f622787047efed1a4dc3590b600758af0589280f50bebf4fdd04e1cb"
     },
     "AirportServersCTC": {
       "behavior": "classical",
@@ -3257,8 +3257,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 110223,
-      "rules_sha256": "2d303ebd076935837f67596e43078964d9c0811a602bfd68e4669024bab57de0"
+      "rule_count": 108136,
+      "rules_sha256": "600157b9bc4bd3601fcbeb554096c8d7b2ccbaf2873fb62f3144abaae3738e71"
     },
     "ChinaMedia": {
       "behavior": "domain",
@@ -3382,8 +3382,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 110284,
-      "rules_sha256": "57deff6ce8c63cd35d6944b251fb826685f15f2a082aadae4e7fb65c9865a301"
+      "rule_count": 108197,
+      "rules_sha256": "ad1d8cbcfcc63986a3a0616458765089892c86b97e881ccb5ea66a9fe7f982a1"
     },
     "Classical/ChinaASN": {
       "behavior": "classical",
@@ -3496,8 +3496,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 61,
-      "rules_sha256": "5bb8470d1f1c732e9396eef0086b2202db647da216d42a88b4cee8b3b143e7d5"
+      "rule_count": 64,
+      "rules_sha256": "5590872c526ad585df4885ee14372a84b92aca7623d3172b062b912159c4b03b"
     },
     "Classical/GitHub": {
       "behavior": "classical",
@@ -3523,8 +3523,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 864,
-      "rules_sha256": "aeb7abb026eacda27bae261fa5d536ca775cd0de955cb1dae0c812729eec9a6c"
+      "rule_count": 865,
+      "rules_sha256": "d8ce2145f927a749cc26aceb2f3f5119e0d68dd22f9a0a1d3d82a591ffa95027"
     },
     "Classical/GoogleFCM": {
       "behavior": "classical",
@@ -3610,8 +3610,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 647,
-      "rules_sha256": "03ca40f7f2b75bfc742bf3134e87f9cfdcb31be2b6a82a38fa786b62ddf9ae11"
+      "rule_count": 650,
+      "rules_sha256": "d7d39726edfb66a4d4cb58a52c70d09b0db7708cf5be03e26364cbdfe54a3b98"
     },
     "Classical/NetEaseMusic": {
       "behavior": "classical",
@@ -3715,8 +3715,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26837,
-      "rules_sha256": "d3544b96b8be6c39d90bbce28169f66a7536d5e00fd39b01fa14ef47208383dc"
+      "rule_count": 26825,
+      "rules_sha256": "1bc684333d26daf66e574680b6cf72ecd58bad88aef57ebd86d873e91ad78247"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -3941,8 +3941,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 205,
-      "rules_sha256": "b9065670def1fc35fb690f0eda2112363592b42abee538a42d39869cfa2e1b35"
+      "rule_count": 206,
+      "rules_sha256": "9e58dc6772d4de4810f24b7eeea06c790fda69b0020f0a2297d38560e5fcf8f5"
     },
     "DAZN": {
       "behavior": "domain",
@@ -4062,8 +4062,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 58,
-      "rules_sha256": "bb0ba9c55a122bfadee156898f59dfc56ff0a30286154825b1396037fa713b62"
+      "rule_count": 61,
+      "rules_sha256": "ada31f80e02a6051c33b232794f047bc3a07d30ee87ef21d1e0680fad74195a8"
     },
     "GeminiSupplement": {
       "behavior": "classical",
@@ -4084,8 +4084,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 5566,
-      "rules_sha256": "4f0e0d1091450125848bd69aca60475a707ea4274c5eefc725c358da3b6b5be4"
+      "rule_count": 8146,
+      "rules_sha256": "2118f3ef5b594e676980208ed2f7abd42773f62c41637cf89da1be5b517c2a3a"
     },
     "GitHub": {
       "behavior": "domain",
@@ -4117,8 +4117,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 851,
-      "rules_sha256": "e2444df3c2db267f34f6a2df9b361167943ad552f37c1792e6b0e2171ad0ed03"
+      "rule_count": 852,
+      "rules_sha256": "cf309c6fdf11cb39ece81db45a9a8f0b58616411fd67293975028cc74bd0968a"
     },
     "GoogleFCM": {
       "behavior": "domain",
@@ -4161,8 +4161,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 50,
-      "rules_sha256": "0a76434f8ca5e388f38c3aa89976de127c532a48ab127df4ba86ceaea6d30e6e"
+      "rule_count": 49,
+      "rules_sha256": "4b6ebb056d7eae856db742e6fa354da7ec13863915436e054871ad8f3e25abc1"
     },
     "HTTPDNSCN": {
       "behavior": "domain",
@@ -4205,8 +4205,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 5427,
-      "rules_sha256": "c95029dcbd6577ba6a9f47a20853fb18a36c450690e424f12f779367c958c433"
+      "rule_count": 5404,
+      "rules_sha256": "2464d4f9e297e76e69a6ae593c9f1954d9bee3417fa808860e5a4090b3124db9"
     },
     "IP/Claude": {
       "behavior": "ipcidr",
@@ -4227,8 +4227,8 @@
         "mrs"
       ],
       "mrs_behavior": "ipcidr",
-      "rule_count": 6663,
-      "rules_sha256": "f3c108bd416beedb1710ae59d3ff42e4ee3ef32922c960d219a340fc443943a4"
+      "rule_count": 6698,
+      "rules_sha256": "e1aa72c192ff582ac88ac314e81e0f75eccbe54614231bdd319ef46484f1e48b"
     },
     "IP/GoogleFCM": {
       "behavior": "ipcidr",
@@ -4272,8 +4272,8 @@
       ],
       "ip_selection": "reports/IP/Proxy-selection.json",
       "mrs_behavior": "ipcidr",
-      "rule_count": 8169,
-      "rules_sha256": "bbf81aecd8c568ac1e01b98192cb8a4c4e0fd0fa0f5379f375f389a411f7c13e"
+      "rule_count": 8208,
+      "rules_sha256": "a0896746e0bcffb9927f33553d01c2b89f480305a82aa679dbb8d1310abc288e"
     },
     "IP/Telegram": {
       "behavior": "ipcidr",
@@ -4371,8 +4371,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 638,
-      "rules_sha256": "cf33a86c59c8b74df1af6597967301ce2c95ac2bd87506f32079ba312a4eaba5"
+      "rule_count": 641,
+      "rules_sha256": "ed1aeafa91876f2cccd763cbd5ab5d1df34c9effe1be45211644c1bf81952ec3"
     },
     "MicrosoftCN": {
       "behavior": "domain",
@@ -4496,8 +4496,8 @@
         "part": "non_ip",
         "source": "Classical/China"
       },
-      "rule_count": 110263,
-      "rules_sha256": "beeeee612ddbb53f9ab19e1fe8b01e49e61d15d52e3fe6658547155452328e2d"
+      "rule_count": 108176,
+      "rules_sha256": "720168798d4022ab316e9edc9e2efb002e735407fabc894fd144444fdc7d0670"
     },
     "NonIP/Classical/ChinaMedia": {
       "behavior": "classical",
@@ -4560,8 +4560,8 @@
         "part": "non_ip",
         "source": "Classical/Google"
       },
-      "rule_count": 859,
-      "rules_sha256": "a34cf1a60b96ccdd855f95919d7ce7d056cc7c4eb87df736a678c69ac14accaa"
+      "rule_count": 860,
+      "rules_sha256": "76b35e726bc56a36dda4282bb63c37ef7b8949dd50c69336675153d3b9e4dd2a"
     },
     "NonIP/Classical/GoogleFCM": {
       "behavior": "classical",
@@ -4626,8 +4626,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26737,
-      "rules_sha256": "4c56c50af58351030c8f1b085903590cb1781cc736a5269cedda66a84b89f273"
+      "rule_count": 26725,
+      "rules_sha256": "69f9840ffe127a96119e8a3328d5b0d8bbb2a81c267b45e9e2d50f17d750f494"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -5011,8 +5011,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26703,
-      "rules_sha256": "cc89b6df3ff3bcee41440c6b1087c11782c6b9e3b7f06c0c6e91a5b760a4d552"
+      "rule_count": 26691,
+      "rules_sha256": "6802bdbffc05645ebd72f0f388bf2b114f8511a429ed2e492c39709780c48bd6"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5022,8 +5022,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26703,
-      "rules_sha256": "cc89b6df3ff3bcee41440c6b1087c11782c6b9e3b7f06c0c6e91a5b760a4d552"
+      "rule_count": 26691,
+      "rules_sha256": "6802bdbffc05645ebd72f0f388bf2b114f8511a429ed2e492c39709780c48bd6"
     },
     "Scholar": {
       "behavior": "domain",
@@ -5110,8 +5110,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 19,
-      "rules_sha256": "a1277688f38bfd18d0fa93d41480bbee8399c70e77375e774b6492b58834d3a7"
+      "rule_count": 17,
+      "rules_sha256": "792669deca950ec69aaa7c6cd13a5448bf757a2ccbd8a4d3597c96b5a10fe53d"
     },
     "TVB": {
       "behavior": "domain",
@@ -5155,7 +5155,7 @@
       ],
       "mrs_behavior": "domain",
       "rule_count": 40,
-      "rules_sha256": "ee758feb97468bfeb83cd0fceca9983f815021042972757850bffd2e2523f740"
+      "rules_sha256": "c93920549a3637c9cad2b05c3249bda1367fdce0c36789687523306c3b16bd0c"
     },
     "Twitter": {
       "behavior": "domain",
@@ -5257,5 +5257,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "74a97dfe90a34676046391fc18fa16bdf620d0c7"
+  "source_commit": "36bc05481725783a23b5da67375d2c950bb7ecce"
 }

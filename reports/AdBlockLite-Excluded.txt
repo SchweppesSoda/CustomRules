@@ -1,7 +1,7 @@
 # AUTO-GENERATED REVIEW REPORT. NOT USED FOR ROUTING.
 # HaGeZi Light rules removed for HTTPDNS and shared-service compatibility.
 # Upstream: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light.txt
-# Excluded rules: 11
+# Excluded rules: 12
 DOMAIN-SUFFIX,browser.miui.com # protects: DOMAIN-SUFFIX,httpdns.browser.miui.com
 DOMAIN-SUFFIX,dns.weibo.cn # protects: DOMAIN-SUFFIX,dns.weibo.cn
 DOMAIN-SUFFIX,dotserver.douyucdn.cn # protects: DOMAIN-SUFFIX,dotserver.douyucdn.cn
@@ -9,6 +9,7 @@ DOMAIN-SUFFIX,httpdns.baidubce.com # protects: DOMAIN-SUFFIX,httpdns.baidubce.co
 DOMAIN-SUFFIX,httpdns.bcelive.com # protects: DOMAIN-SUFFIX,httpdns.bcelive.com
 DOMAIN-SUFFIX,httpdns.bilivideo.com # protects: DOMAIN-SUFFIX,httpdns.bilivideo.com
 DOMAIN-SUFFIX,httpdns.ocloud.oppomobile.com # protects: DOMAIN-SUFFIX,httpdns.ocloud.oppomobile.com
+DOMAIN-SUFFIX,httpdns.platform.dbankcloud.cn # protects: DOMAIN-SUFFIX,httpdns.platform.dbankcloud.cn
 DOMAIN-SUFFIX,httpdns.platform.dbankcloud.com # protects: DOMAIN-SUFFIX,httpdns.platform.dbankcloud.com
 DOMAIN-SUFFIX,httpdns.pro # protects: DOMAIN-SUFFIX,httpdns.pro
 DOMAIN-SUFFIX,httpdns.push.oppomobile.com # protects: DOMAIN-SUFFIX,httpdns.push.oppomobile.com
