@@ -11,7 +11,7 @@ payload:
   # > MESL
   - DOMAIN-SUFFIX,911-gt3-rs.com
   # > BitzNet
-  - DOMAIN-SUFFIX,bnsepserv.com
+  - DOMAIN-SUFFIX,bntennode.com
   # > SNTP
   - DOMAIN-SUFFIX,presntp.uk
   # > LinkCube
