@@ -7,9 +7,8 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AdBlockLite | 103787 | 104004 | 783 | 566 | 4 | 0.0% | 1.3% | - |
-| Classical/Proxy | 26825 | 26826 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| GeolocationCN | 8146 | 8148 | 2 | 0 | 0 | 0.0% | 0.0% | - |
-| NonIP/Classical/Proxy | 26725 | 26726 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| Proxy | 26691 | 26692 | 1 | 0 | 0 | 0.0% | 0.0% | - |
-| ProxyGlobal | 26691 | 26692 | 1 | 0 | 0 | 0.0% | 0.0% | - |
+| AdBlockLite | 104004 | 100927 | 603 | 3680 | 0 | 3.0% | 4.1% | - |
+| Classical/Proxy | 26826 | 26862 | 36 | 0 | 0 | 0.0% | 0.1% | - |
+| NonIP/Classical/Proxy | 26726 | 26762 | 36 | 0 | 0 | 0.0% | 0.1% | - |
+| Proxy | 26692 | 26728 | 36 | 0 | 0 | 0.0% | 0.1% | - |
+| ProxyGlobal | 26692 | 26728 | 36 | 0 | 0 | 0.0% | 0.1% | - |
