@@ -3530,8 +3530,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 41,
-      "rules_sha256": "162ed18bb4a3e61b571fd4b248fdeec6ca081d6aeb1259109fcbfae483df625f"
+      "rule_count": 181,
+      "rules_sha256": "d12d1ce4282502c862500158597b8c6e1c2173f15da4ebf57ef96fe2788ec654"
     },
     "Classical/GlobalMedia": {
       "behavior": "classical",
@@ -4120,8 +4120,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 40,
-      "rules_sha256": "2957f39b5cba2d79c17c601e1f242596754986ec29c27018c652f68b1fc338f2"
+      "rule_count": 180,
+      "rules_sha256": "4096059cf6fbcaf33c334bb98a2f79cc30646651d629f739a5e40fabb3e03fe7"
     },
     "GlobalMedia": {
       "behavior": "domain",
@@ -5282,5 +5282,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "fc001afbb963073825e07268e0b64284026118aa"
+  "source_commit": "f03a659d9cc608fb363d52ea5bfe88c920425585"
 }
