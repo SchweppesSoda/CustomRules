@@ -2771,8 +2771,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 101081,
-      "rules_sha256": "ef8c8e57b8fb68f13eddb55a9ccab7103f5de55e00ec31c4238ca0d51509f975"
+      "rule_count": 101103,
+      "rules_sha256": "e2bfb3c8f5b18860a96d798075038a3e78f3d79ce1449133305b88c128aa024d"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -5092,6 +5092,17 @@
       "rule_count": 26747,
       "rules_sha256": "5e9897771f70120a5234db60307b62e9e2247585855ee4552384cff8aa53089a"
     },
+    "PublicTracker": {
+      "behavior": "domain",
+      "formats": [
+        "yaml",
+        "list",
+        "mrs"
+      ],
+      "mrs_behavior": "domain",
+      "rule_count": 22,
+      "rules_sha256": "f7e9d95d520f11094ee1ed141b6e612301f28b4ec49e78f890c178e7281870e0"
+    },
     "Scholar": {
       "behavior": "domain",
       "formats": [
@@ -5335,5 +5346,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "c77c752e7e5f0f55231243b2ade7cb1f2bc9adc7"
+  "source_commit": "10ce34fe844d1348782bb1f7eb4d39d5d3c4de2d"
 }
