@@ -3488,15 +3488,6 @@
       "rule_count": 10,
       "rules_sha256": "39d43e30abad76f4c54cff525bcb5ace5246c3959d4642e4298adf6f21f866d9"
     },
-    "Classical/DirectCompatibility": {
-      "behavior": "classical",
-      "formats": [
-        "yaml",
-        "list"
-      ],
-      "rule_count": 7,
-      "rules_sha256": "606c30ee7d62dcf7d911c1de5d3445985ddcb5e5e7ec4dbb51c6c1798882785a"
-    },
     "Classical/Discord": {
       "behavior": "classical",
       "formats": [
@@ -3820,15 +3811,6 @@
       ],
       "rule_count": 4,
       "rules_sha256": "4dd29aa257f375594a5b181e6c683d8490d459e4fbf113702e7984d1b8a139a1"
-    },
-    "Classical/Special": {
-      "behavior": "classical",
-      "formats": [
-        "yaml",
-        "list"
-      ],
-      "rule_count": 123,
-      "rules_sha256": "8d5f17ca31d367c20e179c4e87bc09b9ac4961f6936a6a7c60355ebc06dc6e0a"
     },
     "Classical/Speedtest": {
       "behavior": "classical",
@@ -5272,8 +5254,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 2817,
-      "rules_sha256": "e7d7cadf8045f97429ca8caf9713d1be17151ee08e433e62f6988a9909b391fd"
+      "rule_count": 2806,
+      "rules_sha256": "3a759404b31461597916263485659a5c6e0cf251b03c8448c601edbc1bb8850f"
     },
     "XiaoMi": {
       "behavior": "domain",
@@ -5353,5 +5335,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "be90ef40b9bdc36ef01a22e0eed1d26dd3d8bac3"
+  "source_commit": "c77c752e7e5f0f55231243b2ade7cb1f2bc9adc7"
 }

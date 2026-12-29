@@ -1066,11 +1066,6 @@
       "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/encoreTVB.list"
     },
     {
-      "sha256": "bc7c2cf945aa3aeb6f0e950d8e7758a40c76b24930c31831c0f94b5b953171a8",
-      "size": "3889",
-      "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Special.list"
-    },
-    {
       "sha256": "c3ea2896ff766325226405601420868bf54ffb4fffc4cdf9208848ebdcfd51fa",
       "size": "2267995",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light.txt"
