@@ -1,6 +1,8 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: Banking/HongKongMacau
 DOMAIN-SUFFIX,airstarbank.com
+DOMAIN-SUFFIX,alipay.hk
+DOMAIN-SUFFIX,alipayhk.com
 DOMAIN-SUFFIX,antbank.hk
 DOMAIN-SUFFIX,bank.za.group
 DOMAIN-SUFFIX,bnu.com.mo
@@ -17,8 +19,12 @@ DOMAIN-SUFFIX,hsbc.com.hk
 DOMAIN-SUFFIX,hsbc.hk
 DOMAIN-SUFFIX,icbc.com.mo
 DOMAIN-SUFFIX,livibank.com
+DOMAIN-SUFFIX,macaupass.com
 DOMAIN-SUFFIX,mox.com
+DOMAIN-SUFFIX,octopus.com.hk
 DOMAIN-SUFFIX,standardchartered.com.hk
 DOMAIN-SUFFIX,statrys.com
+DOMAIN-SUFFIX,tapngo.com.hk
+DOMAIN-SUFFIX,wechatpay.com.hk
 DOMAIN-SUFFIX,welab.bank
 DOMAIN-SUFFIX,zabank.com

@@ -2049,6 +2049,46 @@
         "region": "Other",
         "required": false,
         "rule_count": 1
+      },
+      {
+        "id": "alipay-hk",
+        "kind": "licensed-fintech",
+        "name": "AlipayHK",
+        "region": "HongKongMacau",
+        "required": true,
+        "rule_count": 2
+      },
+      {
+        "id": "wechat-pay-hk",
+        "kind": "licensed-fintech",
+        "name": "WeChat Pay HK",
+        "region": "HongKongMacau",
+        "required": true,
+        "rule_count": 1
+      },
+      {
+        "id": "tap-and-go",
+        "kind": "licensed-fintech",
+        "name": "Tap & Go",
+        "region": "HongKongMacau",
+        "required": true,
+        "rule_count": 1
+      },
+      {
+        "id": "octopus-hk",
+        "kind": "licensed-fintech",
+        "name": "Octopus Wallet",
+        "region": "HongKongMacau",
+        "required": true,
+        "rule_count": 1
+      },
+      {
+        "id": "macau-pass",
+        "kind": "licensed-fintech",
+        "name": "Macau Pass / MPay",
+        "region": "HongKongMacau",
+        "required": true,
+        "rule_count": 1
       }
     ],
     "Crypto": [
@@ -3162,8 +3202,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 261,
-      "rules_sha256": "e7fd2d43d267e097100a94bc31d1ada6e5a2bd462c5d02725d9b36dc3f39a0db"
+      "rule_count": 267,
+      "rules_sha256": "f0a179e46bf1922678fb70d595259046d4bfd47d9e1c88807a6b25ce9e8d24fb"
     },
     "Banking/Europe": {
       "behavior": "domain",
@@ -3195,8 +3235,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 22,
-      "rules_sha256": "335eb93faef7fe82b536bf18133179347ffeaf7c09f961fa819d35b0708c6c90"
+      "rule_count": 28,
+      "rules_sha256": "451622d145a9354f4320e9d445048bb8df196a3a394993e237640f498914e9b5"
     },
     "Banking/JapanKorea": {
       "behavior": "domain",
@@ -3273,8 +3313,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 108136,
-      "rules_sha256": "600157b9bc4bd3601fcbeb554096c8d7b2ccbaf2873fb62f3144abaae3738e71"
+      "rule_count": 108137,
+      "rules_sha256": "e78214575139046acd618d007d0c3aad07d584a9826a58d34d61ba28e78a751f"
     },
     "ChinaMedia": {
       "behavior": "domain",
@@ -3398,8 +3438,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 108197,
-      "rules_sha256": "ad1d8cbcfcc63986a3a0616458765089892c86b97e881ccb5ea66a9fe7f982a1"
+      "rule_count": 108198,
+      "rules_sha256": "9f267023a22e91f2cc42553166c8c4a737f42184db21291017c1bfb3e5f230f2"
     },
     "Classical/ChinaASN": {
       "behavior": "classical",
@@ -3696,6 +3736,15 @@
       "rule_count": 2,
       "rules_sha256": "07c9cd2e4726ede422d8b2fc0b2fef783911d10b9eebd61f8027f4c1c899b85f"
     },
+    "Classical/PTDownload": {
+      "behavior": "classical",
+      "formats": [
+        "yaml",
+        "list"
+      ],
+      "rule_count": 16,
+      "rules_sha256": "2bd9afbab98c7ec1ef0368225f19438ebf1bc7213493543e311ffd5d72d50419"
+    },
     "Classical/Pandora": {
       "behavior": "classical",
       "formats": [
@@ -3740,8 +3789,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26879,
-      "rules_sha256": "d36c13ae6c09a739d6092d9ca2ffb01b647e90a3e971ef9dc4451bd5983e4136"
+      "rule_count": 26881,
+      "rules_sha256": "97395574540d23aacd8acfa4881cdf9fc9415e7cae8e6d573d56d694081f29d1"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4076,8 +4125,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 24,
-      "rules_sha256": "55bd7c92183ecfce6cffd3c2586ca8c4e18fef887c9051a4c2c53745858b4f62"
+      "rule_count": 22,
+      "rules_sha256": "dbd99598f39f314090f6be34fae564cc0e19e6039b85fd11dc3656b96a6a2538"
     },
     "Gemini": {
       "behavior": "domain",
@@ -4521,8 +4570,8 @@
         "part": "non_ip",
         "source": "Classical/China"
       },
-      "rule_count": 108176,
-      "rules_sha256": "720168798d4022ab316e9edc9e2efb002e735407fabc894fd144444fdc7d0670"
+      "rule_count": 108177,
+      "rules_sha256": "64426c832588ec11eb93c33a9a1f7798d8dfc1c529544df3fce77c897d0cfc4a"
     },
     "NonIP/Classical/ChinaMedia": {
       "behavior": "classical",
@@ -4651,8 +4700,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26779,
-      "rules_sha256": "e04a37c9a950f57dc6f3507a910244266b7264d6b146bf021709925df0f19f7d"
+      "rule_count": 26781,
+      "rules_sha256": "b7df587bbe038097bc7747454285f698e928d86a7d07c9fd5c8b1f658954258e"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -4787,6 +4836,17 @@
       "mrs_behavior": "domain",
       "rule_count": 1,
       "rules_sha256": "a9d2522df0afab4249101e64cf5ea4ad7c05447f40fa559d04c3a818188c8442"
+    },
+    "PT": {
+      "behavior": "domain",
+      "formats": [
+        "yaml",
+        "list",
+        "mrs"
+      ],
+      "mrs_behavior": "domain",
+      "rule_count": 25,
+      "rules_sha256": "cf5c1385368e22777bbd40811ff6c4a8712afe527343928ec6c81e76232d2100"
     },
     "PayPal": {
       "behavior": "domain",
@@ -5036,8 +5096,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26745,
-      "rules_sha256": "4de852e5253eafff39a9e3d8fc77433b724d47cea38a06569d2511a2cb88778d"
+      "rule_count": 26747,
+      "rules_sha256": "5e9897771f70120a5234db60307b62e9e2247585855ee4552384cff8aa53089a"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5047,8 +5107,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26745,
-      "rules_sha256": "4de852e5253eafff39a9e3d8fc77433b724d47cea38a06569d2511a2cb88778d"
+      "rule_count": 26747,
+      "rules_sha256": "5e9897771f70120a5234db60307b62e9e2247585855ee4552384cff8aa53089a"
     },
     "Scholar": {
       "behavior": "domain",
@@ -5135,8 +5195,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 17,
-      "rules_sha256": "792669deca950ec69aaa7c6cd13a5448bf757a2ccbd8a4d3597c96b5a10fe53d"
+      "rule_count": 19,
+      "rules_sha256": "13b6ce46830e4ec15a771916507efd8af05113d464657cb6b2381ba6064308e5"
     },
     "TVB": {
       "behavior": "domain",
@@ -5203,6 +5263,17 @@
       "mrs_behavior": "domain",
       "rule_count": 6,
       "rules_sha256": "71c0af18fe1cd45c0555b9d1ec5aaac0664b0039463e1a296027fc8b5caba46b"
+    },
+    "WiFiCalling": {
+      "behavior": "domain",
+      "formats": [
+        "yaml",
+        "list",
+        "mrs"
+      ],
+      "mrs_behavior": "domain",
+      "rule_count": 2817,
+      "rules_sha256": "e7d7cadf8045f97429ca8caf9713d1be17151ee08e433e62f6988a9909b391fd"
     },
     "XiaoMi": {
       "behavior": "domain",
@@ -5282,5 +5353,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "f03a659d9cc608fb363d52ea5bfe88c920425585"
+  "source_commit": "be90ef40b9bdc36ef01a22e0eed1d26dd3d8bac3"
 }

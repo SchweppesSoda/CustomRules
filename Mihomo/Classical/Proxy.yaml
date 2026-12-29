@@ -65,6 +65,7 @@ payload:
   - DOMAIN,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
   - DOMAIN,public-us-pingsx.api.clonoth.com
   - DOMAIN,q676790b.pmhcjk.com
+  - DOMAIN,recaptcha.net
   - DOMAIN,report.ap.yandex-net.ru
   - DOMAIN,rink.hockeyapp.net
   - DOMAIN,roovza-launches.appsflyersdk.com
@@ -100,6 +101,7 @@ payload:
   - DOMAIN,widgets.stripst.com
   - DOMAIN,wrds-www.wharton.upenn.edu
   - DOMAIN,ws.audioscrobbler.com
+  - DOMAIN,www.recaptcha.net
   - DOMAIN,yangzhi.app
   - DOMAIN,zftksc.cdn-settings.appsflyersdk.com
   - DOMAIN,zftksc.launches.appsflyersdk.com

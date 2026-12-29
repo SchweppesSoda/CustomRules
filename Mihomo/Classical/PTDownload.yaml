@@ -1,0 +1,19 @@
+# AUTO-GENERATED. DO NOT EDIT.
+# Rule set: Classical/PTDownload
+payload:
+  - PROCESS-NAME,qbittorrent
+  - PROCESS-NAME,qbittorrent.exe
+  - PROCESS-NAME,qbittorrent-nox
+  - PROCESS-NAME,Transmission
+  - PROCESS-NAME,transmission-daemon
+  - PROCESS-NAME,transmission-qt.exe
+  - PROCESS-NAME,uTorrent
+  - PROCESS-NAME,uTorrent.exe
+  - PROCESS-NAME,BitTorrent.exe
+  - PROCESS-NAME,WebTorrent
+  - PROCESS-NAME,WebTorrent.exe
+  - PROCESS-NAME,WebTorrent Helper
+  - PROCESS-NAME,deluge
+  - PROCESS-NAME,deluged
+  - PROCESS-NAME,deluge.exe
+  - PROCESS-NAME,deluged.exe

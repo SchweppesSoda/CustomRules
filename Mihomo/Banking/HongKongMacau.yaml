@@ -2,6 +2,8 @@
 # Rule set: Banking/HongKongMacau
 payload:
   - +.airstarbank.com
+  - +.alipay.hk
+  - +.alipayhk.com
   - +.antbank.hk
   - +.bank.za.group
   - +.bnu.com.mo
@@ -18,8 +20,12 @@ payload:
   - +.hsbc.hk
   - +.icbc.com.mo
   - +.livibank.com
+  - +.macaupass.com
   - +.mox.com
+  - +.octopus.com.hk
   - +.standardchartered.com.hk
   - +.statrys.com
+  - +.tapngo.com.hk
+  - +.wechatpay.com.hk
   - +.welab.bank
   - +.zabank.com

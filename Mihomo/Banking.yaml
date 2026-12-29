@@ -11,6 +11,8 @@ payload:
   - +.airstarbank.com
   - +.airwallex.com
   - +.alahli.com
+  - +.alipay.hk
+  - +.alipayhk.com
   - +.ally.com
   - +.alrajhibank.com.sa
   - +.ambankgroup.com
@@ -161,6 +163,7 @@ payload:
   - +.krungthai.com
   - +.livibank.com
   - +.lloydsbank.com
+  - +.macaupass.com
   - +.macquarie.com
   - +.marcus.com
   - +.maribank.sg
@@ -185,6 +188,7 @@ payload:
   - +.nordea.com
   - +.nubank.com.br
   - +.ocbc.com
+  - +.octopus.com.hk
   - +.onlinesbi.sbi
   - +.otpbank.com
   - +.payoneer.com
@@ -234,6 +238,7 @@ payload:
   - +.starryblu.com
   - +.statrys.com
   - +.swedbank.com
+  - +.tapngo.com.hk
   - +.td.com
   - +.techcombank.com
   - +.tossbank.com
@@ -252,6 +257,7 @@ payload:
   - +.vietcombank.com.vn
   - +.vietinbank.vn
   - +.vpbank.com.vn
+  - +.wechatpay.com.hk
   - +.welab.bank
   - +.wellsfargo.com
   - +.westpac.co.nz

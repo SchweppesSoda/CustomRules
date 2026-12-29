@@ -28,10 +28,7 @@
     "DOMAIN,mtalk4.google.com"
   ],
   "google_global_covered": 7,
-  "google_residual_covered_by_proxy_gfwlist": [
-    "DOMAIN,recaptcha.net",
-    "DOMAIN,www.recaptcha.net"
-  ],
+  "google_residual_covered_by_proxy_gfwlist": [],
   "google_uncovered": [
     "DOMAIN,apps5.oingo.com",
     "DOMAIN,avail.googleflights.net",
@@ -44,12 +41,9 @@
     "DOMAIN,gstatic-cn.com",
     "DOMAIN,qpx.googleflights.net",
     "DOMAIN,recaptcha-cn.net",
-    "DOMAIN,recaptcha.net",
     "DOMAIN,www.destinationurl.com",
     "DOMAIN,www.pxcc.com",
     "DOMAIN,www.recaptcha-cn.net",
-    "DOMAIN,www.recaptcha.net",
-    "DOMAIN-SUFFIX,265.com",
     "DOMAIN-SUFFIX,gvt1-cn.com",
     "DOMAIN-SUFFIX,gvt2-cn.com"
   ],

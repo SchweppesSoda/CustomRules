@@ -63,8 +63,8 @@
     },
     {
       "name": "BitTorrent applications",
-      "owner": "normal",
-      "reason": "A process-wide bypass would also apply to account and web requests. Keep normal destination rules.",
+      "owner": "Classical/PTDownload",
+      "reason": "Match the reviewed downloader executables before site domains on hosts with local process visibility.",
       "rules": [
         "PROCESS-NAME,qbittorrent",
         "PROCESS-NAME,qbittorrent-nox",
@@ -101,8 +101,8 @@
     },
     {
       "name": "Alipay HK",
-      "owner": "China",
-      "reason": "Wallet endpoints already have domestic coverage. They are not regional bank identities.",
+      "owner": "Banking/HongKongMacau",
+      "reason": "Route independent Hong Kong wallet domains before China. Shared mainland APIs remain outside Banking.",
       "rules": [
         "DOMAIN-SUFFIX,alipay.hk",
         "DOMAIN-SUFFIX,alipayhk.com"
@@ -168,8 +168,8 @@
     },
     {
       "name": "Private trackers",
-      "owner": "normal",
-      "reason": "An entire tracker site is not a peer connection. Do not force site or account traffic outside the selected route.",
+      "owner": "PT",
+      "reason": "A tracker domain covers web and announce requests. It cannot classify peer connections by IP.",
       "rules": [
         "DOMAIN-SUFFIX,audiences.me",
         "DOMAIN-SUFFIX,awesome-hd.me",
@@ -335,7 +335,7 @@
     {
       "name": "Wi-Fi Calling",
       "owner": "normal",
-      "reason": "China covers mcc460.pub.3gppnetwork.org. Other carriers have no reviewed ePDG exception and follow the destination policy.",
+      "reason": "Do not route this entire suffix as Wi-Fi Calling. Only exact reviewed operator ePDGs receive that policy.",
       "rules": [
         "DOMAIN-SUFFIX,3gppnetwork.org"
       ]
