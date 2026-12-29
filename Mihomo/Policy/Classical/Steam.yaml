@@ -1,6 +1,7 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: Policy/Classical/Steam
 payload:
+  - DOMAIN,steampipe.steamcontent.tnkjmec.com
   - DOMAIN,akamai.cdn.steampipe.steamcontent.com
   - DOMAIN,alibaba.cdn.steampipe.steamcontent.com
   - DOMAIN,ares.secure.dyn.riotcdn.net

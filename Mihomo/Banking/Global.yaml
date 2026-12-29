@@ -5,6 +5,7 @@ payload:
   - +.bbva.com
   - +.citi.com
   - +.citibank.com
+  - +.dbs.com
   - +.hsbc.ae
   - +.hsbc.ca
   - +.hsbc.co.in
@@ -13,7 +14,6 @@ payload:
   - +.hsbc.co.uk
   - +.hsbc.com
   - +.hsbc.com.au
-  - +.hsbc.com.hk
   - +.hsbc.com.my
   - +.hsbc.com.sg
   - +.hsbc.com.tw

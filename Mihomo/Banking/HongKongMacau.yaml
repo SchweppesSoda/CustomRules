@@ -3,18 +3,23 @@
 payload:
   - +.airstarbank.com
   - +.antbank.hk
+  - +.bank.za.group
   - +.bnu.com.mo
   - +.bochk.com
   - +.bocmacau.com
+  - +.citibank.com.hk
   - +.currenxie.com
-  - +.dbs.com
   - +.dbs.com.hk
   - +.fusionbank.com
   - +.hangseng.com
+  - +.hangseng.com.hk
   - +.hkbea.com
+  - +.hsbc.com.hk
+  - +.hsbc.hk
   - +.icbc.com.mo
   - +.livibank.com
   - +.mox.com
+  - +.standardchartered.com.hk
   - +.statrys.com
   - +.welab.bank
   - +.zabank.com

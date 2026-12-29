@@ -1,5 +1,7 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: Speedtest
+DOMAIN,speedtest.googlefiber.net
+DOMAIN,speedtest.googlefiber.com
 DOMAIN,hk-global-bgp.hkg.speedtest.yecaoyun.com
 DOMAIN,www.speedtest.net.cdn.cloudflare.net
 DOMAIN-SUFFIX,afasttest.com

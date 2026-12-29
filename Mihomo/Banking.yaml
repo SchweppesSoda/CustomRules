@@ -27,6 +27,7 @@ payload:
   - +.bancointer.com.br
   - +.bancolombia.com
   - +.bangkokbank.com
+  - +.bank.za.group
   - +.bankalbilad.com
   - +.bankbsi.co.id
   - +.bankfab.com
@@ -74,6 +75,7 @@ payload:
   - +.cimbniaga.co.id
   - +.citi.com
   - +.citibank.com
+  - +.citibank.com.hk
   - +.citizensbank.com
   - +.commbank.com.au
   - +.commerzbank.com
@@ -103,6 +105,7 @@ payload:
   - +.gxs.com.sg
   - +.halifax.co.uk
   - +.hangseng.com
+  - +.hangseng.com.hk
   - +.hdfcbank.com
   - +.hkbea.com
   - +.hlb.com.my
@@ -120,6 +123,7 @@ payload:
   - +.hsbc.com.sg
   - +.hsbc.com.tw
   - +.hsbc.com.vn
+  - +.hsbc.hk
   - +.hsbc.net
   - +.hsbc.uk
   - +.hsbcinnovationbanking.com
@@ -225,6 +229,7 @@ payload:
   - +.sonybank.jp
   - +.standardbank.co.za
   - +.standardchartered.com
+  - +.standardchartered.com.hk
   - +.starlingbank.com
   - +.starryblu.com
   - +.statrys.com

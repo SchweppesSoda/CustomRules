@@ -1,6 +1,7 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: Twitter
 payload:
+  - o30969.ingest.us.sentry.io
   - +.ads-twitter.com
   - +.cms-twdigitalassets.com
   - +.periscope.tv

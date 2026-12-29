@@ -1,6 +1,8 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: Speedtest
 payload:
+  - speedtest.googlefiber.net
+  - speedtest.googlefiber.com
   - hk-global-bgp.hkg.speedtest.yecaoyun.com
   - www.speedtest.net.cdn.cloudflare.net
   - +.afasttest.com

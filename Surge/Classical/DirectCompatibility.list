@@ -1,0 +1,9 @@
+# AUTO-GENERATED. DO NOT EDIT.
+# Rule set: Classical/DirectCompatibility
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN,dot.dler.io
+DOMAIN,doh.dler.io
+PROCESS-NAME,ss-local
+PROCESS-NAME,v2ray
+PROCESS-NAME,tailscaled
+PROCESS-NAME,tailscaled.exe

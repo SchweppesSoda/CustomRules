@@ -1,6 +1,7 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: GameDownload
 payload:
+  - steampipe.steamcontent.tnkjmec.com
   - akamai.cdn.steampipe.steamcontent.com
   - alibaba.cdn.steampipe.steamcontent.com
   - ares.secure.dyn.riotcdn.net
