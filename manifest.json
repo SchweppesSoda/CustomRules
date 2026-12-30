@@ -2771,8 +2771,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 101103,
-      "rules_sha256": "e2bfb3c8f5b18860a96d798075038a3e78f3d79ce1449133305b88c128aa024d"
+      "rule_count": 101076,
+      "rules_sha256": "7cc7e03c2bfea9b5659763e919bb29c4e15c92bfebd230fb25e79e907cd7c15a"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",

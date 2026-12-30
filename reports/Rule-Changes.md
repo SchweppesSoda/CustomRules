@@ -7,5 +7,4 @@ it does not establish IP, wildcard, process or cross-set routing equivalence.
 
 | Set | Previous | Current | Added | Removed | Removed covered by suffix | Shrink | Change | Notice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| AdBlockLite | 101081 | 101103 | 67 | 45 | 0 | 0.0% | 0.1% | - |
-| PublicTracker | 0 | 22 | 22 | 0 | 0 | n/a | n/a | - |
+| AdBlockLite | 101103 | 101076 | 39 | 66 | 14 | 0.0% | 0.1% | - |
