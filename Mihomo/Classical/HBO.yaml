@@ -1,6 +1,7 @@
 # AUTO-GENERATED. DO NOT EDIT.
 # Rule set: Classical/HBO
 payload:
+  - DOMAIN,d1mgq2hv32qvw2.cloudfront.net
   - DOMAIN-SUFFIX,beforeigners.com
   - DOMAIN-SUFFIX,brightline.tv
   - DOMAIN-SUFFIX,cinemax.com

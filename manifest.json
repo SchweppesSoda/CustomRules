@@ -2716,8 +2716,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 263,
-      "rules_sha256": "398840cf9249c15bae4c3946098f7088202b13e042b82402b340d6ebb6dc1840"
+      "rule_count": 264,
+      "rules_sha256": "9629b36a831fddf49bc6c668cdb94cde27f2e531aebeab658019ce12229eb122"
     },
     "AICN": {
       "behavior": "domain",
@@ -2727,8 +2727,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 140,
-      "rules_sha256": "e33d97f5dc0dc5674ce66a30a4c335b49184b86427526b62380ebcf61986b2b0"
+      "rule_count": 147,
+      "rules_sha256": "f28697084ba8496ed7362c3d3ef68cb16464ed6f8f7759c207f6f69971ed2a8d"
     },
     "AIGlobal": {
       "behavior": "domain",
@@ -2738,8 +2738,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 258,
-      "rules_sha256": "0ae008a209763c4697df11c4c7d423023af373c5a0455faf26f6cc881ae76500"
+      "rule_count": 259,
+      "rules_sha256": "afad208c20c52e02be0c5fa37a50283b626514868faf2effca55593a46e13d6b"
     },
     "AbemaTV": {
       "behavior": "domain",
@@ -2760,8 +2760,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 910,
-      "rules_sha256": "39124b5eaae5c32b392ffab5e96e3285f37f1448f02fd0b1a4485867bdf5076c"
+      "rule_count": 904,
+      "rules_sha256": "e25d58909a4d019643f388f2406ee0b92d5c0e1c09c1a1e6c55298a8d4dcc67b"
     },
     "AdBlockLite": {
       "behavior": "domain",
@@ -2771,8 +2771,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 101076,
-      "rules_sha256": "7cc7e03c2bfea9b5659763e919bb29c4e15c92bfebd230fb25e79e907cd7c15a"
+      "rule_count": 101734,
+      "rules_sha256": "ebb356265faaa51691f2299ba4ed3733b2d50d7d848a94353421bef59f024ce6"
     },
     "Address/Classical/Apple": {
       "behavior": "classical",
@@ -3092,8 +3092,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 377,
-      "rules_sha256": "e7fc59317955c5e09a67b24a23046abb8fa4a2db99ae78d33359872bb347adce"
+      "rule_count": 379,
+      "rules_sha256": "ccc35b3f133954ee3067b58a6af27b70648e9220e5a77963c77a160180ae8855"
     },
     "Anthropic": {
       "behavior": "domain",
@@ -3313,8 +3313,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 108137,
-      "rules_sha256": "e78214575139046acd618d007d0c3aad07d584a9826a58d34d61ba28e78a751f"
+      "rule_count": 108152,
+      "rules_sha256": "84f452f05e421677275c32df06ee640562e86c8af20979f2e1b2505d22f531e6"
     },
     "ChinaMedia": {
       "behavior": "domain",
@@ -3438,8 +3438,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 108198,
-      "rules_sha256": "9f267023a22e91f2cc42553166c8c4a737f42184db21291017c1bfb3e5f230f2"
+      "rule_count": 108213,
+      "rules_sha256": "2387d32a9dba13fbb6bfd93221881f5c0902c1efd1c09016983ad8b8c79e9142"
     },
     "Classical/ChinaASN": {
       "behavior": "classical",
@@ -3552,8 +3552,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 66,
-      "rules_sha256": "49d032139795eae0d25e3e584a8678d5fa4e88c4a3a4db822ad9b6e1066ca00f"
+      "rule_count": 67,
+      "rules_sha256": "6b4a419f47811230ba0967f5315f5d8f089f4d5ac4680a59042071f18c17c8bb"
     },
     "Classical/GitHub": {
       "behavior": "classical",
@@ -3579,8 +3579,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 879,
-      "rules_sha256": "782af695bebcf655a262c0a4ab9a458bb6559f3c8a6ee0d1128d0ca5b0556156"
+      "rule_count": 880,
+      "rules_sha256": "53dbf7339ca6c4f8da2d3e773af8b23f53f49f0116a444801c049118979bc702"
     },
     "Classical/GoogleFCM": {
       "behavior": "classical",
@@ -3597,8 +3597,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 68,
-      "rules_sha256": "d3e39714cf717f55ee25fc8037ef44d5eaa8aca70cd9ff0605e3b51ea2a16504"
+      "rule_count": 69,
+      "rules_sha256": "e1df0a1b3d8cfb56ab6c574d6b088fd4f66855115c932c082081328a2b39ea3e"
     },
     "Classical/HuluJapan": {
       "behavior": "classical",
@@ -3666,8 +3666,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 650,
-      "rules_sha256": "d7d39726edfb66a4d4cb58a52c70d09b0db7708cf5be03e26364cbdfe54a3b98"
+      "rule_count": 653,
+      "rules_sha256": "63c9fed2405fcee6a53c6d6667182390217194608ca98e0912bc78aee1b79186"
     },
     "Classical/NetEaseMusic": {
       "behavior": "classical",
@@ -3780,8 +3780,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 26881,
-      "rules_sha256": "97395574540d23aacd8acfa4881cdf9fc9415e7cae8e6d573d56d694081f29d1"
+      "rule_count": 26887,
+      "rules_sha256": "893442cc7a6c2ac2ea964457506c9832a84d3ec5a1aa1ec1ab625a7b795981cb"
     },
     "Classical/ProxyGFWlist": {
       "behavior": "classical",
@@ -4118,8 +4118,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 63,
-      "rules_sha256": "ae3f0de993a8e622db0e8a3f158d35db7ba5fe57002291a4277dbf0ecd4bca7c"
+      "rule_count": 64,
+      "rules_sha256": "cbfb3899016564f6023fb33d2607b0a3903cd760bee666ce67e51f5af893a8f3"
     },
     "GeminiSupplement": {
       "behavior": "classical",
@@ -4140,8 +4140,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 8148,
-      "rules_sha256": "888249ffac02cfdad33d2dcda2d253c330d0cac798ea1d29541f90cf93a192b5"
+      "rule_count": 8177,
+      "rules_sha256": "210893ee8f23e6ba4674eadeda5e734b577186da80451390dbff4e7c514b070f"
     },
     "GitHub": {
       "behavior": "domain",
@@ -4173,8 +4173,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 866,
-      "rules_sha256": "61e2bd061c8cf295ddad6c53068380373b7d7f7b7db31c3d8fe3e0b3f6e1fe3d"
+      "rule_count": 867,
+      "rules_sha256": "8fdbac7b8a2c8d0a3b1b1392a4e1865d48ed254e8eb7062c07bcc86ebece70fd"
     },
     "GoogleFCM": {
       "behavior": "domain",
@@ -4206,8 +4206,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 65,
-      "rules_sha256": "a4744d12be95c3c4c09806ee70bd0aa33ffa274195c4b8cb92f1bc8d2d0fd823"
+      "rule_count": 66,
+      "rules_sha256": "31917fabe5081a651bf7dd7309b4b0c380a2fc58bacae11c8080a8979a80dde4"
     },
     "HTTPDNS": {
       "behavior": "domain",
@@ -4427,8 +4427,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 641,
-      "rules_sha256": "ed1aeafa91876f2cccd763cbd5ab5d1df34c9effe1be45211644c1bf81952ec3"
+      "rule_count": 644,
+      "rules_sha256": "48824066bc125e9a0352acb806b977fd3d7f8e83a96fda14d7144e2a7b1421f0"
     },
     "MicrosoftCN": {
       "behavior": "domain",
@@ -4552,8 +4552,8 @@
         "part": "non_ip",
         "source": "Classical/China"
       },
-      "rule_count": 108177,
-      "rules_sha256": "64426c832588ec11eb93c33a9a1f7798d8dfc1c529544df3fce77c897d0cfc4a"
+      "rule_count": 108192,
+      "rules_sha256": "2b44c589e8c7b28e986ac7af9f63875ca9d91b1a8ae45ae10cd5195a56cac4ef"
     },
     "NonIP/Classical/ChinaMedia": {
       "behavior": "classical",
@@ -4616,8 +4616,8 @@
         "part": "non_ip",
         "source": "Classical/Google"
       },
-      "rule_count": 874,
-      "rules_sha256": "5c1376834fcf66e839cabffe267b1642c0ee58afcedda56b5c69699557182ec1"
+      "rule_count": 875,
+      "rules_sha256": "47adbe4bae6283e9d8ffff79aad8241bc8214014e1e2d902889a3dc70e535dbd"
     },
     "NonIP/Classical/GoogleFCM": {
       "behavior": "classical",
@@ -4682,8 +4682,8 @@
         "part": "non_ip",
         "source": "Classical/Proxy"
       },
-      "rule_count": 26781,
-      "rules_sha256": "b7df587bbe038097bc7747454285f698e928d86a7d07c9fd5c8b1f658954258e"
+      "rule_count": 26787,
+      "rules_sha256": "92a34ca5c5075a9e5f9169c500ece1175c22894937805b6935d73f907390fd30"
     },
     "NonIP/Classical/Spotify": {
       "behavior": "classical",
@@ -4973,8 +4973,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 413,
-      "rules_sha256": "489eb0eabe4b580d1ce9af588566b0ff0749079611a0f8a3340520e5bc1f323a"
+      "rule_count": 414,
+      "rules_sha256": "0fbd719c835c4fd2584c6e6260da93c774d604c26d2a0bcfb02bc62d70887736"
     },
     "Policy/Classical/Steam": {
       "aggregation": {
@@ -5016,8 +5016,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 404,
-      "rules_sha256": "3a35ced0ac161c9cec696a7c15655c1c154199be1bbdef0a3033e3787619ffc1"
+      "rule_count": 405,
+      "rules_sha256": "e43086809a346a0482b2cf38a7602c2bf9e45e90bdafd125777617a01ed913a3"
     },
     "Policy/Steam": {
       "aggregation": {
@@ -5078,8 +5078,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26747,
-      "rules_sha256": "5e9897771f70120a5234db60307b62e9e2247585855ee4552384cff8aa53089a"
+      "rule_count": 26753,
+      "rules_sha256": "c6d438675f057f27eacd5fd6a4dba498e8ccf510ce4868a101c90e2c0f25a21e"
     },
     "ProxyGlobal": {
       "behavior": "domain",
@@ -5089,8 +5089,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 26747,
-      "rules_sha256": "5e9897771f70120a5234db60307b62e9e2247585855ee4552384cff8aa53089a"
+      "rule_count": 26753,
+      "rules_sha256": "c6d438675f057f27eacd5fd6a4dba498e8ccf510ce4868a101c90e2c0f25a21e"
     },
     "PublicTracker": {
       "behavior": "domain",
@@ -5221,8 +5221,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 558,
-      "rules_sha256": "3f0305e4a4a47ef3c5fb1be7269a27103d5bf28d193d7e442686ad61e0b5c912"
+      "rule_count": 560,
+      "rules_sha256": "d6d0e70fe80fe58b2167683fb211d79578693b0d8c905abdeb82ca0e17f299bc"
     },
     "TikTok": {
       "behavior": "classical",
@@ -5232,8 +5232,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 40,
-      "rules_sha256": "c93920549a3637c9cad2b05c3249bda1367fdce0c36789687523306c3b16bd0c"
+      "rule_count": 44,
+      "rules_sha256": "dfa7901dc692ba58e993f7d07feecc14869d67b16bb66446745821d2af0f858e"
     },
     "Twitter": {
       "behavior": "domain",
@@ -5346,5 +5346,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "10ce34fe844d1348782bb1f7eb4d39d5d3c4de2d"
+  "source_commit": "621795c5e9fdfdfb49b6133d2f0275de588d437f"
 }
