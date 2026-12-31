@@ -54,10 +54,7 @@ payload:
   - DOMAIN-SUFFIX,missevan.com
   - DOMAIN-SUFFIX,updream.cn
   - DOMAIN-SUFFIX,yo9.com
-  - USER-AGENT,*bili*
-  - USER-AGENT,Bilibili*
   - USER-AGENT,bili*
-  - USER-AGENT,bili-inter*
   - PROCESS-NAME,com.bilibili.app.blue
   - PROCESS-NAME,com.bilibili.app.in
   - PROCESS-NAME,com.bilibili.comic
@@ -74,58 +71,40 @@ payload:
   - DOMAIN-SUFFIX,qiyi.com
   - DOMAIN-SUFFIX,qiyipic.com
   - DOMAIN-SUFFIX,qy.net
-  - DOMAIN-KEYWORD,qiyi
   - USER-AGENT,PPStream*
   - USER-AGENT,QIYI*
   - USER-AGENT,QYPlayer*
-  - USER-AGENT,iQIYI*
   - USER-AGENT,iQiYi*
-  - USER-AGENT,iQiyi*
   - PROCESS-NAME,com.qiyi.video
+  - DOMAIN-SUFFIX,apple.www.letv.com
+  - DOMAIN-SUFFIX,ark.letv.com
+  - DOMAIN-SUFFIX,dc.letv.com
+  - DOMAIN-SUFFIX,g3.letv.com
   - DOMAIN-SUFFIX,le.com
+  - DOMAIN-SUFFIX,leautolink.com
   - DOMAIN-SUFFIX,lecloud.com
-  - DOMAIN-SUFFIX,lelecdn.com
+  - DOMAIN-SUFFIX,lecloudapi.com
   - DOMAIN-SUFFIX,lemall.com
+  - DOMAIN-SUFFIX,leso.cn
   - DOMAIN-SUFFIX,letv.com
-  - DOMAIN-SUFFIX,letv8.com
   - DOMAIN-SUFFIX,letvcdn.com
-  - DOMAIN-SUFFIX,letvcloud.com
   - DOMAIN-SUFFIX,letvimg.com
+  - DOMAIN-SUFFIX,lelecdn.com
+  - DOMAIN-SUFFIX,letv8.com
+  - DOMAIN-SUFFIX,letvcloud.com
   - DOMAIN-SUFFIX,letvlive.com
-  - DOMAIN-SUFFIX,letvstore.com
-  - DOMAIN-SUFFIX,sanguowudi.com
-  - DOMAIN-SUFFIX,videougc.com
-  - DOMAIN,netease.ugcvideoss.ourdvs.com
-  - DOMAIN-SUFFIX,163yun.com
-  - DOMAIN-SUFFIX,api.iplay.163.com
-  - DOMAIN-SUFFIX,hz.netease.com
-  - DOMAIN-SUFFIX,mam.netease.com
-  - DOMAIN-SUFFIX,music.126.com
   - DOMAIN-SUFFIX,music.126.net
   - DOMAIN-SUFFIX,music.163.com
+  - DOMAIN-SUFFIX,music.126.com
   - DOMAIN-SUFFIX,music.163.com.163jiasu.com
-  - DOMAIN-SUFFIX,yun-app.net
-  - USER-AGENT,%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90*
+  - DOMAIN-SUFFIX,api.iplay.163.com
   - USER-AGENT,NeteaseMusic*
-  - DOMAIN,00713915daab0be43def5c338c02c80b.dlied1.cdntips.net
-  - DOMAIN,17caa75e77d31e1f5a7841e0b3374569.dlied1.cdntips.net
-  - DOMAIN,apd-pcdnvodstat.teg.tencent-cloud.net
-  - DOMAIN,dldir1.qq.com
-  - DOMAIN,iacc.qq.com
-  - DOMAIN,ins-eeww7kom.ias.tencent-cloud.net
-  - DOMAIN,ios.video.mpush.qq.com
-  - DOMAIN,rdelivery.qq.com
-  - DOMAIN,ts.qq.com
-  - DOMAIN,v.streaming.qq.com
-  - DOMAIN,video-public-1258344701.shiply-cdn.qq.com
-  - DOMAIN,video-search-1258344701.shiply-cdn.qq.com
-  - DOMAIN,video-vip-1258344701.shiply-cdn.qq.com
-  - DOMAIN,yoo.gtimg.com
-  - DOMAIN-SUFFIX,pgdt.gtimg.cn
-  - DOMAIN-SUFFIX,qqvideo.gtimg.com
-  - DOMAIN-SUFFIX,v.qq.com
+  - USER-AGENT,%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90*
   - DOMAIN-SUFFIX,v.smtcdns.com
+  - DOMAIN-SUFFIX,vv.video.qq.com
+  - DOMAIN-SUFFIX,v.qq.com
   - DOMAIN-SUFFIX,video.qq.com
+  - DOMAIN-SUFFIX,qqvideo.gtimg.com
   - DOMAIN,ykimg.alicdn.com
   - DOMAIN-SUFFIX,9xsecndns.cn
   - DOMAIN-SUFFIX,kumiao.com
@@ -136,5 +115,5 @@ payload:
   - DOMAIN-SUFFIX,youku.tv
   - DOMAIN-SUFFIX,youkuhonor.com
   - DOMAIN-SUFFIX,youkuplay.com
-  - USER-AGENT,%E4%BC%98%E9%85%B7*
   - USER-AGENT,Youku*
+  - USER-AGENT,%E4%BC%98%E9%85%B7*

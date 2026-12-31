@@ -22,5 +22,4 @@ payload:
   - DOMAIN-SUFFIX,hayabusa.io
   - DOMAIN-SUFFIX,hayabusa.media
   - DOMAIN-SUFFIX,winticket.jp
-  - DOMAIN-KEYWORD,abematv.akamaized.net
   - USER-AGENT,AbemaTV*

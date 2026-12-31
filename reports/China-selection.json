@@ -29,7 +29,7 @@
       "rule": "DOMAIN,upos-hz-mirrorakam.akamaized.net"
     }
   ],
-  "policy_sha256": "8c4d44fa0220101c89818e53b76b18a443eff9437020fba5e507c474286c421f",
+  "policy_sha256": "ec26a3d174f5691b7fbcd7fd97842a18a3899025890774173e06fe1d502fdbbc",
   "schema": 1,
   "selected": [
     "DOMAIN-SUFFIX,265.com"
