@@ -1,0 +1,900 @@
+[v2fly]
+base_url = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data"
+
+# Exact alternate reCAPTCHA widget hosts for ProxyGlobal.
+# The sender API, other recaptcha.net subdomains and the -cn names are separate.
+[google_review]
+proxy_hosts = ["recaptcha.net", "www.recaptcha.net"]
+
+# Reviewed shared-China supplement. CN and all classifiers use one immutable
+# Meta commit per run; a missing classifier is a build failure, never a bypass.
+[china_supplement]
+snapshot_api_url = "https://api.github.com/repos/MetaCubeX/meta-rules-dat/commits/meta"
+candidates = [
+  "category-ai-cn", "category-dev-cn", "category-education-cn",
+  "category-entertainment-cn", "category-logistics-cn", "category-media-cn",
+  "category-netdisk-cn", "amap", "dingtalk", "oppo", "deepin", "taptap",
+  "xiaohongshu", "eleme", "youku", "bilibili", "jinshuju", "lagou",
+]
+overseas = ["oppo@!cn", "deepin@!cn", "taptap@!cn", "xiaohongshu@!cn", "youku@!cn", "bilibili@!cn"]
+ads = [
+  "category-dev-cn@ads", "category-education-cn@ads", "category-entertainment-cn@ads",
+  "category-food-cn@ads", "category-games-cn@ads", "category-httpdns-cn@ads",
+  "category-logistics-cn@ads", "category-media-cn@ads", "category-social-media-cn@ads",
+  "mihoyo-cn@ads", "unitychina@ads",
+]
+
+# HaGeZi's low-interference tier; compatibility exclusions are applied after
+# HTTPDNS has been built. Wildcards include both the root and all subdomains.
+[sets."AdBlockLite"]
+behavior = "domain"
+parser = "wildcard-domain-list"
+urls = ["https://hagezi-mirror.dnsbunker.org/wildcard/light.txt"]
+
+[crypto_candidates]
+url = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-cryptocurrency"
+
+[sets.AI]
+behavior = "domain"
+parser = "meta-list"
+include_sets = ["GeminiSupplement"]
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-intelligence.list",
+]
+
+[sets.Apple]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list",
+]
+
+[sets.AppleCN]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple@cn.list",
+]
+
+[sets.AppleTV]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-tvplus.list",
+]
+
+[sets.Emby]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-emby.list"]
+merge_manual = true
+
+[sets.AICN]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-cn.list",
+]
+
+[sets.MicrosoftCN]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.list",
+]
+
+[sets.ScholarCN]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-cn.list",
+]
+
+[sets.ScholarGlobal]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.list",
+]
+
+[sets.SteamCN]
+merge_manual = true
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.list",
+]
+
+[sets.GameDownloadCN]
+# These two hosts also deliver system updates. MicrosoftCN owns the suffix.
+microsoft_exact = ["dl.delivery.mp.microsoft.com", "tlu.dl.delivery.mp.microsoft.com"]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download@cn.list",
+]
+
+[sets.GameDownload]
+behavior = "domain"
+merge_manual = true
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download.list",
+]
+
+[sets.GoogleGlobal]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google@!cn.list",
+]
+
+[sets.ApplePush]
+behavior = "domain"
+parser = "classical-list"
+keyword_suffixes = ["apple.com.edgekey.net"]
+urls = [
+  "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Apple%20Push.list",
+]
+
+[sets.Telegram]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list",
+]
+
+# Keep the existing classical YAML subscription compatible with deployed clients.
+[sets.TikTok]
+behavior = "classical"
+parser = "classical-yaml"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/tiktok.yaml",
+]
+
+[sets.Twitter]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.list",
+]
+
+[sets.GoogleFCM]
+behavior = "domain"
+parser = "meta-list"
+# Reuse the device hostnames from the same source as IP/GoogleFCM.
+# The MetaCubeX list alone covers only the mtalk family.
+exact_domains_from = "IP/GoogleFCM"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/googlefcm.list",
+]
+
+[sets.YouTube]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
+]
+
+[sets.Netflix]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list",
+]
+
+[sets.ProxyGlobal]
+behavior = "domain"
+parser = "meta-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.list",
+]
+
+# Anthropic ASN coverage; the first two prefixes match the official
+# API/Console inbound ranges. Other ASN prefixes are not official API ranges.
+# https://platform.claude.com/docs/en/api/ip-addresses
+[sets."IP/Claude"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS399358.list",
+]
+
+[sets."IP/ApplePush"]
+behavior = "ipcidr"
+parser = "classical-list"
+keyword_suffixes = ["apple.com.edgekey.net"]
+urls = [
+  "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Apple%20Push.list",
+]
+
+[sets."IP/Telegram"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list",
+]
+
+[sets."IP/Twitter"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list",
+]
+
+[sets."IP/GoogleFCM"]
+behavior = "ipcidr"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Google%20FCM.list"]
+
+[sets."IP/Netflix"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list",
+]
+
+[sets."IP/Google"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.list",
+]
+
+[sets."IP/Proxy"]
+behavior = "ipcidr"
+parser = "cidr-union-excluding"
+# Resolve once per fresh build; all eight categories and CN use this same commit.
+snapshot_api_url = "https://api.github.com/repos/MetaCubeX/meta-rules-dat/commits/meta"
+urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudfront.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/facebook.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/fastly.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list",
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list",
+]
+exclude_urls = [
+  "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list",
+]
+# Add existing coverage after CN subtraction, preserving compatibility.
+supplement_urls = [
+  "https://raw.githubusercontent.com/666OS/rules/release/mihomo/ip/Proxy.txt",
+]
+
+# Unified consumer coverage: MetaCubeX first; classical supplements retain non-domain semantics.
+
+[sets."ABC"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/abc.list"]
+
+[sets."AIGlobal"]
+behavior = "domain"
+parser = "meta-list"
+include_sets = ["GeminiSupplement"]
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list"]
+
+[sets."AbemaTV"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/abema.list"]
+
+[sets."AdBlock"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list"]
+
+[sets."Alibaba"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/alibaba.list"]
+
+[sets."Anthropic"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list"]
+
+[sets."AppleIntelligence"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-intelligence.list"]
+
+[sets."AppleMusic"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-music.list"]
+
+[sets."BBC"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bbc.list"]
+
+[sets."Bahamut"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.list"]
+
+[sets."BiliBili"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.list"]
+
+[sets."China"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list"]
+
+[sets."Classical/AbemaTV"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["AbemaTV"]
+supplement = [
+  "USER-AGENT,AbemaTV*",
+]
+
+[sets."Classical/AppleMusic"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["AppleMusic"]
+supplement = [
+  "USER-AGENT,Music*",
+  "PROCESS-NAME,Music",
+]
+
+[sets."Classical/AppleNews"]
+# Legacy Apple Media compatibility only. Keep these exact hosts out of the current TV and Music sets.
+behavior = "classical"
+parser = "composed"
+supplement = [
+  "DOMAIN,gspe1-ssl.ls.apple.com",
+  "DOMAIN,news-client-search.apple.com",
+]
+
+[sets."Classical/BBC"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/BBC%20iPlayer.list"]
+include_sets = ["BBC"]
+application_only = true
+
+[sets."Classical/Bahamut"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["Bahamut"]
+supplement = [
+  "USER-AGENT,Anime*",
+]
+
+[sets."Classical/BiliBili"]
+# Keep the app and GeoSite signals. The address feed includes shared HTTPDNS and hosting space.
+behavior = "classical"
+parser = "composed"
+include_sets = ["BiliBili"]
+supplement = [
+  "USER-AGENT,bili*",
+  "PROCESS-NAME,com.bilibili.app.blue",
+  "PROCESS-NAME,com.bilibili.app.in",
+  "PROCESS-NAME,com.bilibili.comic",
+  "PROCESS-NAME,com.bilibili.comic.intl",
+  "PROCESS-NAME,tv.danmaku.bili",
+  "PROCESS-NAME,tv.danmaku.bilibilihd",
+]
+
+[sets."Classical/China"]
+# Explicit resolver addresses live in the business network catalog.
+behavior = "classical"
+parser = "composed"
+include_sets = ["China"]
+supplement = [
+  "USER-AGENT,WeChat*",
+  "USER-AGENT,MicroMessenger*",
+]
+
+[sets."Classical/DAZN"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/DAZN.list"]
+include_sets = ["DAZN"]
+application_only = true
+
+[sets."Classical/Discord"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["Discord"]
+
+[sets."Classical/DiscoveryPlus"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Discovery%20Plus.list"]
+include_sets = ["DiscoveryPlus"]
+application_only = true
+
+[sets."Classical/Disney"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["Disney"]
+supplement = [
+  "USER-AGENT,Disney+*",
+  "PROCESS-NAME,com.disney.datg.videoplatforms.android.abc",
+  "PROCESS-NAME,com.disney.disneyplus",
+]
+
+[sets."Classical/Fox"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Fox%20Now.list"]
+include_sets = ["Fox"]
+application_only = true
+
+[sets."Classical/Fox+"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Fox%2B.list"]
+
+[sets."Classical/GitHub"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["GitHub"]
+
+[sets."Classical/HBO"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["HBO"]
+supplement = [
+  "USER-AGENT,HBO%20NOW*",
+  "USER-AGENT,HBOMAX*",
+  "PROCESS-NAME,com.hbo.hbonow",
+]
+
+[sets."Classical/HuluJapan"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Hulu%20Japan.list"]
+
+[sets."Classical/JOOX"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/JOOX.list"]
+
+[sets."Classical/KKTV"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/KKTV.list"]
+include_sets = ["KKTV"]
+application_only = true
+
+[sets."Classical/LeTV"]
+behavior = "classical"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/le.list"]
+# Selected streaming hosts from LM-Firefly/Rules Domestic-Services/LeTV.list.
+supplement = [
+  "DOMAIN-SUFFIX,lelecdn.com",
+  "DOMAIN-SUFFIX,letv8.com",
+  "DOMAIN-SUFFIX,letvcloud.com",
+  "DOMAIN-SUFFIX,letvlive.com",
+]
+
+[sets."Classical/LineTV"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Line%20TV.list"]
+
+[sets."Classical/Microsoft"]
+# ACL4SSR Clash/OneDrive.list executable names. No Microsoft-wide keyword or UA.
+behavior = "classical"
+parser = "composed"
+include_sets = ["Microsoft"]
+supplement = [
+  "USER-AGENT,OneDrive*",
+  "PROCESS-NAME,OneDrive",
+  "PROCESS-NAME,OneDriveUpdater",
+]
+
+[sets."Classical/NetEaseMusic"]
+# Match the music service by hostname or application, not by NetEase network ownership.
+behavior = "classical"
+parser = "composed"
+include_sets = ["Classical/NetEaseMusicYaml"]
+supplement = [
+  "DOMAIN-SUFFIX,music.126.com",
+  "DOMAIN-SUFFIX,music.163.com.163jiasu.com",
+  "DOMAIN-SUFFIX,api.iplay.163.com",
+  "USER-AGENT,NeteaseMusic*",
+  "USER-AGENT,%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90*",
+]
+
+[sets."Classical/NetEaseMusicYaml"]
+behavior = "classical"
+parser = "classical-yaml"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Media/Netease%20Music.yaml"]
+
+[sets."Classical/OpenAI"]
+# Intentional keyword exception tested by both Egern profiles. No shared hosting ASNs.
+behavior = "classical"
+parser = "composed"
+include_sets = ["OpenAI"]
+supplement = [
+  "DOMAIN-KEYWORD,openai",
+]
+
+[sets."Classical/PBS"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/PBS.list"]
+include_sets = ["PBS"]
+application_only = true
+
+[sets."Classical/Pandora"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Pandora.list"]
+
+[sets."Classical/PayPal"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["PayPal"]
+supplement = [
+  "USER-AGENT,PayPal*",
+]
+
+[sets."Classical/PrimeVideo"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["PrimeVideo"]
+supplement = [
+  "USER-AGENT,InstantVideo.US*",
+  "USER-AGENT,Prime%20Video*",
+]
+
+[sets."Classical/Private"]
+# Keep local addresses separate from application traffic. Early address exceptions are audited by consumers.
+behavior = "classical"
+parser = "cidr-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geoip/private.list"]
+include_sets = ["Private"]
+
+[sets."Classical/ProxyGFWlist"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"]
+
+[sets."Classical/Soundcloud"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Soundcloud.list"]
+include_sets = ["Soundcloud"]
+application_only = true
+
+[sets."Classical/Speedtest"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["Speedtest"]
+supplement = [
+  "USER-AGENT,SpeedTest*",
+]
+
+[sets."Classical/Spotify"]
+# Shared Google Cloud hosts do not identify Spotify. Keep explicit application matches.
+behavior = "classical"
+parser = "composed"
+include_sets = ["Spotify"]
+supplement = [
+  "USER-AGENT,Spotify*",
+  "PROCESS-NAME,com.spotify.music",
+]
+
+[sets."Classical/Steam"]
+behavior = "classical"
+parser = "classical-cidrs"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Steam.list"]
+include_sets = ["Steam"]
+
+[sets."Classical/TVB"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/encoreTVB.list"]
+include_sets = ["TVB"]
+application_only = true
+
+[sets."Classical/TencentVideo"]
+# Dler video domains plus service subdomains only. Exclude shared downloads and advertising.
+behavior = "classical"
+parser = "composed"
+include_sets = ["Classical/TencentVideoYaml"]
+supplement = [
+  "DOMAIN-SUFFIX,v.qq.com",
+  "DOMAIN-SUFFIX,video.qq.com",
+  "DOMAIN-SUFFIX,qqvideo.gtimg.com",
+]
+
+[sets."Classical/TencentVideoYaml"]
+behavior = "classical"
+parser = "classical-yaml"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Media/Tencent%20Video.yaml"]
+
+[sets."Classical/ViuTV"]
+behavior = "classical"
+parser = "classical-list"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/ViuTV.list"]
+include_sets = ["ViuTV"]
+application_only = true
+
+[sets."Classical/WeTV"]
+behavior = "classical"
+parser = "classical-yaml"
+urls = ["https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Media/WeTV.yaml"]
+
+[sets."Classical/Youku"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["Youku"]
+supplement = [
+  "USER-AGENT,Youku*",
+  "USER-AGENT,%E4%BC%98%E9%85%B7*",
+]
+
+[sets."Classical/iQIYI"]
+# LM-Firefly app identifiers. Reviewed networks come from the business IP catalog.
+behavior = "classical"
+parser = "composed"
+include_sets = ["iQIYI"]
+supplement = [
+  "USER-AGENT,PPStream*",
+  "USER-AGENT,QIYI*",
+  "USER-AGENT,QYPlayer*",
+  "USER-AGENT,iQiYi*",
+  "PROCESS-NAME,com.qiyi.video",
+]
+
+[sets."Classical/iQIYIIntl"]
+# Regional selection requires a hostname or an international application ID.
+behavior = "classical"
+parser = "composed"
+include_sets = ["iQIYIIntl"]
+supplement = [
+  "PROCESS-NAME,com.iqiyi.i18n",
+  "PROCESS-NAME,com.iqiyi.i18n.tv",
+]
+
+[sets."Classical/myTVSUPER"]
+behavior = "classical"
+parser = "composed"
+include_sets = ["myTVSUPER"]
+supplement = [
+  "USER-AGENT,mytv*",
+]
+
+[sets."Claude"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list"]
+
+[sets."Copilot"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.list"]
+
+[sets."DAZN"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/dazn.list"]
+
+[sets."Discord"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discord.list"]
+
+[sets."DiscoveryPlus"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discoveryplus.list"]
+
+[sets."Disney"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.list"]
+
+[sets."DouYin"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/douyin.list"]
+
+[sets."F1TV"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/formula1.list"]
+
+[sets."Fox"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/fox.list"]
+
+[sets."Gemini"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list"]
+
+[sets."GeolocationCN"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list"]
+
+[sets."GitHub"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.list"]
+# Reviewed inclusive ranges from https://api.github.com/meta (domains.actions).
+# https://github.blog/changelog/2026-10-22-meta-api-endpoints-updated-for-actions-blob-storage/
+# Pin the inventory here so offline replays never need a live Meta API response.
+actions_blob_ranges = [[0, 19], [30, 49], [100, 199]]
+
+[sets."GlobalMedia"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-media.list"]
+
+[sets."Google"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.list"]
+
+[sets."HBO"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.list"]
+
+[sets."HTTPDNS"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/httpdns.list", "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.list"]
+
+[sets."Hulu"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hulu.list"]
+
+[sets."IP/China"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"]
+
+[sets."IP/Private"]
+behavior = "ipcidr"
+parser = "cidr-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"]
+
+[sets."Japonx"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/japonx.list"]
+
+[sets."JingDong"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/jd.list"]
+
+[sets."KKBOX"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/kkbox.list"]
+
+[sets."KKTV"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/kktv.list"]
+
+[sets."Line"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/line.list"]
+
+[sets."Microsoft"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list"]
+
+[sets."NetEase"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netease.list"]
+
+[sets."Niconico"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/niconico.list"]
+
+[sets."OpenAI"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list"]
+
+[sets."PBS"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pbs.list"]
+
+[sets."PayPal"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.list"]
+
+[sets."Pornhub"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pornhub.list"]
+
+[sets."PrimeVideo"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.list"]
+
+[sets."Private"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list"]
+
+[sets."Soundcloud"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/soundcloud.list"]
+
+[sets."Speedtest"]
+behavior = "domain"
+merge_manual = true
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-speedtest.list"]
+
+[sets."Spotify"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list"]
+
+[sets."Steam"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.list"]
+
+[sets."TVB"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tvb.list"]
+
+[sets."Tencent"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tencent.list"]
+
+[sets."ViuTV"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/viu.list"]
+
+[sets."XiaoMi"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xiaomi.list"]
+
+[sets."Youku"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youku.list"]
+
+[sets."iQIYI"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/iqiyi.list"]
+
+[sets."iQIYIIntl"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/iqiyi@!cn.list"]
+
+[sets."myTVSUPER"]
+behavior = "domain"
+parser = "meta-list"
+urls = ["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/mytvsuper.list"]

@@ -1,0 +1,5 @@
+payload:
+  # v2fly/category-game-platforms-download identifies the two exact hosts
+  # as Steam delivery through Baishan. Do not include either CDN's parent.
+  - DOMAIN,trts.baishancdnx.cn
+  - DOMAIN,st-bak.viv.wanwang.space

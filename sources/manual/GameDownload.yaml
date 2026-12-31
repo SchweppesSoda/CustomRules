@@ -1,0 +1,4 @@
+payload:
+  # Exact SteamPipe download endpoint.
+  # Keep the parent out of the download set. No mainland override is implied.
+  - DOMAIN,steampipe.steamcontent.tnkjmec.com

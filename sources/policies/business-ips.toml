@@ -1,0 +1,107 @@
+# Business networks only. Mainland geolocation, private space, source selectors
+# and device-specific bypasses do not establish a service identity.
+schema = 1
+non_business = ["IP/Private", "IP/China", "Classical/Private"]
+
+# cidrs is an exact boundary. Only local = true injects literal exceptions
+# into a composed service. select_from requires an exact match in its feed.
+# Derive address partitions from rule-partitions.toml and policy-aggregates.toml.
+[services."Classical/iQIYI"]
+# Do not assign a product region to individual hosts inside these networks.
+local = true
+cidrs = ["103.44.56.0/22", "118.26.32.0/23", "118.26.120.0/24"]
+asns = [133865]
+registrants = ["ORG-BIST1-AP"]
+names = ["IQIYI-CN"]
+exact_route = true
+
+[services."Classical/iQIYIIntl"]
+cidrs = []
+
+[services."Classical/Youku"]
+cidrs = []
+
+[services."Classical/BiliBili"]
+cidrs = []
+
+[services."Classical/Spotify"]
+cidrs = []
+
+[services."Classical/NetEaseMusic"]
+cidrs = []
+
+[services."Classical/China"]
+local = true
+hosts_only = true
+cidrs = ["119.28.28.28/32", "101.32.104.104/32"]
+asns = [132203, 45090]
+names = ["ACEVILLEPTELTD-SG"]
+note = "DNSPod and a resolver also listed in HTTPDNS.Loon-Extra. No application-specific Tencent Cloud routes."
+
+[services."Classical/Steam"]
+note = "Valve service ranges. Check partial announcements against Valve relay data and registration."
+asns = [32590]
+registrants = ["ORG-VC3-AP", "ORG-VC43-RIPE", "VC-2", "MN9099-MNT"]
+names = ["VC-AP", "EU-VC-IP4-*", "VALVE-*", "US-VALVECORP-*"]
+
+[services."IP/ApplePush"]
+# Device networks from https://support.apple.com/en-us/102266
+asns = [714]
+registrants = ["APPLEC-1", "APPLEC-1-Z", "ORG-ASAP4-AP", "ORG-ADIL1-RIPE"]
+cidrs = ["17.57.144.0/22", "17.188.20.0/23", "17.188.128.0/18", "17.249.0.0/16",
+         "17.252.0.0/16", "2403:300:a42::/48", "2403:300:a51::/48", "2620:149:a44::/48", "2a01:b740:a42::/48"]
+
+[services."IP/Claude"]
+asns = [399358]
+registrants = ["AP-2440"]
+
+[services."IP/GoogleFCM"]
+asns = [15169]
+registrants = ["GOGL"]
+hosts_only = true
+note = "FCM host fallback. Google ownership cannot prove use by FCM."
+
+[services."IP/YouTube"]
+# Only the service prefixes corroborated by LM-Firefly/Rules Global-Services/YouTube.list.
+select_from = "IP/Google"
+asns = [15169]
+registrants = ["YL-29"]
+cidrs = ["172.110.32.0/21", "216.73.80.0/20", "2620:120:e000::/40"]
+
+[services."IP/Telegram"]
+asns = [211157, 62041, 62014, 44907, 59930]
+registrants = ["ORG-TMI4-RIPE", "ORG-TMI5-RIPE", "MNT-TELEGRAM", "ORG-GNMI1-RIPE"]
+note = "Check prefix scope against https://core.telegram.org/resources/cidr.txt. Keep unexpected origins visible."
+
+[services."IP/Twitter"]
+asns = [13414, 35995, 63179]
+registrants = ["ORG-TAPP1-AP", "ORG-TIC5-RIPE", "TWITT", "TWITT-1"]
+
+[services."IP/Netflix"]
+asns = [2906, 40027, 55095]
+registrants = ["NETFL-13", "NETFL-31", "NETFLIX-MNT", "ORG-NI26-RIPE", "ORG-NLS1-RIPE", "SS-144"]
+
+[services."IP/Google"]
+bulk = true
+asns = [139070, 139190, 15169, 151231, 16550, 16591, 19527, 214609, 214611, 22577, 32381, 33715,
+        36040, 36383, 36384, 36411, 36492, 394089, 395973, 396178, 396982, 41264, 43515, 45566]
+note = "General proxy coverage includes shared cloud and access networks. Never infer a product from this set."
+
+[services."IP/Proxy"]
+bulk = true
+note = "Composite transport policy. Review each component and the final ranges separately."
+
+[components]
+cloudflare = [13335, 209242]
+cloudfront = [16509, 14618]
+facebook = [32934, 63293, 54115]
+fastly = [54113, 394192]
+google = "IP/Google"
+netflix = "IP/Netflix"
+telegram = "IP/Telegram"
+twitter = "IP/Twitter"
+supplement = []
+
+[external]
+"HTTPDNS.Block" = "Stash/Rules/HTTPDNS.Block.list"
+"HTTPDNS.Loon-Extra" = "Stash/Rules/HTTPDNS.Loon-Extra.list"

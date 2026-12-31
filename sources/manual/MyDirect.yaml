@@ -1,0 +1,18 @@
+payload:
+  # > Direct
+  # - DOMAIN-SUFFIX,mypikpak.com
+
+  # > PO0 LAN Worker
+  # - DOMAIN,louis14th.kdns.fr
+
+  # > FlowerCloud API
+  - DOMAIN-SUFFIX,api-huacloud.net
+  - DOMAIN-SUFFIX,api-xmancdn.net
+  # > WestData API
+  - DOMAIN-SUFFIX,api.wd-purple.com
+  # > LinkCube API
+  - DOMAIN-SUFFIX,api.linkcube.dev
+  - DOMAIN-SUFFIX,api.linkcube.com
+
+  # > Mainland banking exception (before broad sc.com proxy rules)
+  - DOMAIN-SUFFIX,cn.sc.com

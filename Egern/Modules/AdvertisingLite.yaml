@@ -1,0 +1,1046 @@
+# AUTO-GENERATED. DO NOT EDIT. See scripts/generate_advertising_lite.py.
+# Adapted URL rules only. fmz200/wool_scripts (GPL-3.0) and ddgksf2013 via Walvez.
+# https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module sha256=9b1a5e195badd56ebba008cd6cc47b34af0571895cd11b6a8d022fdd71b08cf0
+# https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/dist/StartUpAds_Selected.sgmodule sha256=2f6f8a9ec578f651abe3fdbe9b391daaa525c29783e8d4539bb71db3799b8703
+name: AdvertisingLite
+description: 开屏及明确广告接口，仅本地响应。与另一版去广告模块择一启用。域名过滤由 AdBlockLite 独立控制。
+rewrites:
+  - match: "^https?://3g\\.csair\\.com/CSMBP/bookProcess/homepopup/queryAdvertisement/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://4gimg\\.map\\.qq\\.com/mwaSplash/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https://a\\.line\\.me/lass/api/v[0-9]/ads$"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://aag\\.enmonster\\.com/apa/index/advert/skin/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://acs\\.m\\.goofish\\.com/gw/mtop\\.taobao\\.idlecommerce\\.splash\\.ads(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://acs\\.m\\.taobao\\.com/gw/mtop\\.fliggy\\.crm\\.screen\\.availablesplashstrategies(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.film\\.mtopadvertiseapi\\.queryloadingbanner/(?:[0-9]+(?:\\.[0-9]+)?/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.film\\.mtopadvertiseapi\\.queryadvertise/(?:[0-9]+(?:\\.[0-9]+)?/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.alibaba\\.advertisementservice\\.getadv/(?:[0-9]+(?:\\.[0-9]+)?/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.film\\.mtopadvertiseapi\\.queryadvertise(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.alibaba\\.advertisementservice\\.getadv(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.fliggy\\.crm\\.screen\\.allresource(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.alibaba\\.aicloud\\.splash(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.o2o\\.ad\\.gateway\\.get(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://activity2\\.api\\.ofo\\.com/ofo/Api/v2/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ad\\.life\\.360\\.cn/v2/app/advertisement/config\\?sdk_ver="
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://ad\\.lofter\\.com/v1\\.1/yitou/madr/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://ad\\.mcloud\\.139\\.com/advertapi/adv-filter/adv-filter/AdInfoFilter/getAdInfos/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://ad\\.mcloud\\.139\\.com/advertapi/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://ad\\.shunchangzhixing\\.com/getAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://ad\\.xiaotucc\\.com/advert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://adapi\\.izuiyou\\.com/ad/fetch_api_ads\\?"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://ads\\.zhinengxiyifang\\.cn/api/v1\\.1/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://adsoss\\.zhinengxiyifang\\.cn/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://advertise\\.bczeducation\\.cn/rpc/advertise/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://aes\\.acfun\\.cn/s\\?adzones(?:[=&]|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://amap-aos-info-nogw\\.amap\\.com/ws/aos/alimama/splash_screen_rt/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api-ac\\.liepin\\.com/api/com\\.liepin\\.cyclops\\.live\\.get-ad-cards/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api-access\\.pangolin-sdk-toutiao\\.com/api/ad/union/sdk/get_ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api-ad-product\\.huxiu\\.com/Api/Product/SDK/Advert/Query/queryAdvertListInfo/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api-miprint\\.hannto\\.com/v1/c/res/app/ad/\\?app_version(?:[=&]|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api-new\\.app\\.acfun\\.cn/rest/app/flash/screen/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api-one-wscn\\.awtmt\\.com/apiv1/advertising/ads/[0-9]+/materials/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api-one-wscn\\.awtmt\\.com/apiv[0-9]/advertising/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api-release\\.wuta-cam\\.com/ad_tree/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.00bang\\.cn/llb/baseinfo/advertise/getAdvertiseByPageCode/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.17kjs\\.com/meta/ads_targets/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.21ec74\\.com/v2\\.5/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.21jingji\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.bjxkhc\\.com/index\\.php/app/ios/ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.bwton\\.com/bas/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.caijingmobile\\.com/advert/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.caijingmobile\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.chelaile\\.net\\.cn/goocity/advert/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.chelaile\\.net\\.cn/adpub/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.cloud\\.189\\.cn/guns/getOpenscreenBanners/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api\\.club\\.lenovo\\.cn/common/open_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.daydaycook\\.com\\.cn/daydaycook/server/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.douban\\.com/v2/app_ads/splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://api\\.flydigi\\.com/android/v2/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api\\.gameplus\\.qq\\.com/community\\.OnloadSrv/GetPreloadScreenInfo/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.gaoqingdianshi\\.com/api/v[0-9]/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.gotokeep\\.com/op-engine-webapp/v[0-9]/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.gotokeep\\.com/ads/v[0-9]/ads/preload/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.haohaozhu\\.cn/index\\.php/home/AppInit/getStartPhoto/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://api\\.huachenjie\\.com/run-front/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api\\.internetofcity\\.cn/api/resource/anon/popups/getSplashList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.ireader\\.mobi/activity/ad/openScreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.izuiyou\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.jxedt\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.kkmh\\.com/v[0-9]/advertisement/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.kkmh\\.com/v[0-9]/ad/show/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.kkmh\\.com/v[0-9]/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.kurobbs\\.com/config/getOpenScreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.laifeng\\.com/v[0-9]/start/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.mcd\\.cn/bff/portal/home/splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.medlive\\.cn/promotion-api/adlist/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.merach\\.com/app/AppAdvertisingController/getAdvert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.pinduoduo\\.com/api/cappuccino/splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.qbb6\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.qd-metro\\.com/ngstatic/appScreenAds/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.sogaha\\.cn/ssp/ad/get\\?ip(?:[=&]|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api\\.taou\\.com/sdk/global/splash_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.ulife\\.group/market/frontEntrance/getThirdAdvertising\\?displayPort=1&type=15(?:&|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api\\.vistopia\\.com\\.cn/api/v[0-9]/home/advertisement/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.wallstreetcn\\.com/apiv[0-9]/advertising/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.wfdata\\.club/v[0-9]/yesfeng/infoCenterAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.xiachufang\\.com/v[0-9]/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.xiaoyi\\.com/v5/app/mobile/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.xiaoyuzhoufm\\.com/v[0-9]/flash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://api\\.yangkeduo\\.com/api/cappuccino/splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.yikaobang\\.com\\.cn/index\\.php/Client/main/startPage/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.yikaobang\\.com\\.cn/client/main/homePageSmallAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api\\.yonghuivip\\.com/web/shensuan/ad/getAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://api\\.ys7\\.com/getAdvertising/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.ys7\\.com/api/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.zcool\\.com\\.cn/v[0-9]\\.[0-9]\\.[0-9]/common/open-screen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api\\.zcool\\.com\\.cn/common/open-screen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api1\\.34580\\.com/wx/Home/AdvertisementPhotoshootRequest/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://api3\\.cls\\.cn/v1/boot/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://api4\\.bybutter\\.com/v[0-9]/app/placements/[0-9]/advertisements/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://api5\\.youonbike\\.com/ibike-rest-service/user/fun_IBF_GetAdvert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://apicloud\\.zol\\.com\\.cn/Article/WapLaunchLogo/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://apiwz\\.midukanshu\\.com/advert/getPopup$"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://apiwz\\.midukanshu\\.com/config/getAds$"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app-api\\.medsci\\.cn/app-advertisement-space/showAdList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app-api\\.niu\\.com/v[0-9]/advertisement/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app-gateway\\.leisuapi\\.com/v[0-9]/app/mobile/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app-gw\\.csdn\\.net/silkroad-api/api/v[0-9]/assemble/list/pub/channel/app_open_screen_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.10099\\.com\\.cn/contact-web/api/version/getFlashScreenPage/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://app\\.58\\.com/api/home/invite/popupAdv/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://app\\.58\\.com/api/home/advertising/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.58\\.com/api/home/advertising(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app\\.58\\.com/api/home/appadv/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.58\\.com/api/home/appadv(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app\\.api\\.d3yuiw4\\.com/api/app/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.api\\.versa-ai\\.com/launch/ads\\?"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://app\\.badmintoncn\\.com/mag/operative/v[0-9]/ad/listNotEndByPlace\\?place=first_page(?:&|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://app\\.ceair\\.com/customize/main/adScreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://app\\.dewu\\.com/api/v1/app/advertisement/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app\\.dewu\\.com/api/v1/app/advertisement(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.hbooker\\.com/setting/get_startpage_url_list/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.ibuscloud\\.com/v[0-9]/app/getSkipAdvert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app\\.jiantou8\\.com/Home/APP/allAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://app\\.meruki\\.cn/\\?n=Sig\\.Front\\.AppFront\\.GetOpenAdDoorzo(?:&|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://app\\.peopleapp\\.com/Api/[0-9]+/HomeApi/getAdvertImage/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.peopleapp\\.com/Api/[0-9]+/HomeApi/adv/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.variflight\\.com/v[0-9]/advert/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.variflight\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.xinpianchang\\.com/open_screen\\?"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://app\\.yinxiang\\.com/ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://app\\.zhuanzhuan\\.com/zz/v2/zzlogic/getOpenScreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://app3\\.qdaily\\.com/app[0-9]/boot_advertisements\\.json/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://appapi\\.caiyicloud\\.com/cyy_gatewayapi/home/pub/v3/banners/app_start_page/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://appconf\\.mail\\.163\\.com/mmad/get\\.do/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://appconf\\.mail\\.163\\.com/mmad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://appdmkj\\.5idream\\.net/v3/user/advertising/list/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://appgw\\.ddpai\\.com/ad/list/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://apps\\.api\\.ke\\.com/config/config/bootpage/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://appwk\\.baidu\\.com/xpage/interface/wknaad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://awg\\.enmonster\\.com/apa/advert/demand/home/poster/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://awg\\.enmonster\\.com/apa/index/advert/skin/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://axxd\\.xmseeyouyima\\.com/pregetad\\?"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://axxd\\.xmseeyouyima\\.com/v[0-9]/getad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://axxd\\.xmseeyouyima\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://b-api\\.ins\\.miaopai\\.com/[0-9]/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://baichuan\\.baidu\\.com/rs/adpmobile/launch/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://bbs-api\\.miyoushe\\.com/apihub/api/getAppSplash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://beehiveapi\\.58\\.com/adplace/zcm/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://bid\\.adview\\.cn/agent/getAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://bp-api\\.bestv\\.com\\.cn/cms/api/free/open/advertisingV2/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^http://bp-api\\.bestv\\.com\\.cn/cms/api/free/open/advertisingV2/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://business\\.msstatic\\.com/advertiser/material/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://cap\\.caocaokeji\\.cn/advert-bss/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://capi\\.mwee\\.cn/app-api/V[0-9]{2}/app/getstartad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://capi\\.mwee\\.cn/app-api/V[0-9]{2}/app/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://careapi\\.oclean\\.com/mall/v[0-9]/Temporary/SafetyGetStartAdvert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://ccsp-egmas\\.sf-express\\.com/cx-app-base/base/app/ad/queryAdImages/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://ccsp-egmas\\.sf-express\\.com/cx-app-base/base/app/ad/queryInfoFlow/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://cdn\\.dianshihome\\.com/static/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://channel\\.beitaichufang\\.com/channel/api/v[0-9]/promote/ios/start/page/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/DN/explorePage/getAdverList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://client\\.mail\\.163\\.com/apptrack/confinfo/searchMultiAds\\.do/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://client\\.mail\\.163\\.com/apptrack/confinfo/searchMultiAds/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://client\\.mail\\.163\\.com/apptrack/confinfo/showAds\\.do/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://client\\.qunar\\.com/pitcher-proxy\\?qrt=p_splashAd(?:&|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://client\\.tujia\\.com/bnbapp-node/app/portal/getStartPictureAdvertising/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://cloud\\.189\\.cn/include/splash/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://cms\\.daydaycook\\.com\\.cn/api/cms/advertisement/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://cmsapi\\.wifi8\\.com/v[0-9]/emptyAd/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://cmsapi\\.wifi8\\.com/v[0-9]/adNew/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://cn-acs\\.m\\.cainiao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.batch\\.show\\.v2\\.cn(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://cn-acs\\.m\\.cainiao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.mshow\\.cn/(?:[0-9]+(?:\\.[0-9]+)?/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://cn-acs\\.m\\.cainiao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.index\\.cn(?:/(?:[0-9]+(?:\\.[0-9]+)?/?)?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://cn-acs\\.m\\.cainiao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.show\\.cn/(?:[0-9]+(?:\\.[0-9]+)?/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://cn-app\\.narwaltech\\.com/operate/appPosition/listSplash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://comicapi\\.manhuashe\\.com/v[0-9]/ads/adstrategys/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://compus\\.xiaofubao\\.com/compus/advertising/getStartupAdvertising/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://compus\\.xiaofubao\\.com/compus/advertising/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://cover\\.baidu\\.com/cover/page/dspSwitchAds/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://daoyu\\.sdo\\.com/api/userCommon/getAppStartAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://dapis\\.mting\\.info/yyting/advertclient/ClientAdvertList\\.action/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://dapis\\.mting\\.info/advert/ClientAdvertList\\.action/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://delivery-api\\.imdada\\.cn/v1_0/transporter/screen/ads_list/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://delivery-api\\.imdada\\.cn/v1_0/transporter/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://dictvip-business\\.youdao\\.com/home/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://dili\\.bdatu\\.com/jiekou/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^http://dili\\.sqcosmos\\.com/jiekou/endpage/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://dj\\.palmestore\\.com/zybk/api/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://dl-cu-hz\\.lechange\\.cn/oms-online/advertisementPush/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://dsp\\.fcbox\\.com/adSearch/get\\?"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://dsp\\.toutiao\\.com/api/xunfei/ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://easyreadfs\\.nosdn\\.127\\.net/ad-material/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://editor\\.sm\\.cn/launch_picture/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ether-pack\\.pangolin-sdk-toutiao\\.com/api/ad/union/sdk/get_ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://evs\\.500\\.com/esinfo/loading/loading/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://explorer\\.tratao\\.com/api/client/v4/xtransfer/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://facade-api\\.black-unique\\.com/app/v1/startScreen\\?"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://facade-api\\.black-unique\\.com/advertise/v1/get\\?"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://fastbuyer\\.zbj\\.com/configure/screenAdConfig/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://fbchina\\.flipchina\\.cn/v[0-9]/ad/query/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gateway\\.36kr\\.com/api/adx/ad/show/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://gateway\\.abite\\.com/cotti-capi/customer/position/list\\?code=cotti-launch-window(?:&|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://gateway\\.shouqiev\\.com/fsda/app/bootImage\\.json/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gfp\\.veta\\.naver\\.com/adcall\\?"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://god\\.gameyw\\.netease\\.com/v[0-9]/ad/serving/app-start/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://god\\.gameyw\\.netease\\.com/v[0-9]/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gongdu\\.youshu\\.cc/m/open_screen/list_by_udid/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gsp\\.gacmotor\\.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode\\?positionCode=1(?:&|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://gw-passenger\\.01zhuanche\\.com/gw-passenger/zhuanche-passengerController/notk/passenger/recommendADs/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gw-passenger\\.01zhuanche\\.com/gw-passenger/car-rest/webservice/passenger/recommendADs/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://gw\\.aihuishou\\.com/app-portal/home/getadvertisement/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gw\\.api\\.ddxq\\.mobi/vip-app-service/vip/my/page/advertising/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://gw\\.chuangkit\\.com/team/app/common/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://gw\\.csdn\\.net/cms-app/v[0-9]+/home_page/open_advertisement/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://gw\\.kaola\\.com/gw/dgmobile/newOpenAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://gw\\.line\\.naver\\.jp/lass/api/v1/ads$"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://gw3\\.ykccn\\.com/api/omp/mt/appAdvertising/queryAdvertisingByParams/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://hdgateway\\.zto\\.com/getAdInfo/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://helper\\.2bulu\\.com/getSplash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://hfapp-service\\.qweather\\.net/v[0-9]\\.[0-9]/app/ad/list\\?"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://home\\.mi\\.com/cgi-op/api/v1/resource/realtime/openingBanner/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://home\\.mi\\.com/cgi-op/api/v1/recommendation/openingBanner/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://homefront\\.qunar\\.com/front/splash/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://hweb-manager\\.huazhu\\.com/hotels/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://i\\.ys7\\.com/api/ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://i\\.ys7\\.com/api/ads(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://iapi\\.bishijie\\.com/actopen/advertising/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://igetcool-gateway\\.igetcool\\.com/app-api-other-server/white/open/ads\\.json/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://ih2\\.ireader\\.com/zyapi/self/screen/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://ih2\\.ireader\\.com/zyapi/bookstore/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://ih2\\.ireader\\.com/zyapi/bookstore/ad(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://ih2\\.ireader\\.com/zycl/api/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://ih2\\.ireader\\.com/zycl/api/ad(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://imeclient\\.openspeech\\.cn/adservice/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://img\\.jiemian\\.com/ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://interface\\.aomiapp\\.com/aomi-ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://issuecdn\\.baidupcs\\.com/issue/netdisk/guanggao/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://issuecdn\\.baidupcs\\.com/issue/netdisk/guanggao(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://issuecdn\\.baidupcs\\.com/issue/netdisk/ts_ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://jad-api\\.jin10\\.com/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://lchttpapi\\.xczim\\.com/1\\.1/functions/getLaunchImageForIOS/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://lens\\.leoao\\.com/lens/conduct/app/rpc/v2/com\\.lefit\\.dubbo\\.cms\\.api\\.front\\.AdvertiseConfigFrontService/getAdvertiseConfigNew/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://lens\\.leoao\\.com/lens/conduct/app/rpc/v2/com\\.lefit\\.dubbo\\.cms\\.api\\.front\\.AppAdvertisingFrontService/getAppAdvertisingNew/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://lofter\\.lf127\\.net/ad-material/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://m\\.ibuscloud\\.com/v[0-9]/app/getStartPage/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://m\\.msyc\\.cc/app/getBootPage/v[0-9]/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://m\\.tuniu\\.com/api/operation/splash/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://ma\\.ofo\\.com/adImage/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ma\\.ofo\\.com/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://mada-travel\\.17u\\.cn/mdapi/config/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mage\\.if\\.qidian\\.com/argus/api/v[0-9]/client/getsplashscreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://magev6\\.if\\.qidian\\.com/argus/api/v4/client/getsplashscreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://magev6\\.if\\.qidian\\.com/argus/api/v1/adv/getadvlistbatch/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://magev6\\.if\\.qidian\\.com/argus/api/v2/adv/getadvlistbatch/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://magev6\\.if\\.qidian\\.com/argus/api/v1/bookshelf/getad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://magev6\\.if\\.qidian\\.com/argus/api/v1/client/iosad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://magev6\\.if\\.qidian\\.com/argus/api/v1/adv/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://maicai\\.api\\.ddxq\\.mobi/advert/startUpScreen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://maicai\\.api\\.ddxq\\.mobi/homeApi/getHomeAdPop/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://maicai\\.api\\.ddxq\\.mobi/vip/getVipAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://maicai\\.api\\.ddxq\\.mobi/advert/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mall\\.meituan\\.com/api/c/homepage/splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mapi\\.appvipshop\\.com/vips-mobile/rest/activity/advertisement/get/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https://mapi\\.mafengwo\\.cn/ad/get_launch_ad_list/v2/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://mapi\\.mafengwo\\.cn/travelguide/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mapi\\.mafengwo\\.cn/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mapi\\.txcmapp\\.com/api/open/atx2/ad\\.php/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://mbd\\.baidu\\.com/newspage/api/getmobads\\?page=landingshare(?:&|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mcs-mimp-web\\.sf-express\\.com/mcs-mimp/integralPlanet/getCxAdvertiseList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mea\\.meitudata\\.com/kaiping/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://media\\.qyer\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mime\\.baidu\\.com/v5/activity/advertisementnonrealtime/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mime\\.baidu\\.com/v[0-9]/activity/advertisement/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mime\\.baidu\\.com/v5/start_screen_ads/list/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://minipro\\.95504\\.net/app/json/ad/getIndexAdData/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://minipro\\.95504\\.net/app/json/ad/getPopAdData/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mob\\.mddcloud\\.com\\.cn/adApi/advert/firstpart/advertList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mob\\.mddcloud\\.com\\.cn/adApi/advert/thirdpart/advertList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mob\\.mddcloud\\.com\\.cn/adApi/advert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://mobads\\.baidu\\.com/cpro/ui/mads\\.php/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://mobile-pic\\.cache\\.iciba\\.com/feeds_ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://mobilehotelapi\\.elong\\.com/appHotel/adx/advert/getAdvert/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://mrobot\\.pcauto\\.com\\.cn/xsp/s/auto/info/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mrobot\\.pcauto\\.com\\.cn/v[0-9]/ad[0-9]p/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://mrobot\\.pconline\\.com\\.cn/s/onlineinfo/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://mrobot\\.pconline\\.com\\.cn/v[0-9]/ad[0-9]p/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://mxsa\\.mxbc\\.net/api/v1/adinfo/limitedAds$"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://newapp2\\.szsmk\\.com/app/config/queryMainAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://nnapp\\.cloudbae\\.cn/mc/api/advert/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://notch\\.qdaily\\.com/api/v[0-9]/boot_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ocrifs\\.ejoy\\.sinopec\\.com/advertitfs/advert/findAdvertInfo/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://oneapph5\\.dongfeng-nissan\\.com\\.cn/mb-gw/vmsp-discover/rest/business-service/v1/advert/advertinfo/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://open\\.fitdays\\.cn/uploads/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://open\\.qyer\\.com/qyer/startpage/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://open\\.taou\\.com/maimai/launch_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://open\\.taou\\.com/maimai/adshow\\?"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://open3\\.vistastory\\.com/v[0-9]/api/index/loading_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://operationapi\\.fosunhanig\\.com/ad/v[0-9]/ScreenAdList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://operationapi\\.fosunhanig\\.com/ad/v[0-9]/PopupAdList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://operationapi\\.fosunhanig\\.com/ad/v[0-9]/BannerList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://overseas\\.weico\\.cc/portal\\.php\\?a=get_coopen_ads(?:&|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://oxadmin\\.cp\\.com\\.cn/api/advertise/banner/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://p\\.du\\.163\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://p\\.kuaidi100\\.com/advertisement/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://pan\\.baidu\\.com/buy/ad/conf\\?type=splashMode(?:&|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://pan\\.baidu\\.com/rest/[0-9]\\.[0-9]/pcs/adx/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://pan\\.baidu\\.com/rest/2\\.0/pcs/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://peisongapi\\.meituan\\.com/api/v[0-9]/openscreen\\?ad(?:[=&]|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://peisongapi\\.meituan\\.com/api/v[0-9]/startpicture/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://pic\\.edaijia\\.cn/adsplash/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://pic1\\.chelaile\\.net\\.cn/adv/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://portal-xunyou\\.qingcdn\\.com/api/v[0-9]/ios/configs/splash_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://portal-xunyou\\.qingcdn\\.com/api/v[0-9]/ios/configs/ad_urls/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://portal-xunyou\\.qingcdn\\.com/api/v[0-9]/ios/ads/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://pss\\.txffp\\.com/piaogen/images/launchScreen/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://pubads\\.g\\.doubleclick\\.net/gampad/ads/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://qadx\\.qinlinad\\.com/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://qiye\\.gaoding\\.com/api/v3/oc/v2/delivery-pits/ios-splash/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://qt\\.qq\\.com/lua/mengyou/get_splash_screen_info/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://r\\.inews\\.qq\\.com/getBannerAds/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://r\\.inews\\.qq\\.com/getSplash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://res-release\\.wuta-cam\\.com/json/ads_component_cache\\.json/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://res\\.kfc\\.com\\.cn/advertisement/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://restapi\\.iyunmai\\.com/api/ios/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://restapi\\.iyunmai\\.com/ad-api/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://richmanapi\\.jxedt\\.com/api/adplus/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://richmanapi\\.jxedt\\.com/api/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://router-app-api\\.jdcloud\\.com/v[0-9]/board/routerAppSplash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://s\\.jiediankeji\\.com/adv/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://saad\\.ms\\.zhangyue\\.net/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://saad\\.ms\\.zhangyue\\.net/ad(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://sdk\\.tianmu\\.mobi/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://se-api\\.djiits\\.com/api/components/launch_ad\\.json\\?abbrv_url=1&country=cn&language=zh-CN(?:&|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://service\\.4gtv\\.tv/4gtv/Data/GetAD/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://service\\.busi\\.inke\\.cn/api/flash/screen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://service\\.iciba\\.com/popo/open/screens/v[0-9]\\?adjson(?:[=&]|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://sh-gateway\\.shihuo\\.cn/v[0-9]/services/sh-adapi/home/screen/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://sh-gateway\\.shihuo\\.cn/v[0-9]/services/sh-adapi/home/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://shop-api\\.retail\\.mi\\.com/mtop/navi/skywheel/mishop/splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://slapi\\.oray\\.net/client/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://slapi\\.oray\\.net/adver/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://smkmp\\.96225\\.com/smkcenter/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://sp\\.kaola\\.com/api/openad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://sq\\.sljkj\\.com/api/sdk/ads2/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ssp\\.dzh\\.com\\.cn/v2api/adgroupjson/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ssp\\.soulapp\\.cn/api/ad/config/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://superapp\\.xgimi\\.com/api/v1/app/ad/configs\\?_sort=createdAt:Adesc(?:&|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://support\\.you\\.163\\.com/xhr/boot/getBootMedia\\.json/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://switch\\.jumpvg\\.com/jump/recommend/ad_conf/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://switch\\.jumpvg\\.com/jump/getlaunchad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://t-dsp\\.pinduoduo\\.com/dspcb/i/mrk_union/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://thor\\.weidian\\.com/ares/home\\.splash/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://tk\\.lanjiyin\\.com\\.cn/ad/getAdList/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://top-widgets-api\\.xiaozujian\\.com/api/ad/config/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://ucmp\\.sf-express\\.com/proxy/operation-platform/info-flow-adver/query/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://vapp\\.tmuyun\\.com/api/app_start_page/list/new/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://w\\.line\\.me/adp/api/ad/v[0-9]/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://wap\\.ngchina\\.cn/news/adverts/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://wcprd\\.hilton\\.com\\.cn/app-middleware/graphql\\?type=splashAd(?:&|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://web\\.chelaile\\.net\\.cn/api/adpub/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://webboot\\.zhangyue\\.com/zycl/api/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://wmapi\\.meituan\\.com/api/v[0-9]/openscreen\\?ad(?:[=&]|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://wmapi\\.meituan\\.com/api/v[0-9]/startpicture/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://www\\.banyuetanapp\\.com/byt-api/ad/getAdvertList\\?adSpaceId=100000002(?:&|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://www\\.gcores\\.com/gapi/v1/app-start-pages\\?page(?:[=&]|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://www\\.icourse163\\.org/mob/j/v1/mobRecommendRPCBean\\.getMaxWeightAdvertisement\\.rpc/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://www\\.iyingdi\\.cn/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://www\\.pansearch\\.me/api/adsite/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://www\\.xiaohongshu\\.com/api/sns/v[0-9]+/ads/resource/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://www\\.ymm56\\.com/short-distance-match-app/openAppAd/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://wxs-weixin\\.sd\\.zhumanggroup\\.com/api/v2/ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://xapi\\.xinmanhua\\.net/splashgroups\\?include=splashs(?:&|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https://xxyx-client-api\\.xiaoxiaoyouxuan\\.com/get_index_activity_list_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://xxyx-client-api\\.xiaoxiaoyouxuan\\.com/get_big_module_bottom_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://xxyx-client-api\\.xiaoxiaoyouxuan\\.com/agent_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://xyst\\.yuanfudao\\.com/iphone/splashesV[0-9]/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://y\\.gtimg\\.cn/music/common/upload/t_splash_info/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://yyfapi\\.huatu\\.com/common/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200}}]
+  - match: "^https?://z\\.onewo\\.com/passer/api/ads/v1/8/list/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "body": " "}}]
+  - match: "^https?://zlsdk\\.1rtb\\.net/sdk/req_ad/?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https?://zone\\.guiderank-app\\.com/guiderank-web/app/ad/listLaunchADByCity\\.do/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https?://zua\\.zhidiantianxia\\.cn/api/adverts/?(?:\\?|$)"
+    actions: [{"respond": {"status": 404}}]
+  - match: "^https://pan\\.baidu\\.com/rest/[0-9]\\.[0-9]/pcs/adv\\?"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://webboot\\.zhangyue\\.com/zyapi/bookstore/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://webboot\\.zhangyue\\.com/bookstore/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+  - match: "^https://ih2\\.ireader\\.com/bookstore/ad/(?:(?:v?[0-9]+|[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|gif|json))/?)?(?:\\?|$)"
+    actions: [{"respond": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": "{}"}}]
+mitm:
+  hostnames:
+    includes:
+      - 3g.csair.com
+      - 4gimg.map.qq.com
+      - a.line.me
+      - aag.enmonster.com
+      - acs.m.goofish.com
+      - acs.m.taobao.com
+      - activity2.api.ofo.com
+      - ad.life.360.cn
+      - ad.lofter.com
+      - ad.mcloud.139.com
+      - ad.shunchangzhixing.com
+      - ad.xiaotucc.com
+      - adapi.izuiyou.com
+      - ads.zhinengxiyifang.cn
+      - adsoss.zhinengxiyifang.cn
+      - advertise.bczeducation.cn
+      - aes.acfun.cn
+      - amap-aos-info-nogw.amap.com
+      - api-ac.liepin.com
+      - api-access.pangolin-sdk-toutiao.com
+      - api-ad-product.huxiu.com
+      - api-miprint.hannto.com
+      - api-new.app.acfun.cn
+      - api-one-wscn.awtmt.com
+      - api-release.wuta-cam.com
+      - api.00bang.cn
+      - api.17kjs.com
+      - api.21ec74.com
+      - api.21jingji.com
+      - api.bjxkhc.com
+      - api.bwton.com
+      - api.caijingmobile.com
+      - api.chelaile.net.cn
+      - api.cloud.189.cn
+      - api.club.lenovo.cn
+      - api.daydaycook.com.cn
+      - api.douban.com
+      - api.flydigi.com
+      - api.gameplus.qq.com
+      - api.gaoqingdianshi.com
+      - api.gotokeep.com
+      - api.haohaozhu.cn
+      - api.huachenjie.com
+      - api.internetofcity.cn
+      - api.ireader.mobi
+      - api.izuiyou.com
+      - api.jxedt.com
+      - api.kkmh.com
+      - api.kurobbs.com
+      - api.laifeng.com
+      - api.mcd.cn
+      - api.medlive.cn
+      - api.merach.com
+      - api.pinduoduo.com
+      - api.qbb6.com
+      - api.qd-metro.com
+      - api.sogaha.cn
+      - api.taou.com
+      - api.ulife.group
+      - api.vistopia.com.cn
+      - api.wallstreetcn.com
+      - api.wfdata.club
+      - api.xiachufang.com
+      - api.xiaoyi.com
+      - api.xiaoyuzhoufm.com
+      - api.yangkeduo.com
+      - api.yikaobang.com.cn
+      - api.yonghuivip.com
+      - api.ys7.com
+      - api.zcool.com.cn
+      - api1.34580.com
+      - api3.cls.cn
+      - api4.bybutter.com
+      - api5.youonbike.com
+      - apicloud.zol.com.cn
+      - apiwz.midukanshu.com
+      - app-api.medsci.cn
+      - app-api.niu.com
+      - app-gateway.leisuapi.com
+      - app-gw.csdn.net
+      - app.10099.com.cn
+      - app.58.com
+      - app.api.d3yuiw4.com
+      - app.api.versa-ai.com
+      - app.badmintoncn.com
+      - app.ceair.com
+      - app.dewu.com
+      - app.hbooker.com
+      - app.ibuscloud.com
+      - app.jiantou8.com
+      - app.meruki.cn
+      - app.peopleapp.com
+      - app.variflight.com
+      - app.xinpianchang.com
+      - app.yinxiang.com
+      - app.zhuanzhuan.com
+      - app3.qdaily.com
+      - appapi.caiyicloud.com
+      - appconf.mail.163.com
+      - appdmkj.5idream.net
+      - appgw.ddpai.com
+      - apps.api.ke.com
+      - appwk.baidu.com
+      - awg.enmonster.com
+      - axxd.xmseeyouyima.com
+      - b-api.ins.miaopai.com
+      - baichuan.baidu.com
+      - bbs-api.miyoushe.com
+      - beehiveapi.58.com
+      - bid.adview.cn
+      - bp-api.bestv.com.cn
+      - business.msstatic.com
+      - cap.caocaokeji.cn
+      - capi.mwee.cn
+      - careapi.oclean.com
+      - ccsp-egmas.sf-express.com
+      - cdn.dianshihome.com
+      - channel.beitaichufang.com
+      - client.app.coc.10086.cn
+      - client.mail.163.com
+      - client.qunar.com
+      - client.tujia.com
+      - cloud.189.cn
+      - cms.daydaycook.com.cn
+      - cmsapi.wifi8.com
+      - cn-acs.m.cainiao.com
+      - cn-app.narwaltech.com
+      - comicapi.manhuashe.com
+      - compus.xiaofubao.com
+      - cover.baidu.com
+      - daoyu.sdo.com
+      - dapis.mting.info
+      - delivery-api.imdada.cn
+      - dictvip-business.youdao.com
+      - dili.bdatu.com
+      - dj.palmestore.com
+      - dl-cu-hz.lechange.cn
+      - dsp.fcbox.com
+      - dsp.toutiao.com
+      - easyreadfs.nosdn.127.net
+      - editor.sm.cn
+      - ether-pack.pangolin-sdk-toutiao.com
+      - evs.500.com
+      - explorer.tratao.com
+      - facade-api.black-unique.com
+      - fastbuyer.zbj.com
+      - fbchina.flipchina.cn
+      - gateway.36kr.com
+      - gateway.abite.com
+      - gateway.shouqiev.com
+      - gfp.veta.naver.com
+      - god.gameyw.netease.com
+      - gongdu.youshu.cc
+      - gsp.gacmotor.com
+      - gw-passenger.01zhuanche.com
+      - gw.aihuishou.com
+      - gw.api.ddxq.mobi
+      - gw.chuangkit.com
+      - gw.csdn.net
+      - gw.kaola.com
+      - gw.line.naver.jp
+      - gw3.ykccn.com
+      - hdgateway.zto.com
+      - helper.2bulu.com
+      - hfapp-service.qweather.net
+      - home.mi.com
+      - homefront.qunar.com
+      - hweb-manager.huazhu.com
+      - i.ys7.com
+      - iapi.bishijie.com
+      - igetcool-gateway.igetcool.com
+      - ih2.ireader.com
+      - imeclient.openspeech.cn
+      - img.jiemian.com
+      - interface.aomiapp.com
+      - issuecdn.baidupcs.com
+      - jad-api.jin10.com
+      - lchttpapi.xczim.com
+      - lens.leoao.com
+      - lofter.lf127.net
+      - m.ibuscloud.com
+      - m.msyc.cc
+      - m.tuniu.com
+      - ma.ofo.com
+      - mada-travel.17u.cn
+      - mage.if.qidian.com
+      - magev6.if.qidian.com
+      - maicai.api.ddxq.mobi
+      - mall.meituan.com
+      - mapi.appvipshop.com
+      - mapi.mafengwo.cn
+      - mapi.txcmapp.com
+      - mbd.baidu.com
+      - mcs-mimp-web.sf-express.com
+      - mea.meitudata.com
+      - media.qyer.com
+      - mime.baidu.com
+      - minipro.95504.net
+      - mob.mddcloud.com.cn
+      - mobads.baidu.com
+      - mobile-pic.cache.iciba.com
+      - mobilehotelapi.elong.com
+      - mrobot.pcauto.com.cn
+      - mrobot.pconline.com.cn
+      - mxsa.mxbc.net
+      - newapp2.szsmk.com
+      - nnapp.cloudbae.cn
+      - notch.qdaily.com
+      - ocrifs.ejoy.sinopec.com
+      - oneapph5.dongfeng-nissan.com.cn
+      - open.fitdays.cn
+      - open.qyer.com
+      - open.taou.com
+      - open3.vistastory.com
+      - operationapi.fosunhanig.com
+      - overseas.weico.cc
+      - oxadmin.cp.com.cn
+      - p.du.163.com
+      - p.kuaidi100.com
+      - pan.baidu.com
+      - peisongapi.meituan.com
+      - pic.edaijia.cn
+      - pic1.chelaile.net.cn
+      - portal-xunyou.qingcdn.com
+      - pss.txffp.com
+      - pubads.g.doubleclick.net
+      - qadx.qinlinad.com
+      - qiye.gaoding.com
+      - qt.qq.com
+      - r.inews.qq.com
+      - res-release.wuta-cam.com
+      - res.kfc.com.cn
+      - restapi.iyunmai.com
+      - richmanapi.jxedt.com
+      - router-app-api.jdcloud.com
+      - s.jiediankeji.com
+      - saad.ms.zhangyue.net
+      - sdk.tianmu.mobi
+      - se-api.djiits.com
+      - service.4gtv.tv
+      - service.busi.inke.cn
+      - service.iciba.com
+      - sh-gateway.shihuo.cn
+      - shop-api.retail.mi.com
+      - slapi.oray.net
+      - smkmp.96225.com
+      - sp.kaola.com
+      - sq.sljkj.com
+      - ssp.dzh.com.cn
+      - ssp.soulapp.cn
+      - superapp.xgimi.com
+      - support.you.163.com
+      - switch.jumpvg.com
+      - t-dsp.pinduoduo.com
+      - thor.weidian.com
+      - tk.lanjiyin.com.cn
+      - top-widgets-api.xiaozujian.com
+      - ucmp.sf-express.com
+      - vapp.tmuyun.com
+      - w.line.me
+      - wap.ngchina.cn
+      - wcprd.hilton.com.cn
+      - web.chelaile.net.cn
+      - webboot.zhangyue.com
+      - wmapi.meituan.com
+      - www.banyuetanapp.com
+      - www.gcores.com
+      - www.icourse163.org
+      - www.iyingdi.cn
+      - www.pansearch.me
+      - www.xiaohongshu.com
+      - www.ymm56.com
+      - wxs-weixin.sd.zhumanggroup.com
+      - xapi.xinmanhua.net
+      - xxyx-client-api.xiaoxiaoyouxuan.com
+      - xyst.yuanfudao.com
+      - y.gtimg.cn
+      - yyfapi.huatu.com
+      - z.onewo.com
+      - zlsdk.1rtb.net
+      - zone.guiderank-app.com
+      - zua.zhidiantianxia.cn

@@ -1,0 +1,723 @@
+# Inspection ceiling and positive route approvals. See README.md#advertisinglite.
+# Bare names grant no HTTPS permission. See LOCAL_ROUTES and HTTP_ONLY in the writer.
+# open/ad: both tiers, dual: Lite requires both feeds, extra/media/sdk/promo: Full only.
+# v# means a version segment. A trailing slash admits only bounded children.
+# These are comparison keys and are never evaluated as regular expressions.
+3g.csair.com ad:CSMBP/bookProcess/homepopup/queryAdvertisement
+4gimg.map.qq.com open:mwaSplash/
+a.line.me sdk:er/lads/v#/ei? ad:lass/api/v#/ads$
+a.qiumibao.com
+a.sinopecsales.com
+aag.enmonster.com ad:apa/index/advert/skin
+acs-m.freshippo.com
+acs.m.goofish.com open:gw/mtop.taobao.idlecommerce.splash.ads
+acs.m.taobao.com ad:gw/mtop.alibaba.advertisementservice.getadv ad:gw/mtop.alibaba.advertisementservice.getadv/ open:gw/mtop.alibaba.aicloud.splash ad:gw/mtop.film.mtopadvertiseapi.queryadvertise ad:gw/mtop.film.mtopadvertiseapi.queryadvertise/ open:gw/mtop.film.mtopadvertiseapi.queryloadingbanner/ dual:gw/mtop.fliggy.crm.screen.allresource open:gw/mtop.fliggy.crm.screen.availablesplashstrategies extra:gw/mtop.fliggy.crm.screen.predict ad:gw/mtop.o2o.ad.gateway.get promo:gw/mtop.damai.mec.popup.get promo:gw/mtop.taobao.idle.home.welcome promo:gw/mtop.trip.activity.querytmsresources
+acs.youku.com
+activity2.api.ofo.com ad:ofo/Api/v#/ads
+ad.cj.sina.cn sdk:fax/impress sdk:osa/adpreload
+ad.life.360.cn ad:v#/app/advertisement/config?sdk_ver=
+ad.line-scdn.net
+ad.lofter.com ad:v1.1/yitou/madr extra:yitou/madr
+ad.mcloud.139.com ad:advertapi ad:advertapi/adv-filter/adv-filter/AdInfoFilter/getAdInfos
+ad.shunchangzhixing.com ad:getAd
+ad.xiaotucc.com ad:advert
+ad.ysepay.com media:yst-ad/ST101001/[0-9]{11}.jpg
+adapi.izuiyou.com ad:ad/fetch_api_ads?
+adm.10jqka.com.cn
+adpai.thepaper.cn
+adproxy.autohome.com.cn extra:AdvertiseService/
+ads.iconntech.com
+ads.zhinengxiyifang.cn ad:api/v1.1/ads
+adsoss.zhinengxiyifang.cn ad:ads
+adstatic.peopleapp.com media:upload/AppLoad/\w+.jpg media:upload/AppLoad/\w+.png
+adv.ccb.com
+advertise.bczeducation.cn ad:rpc/advertise
+adx-cn.anythinktech.com sdk:bid
+adx.zuoyebang.com sdk:adxserver/
+aes.acfun.cn ad:s?adzones
+afd.baidu.com
+agent-count.pconline.com.cn sdk:counter/adAnalyse/
+aimg.babytreeimg.com
+alt-r.my.com
+amap-aos-info-nogw.amap.com open:ws/aos/alimama/splash_screen_rt
+amdc.m.taobao.com
+ams-cdn.cdtft.cn
+api-ac.liepin.com ad:api/com.liepin.cyclops.live.get-ad-cards
+api-access.pangolin-sdk-toutiao.com ad:api/ad/union/sdk/get_ads/ sdk:api/ad/union/sdk/stats/
+api-ad-product.huxiu.com ad:Api/Product/SDK/Advert/Query/queryAdvertListInfo
+api-cfg.wtzw.com extra:v#/adv
+api-chat.soulapp.cn
+api-cslp-emt.amazon.cn
+api-global.soulapp.me
+api-marketing.zhinengxiyifang.cn promo:api/v#/cloudcode/wechat/bid
+api-miprint.hannto.com ad:v#/c/res/app/ad/?app_version
+api-new.app.acfun.cn dual:rest/app/flash/screen/
+api-one-wscn.awtmt.com ad:apiv1/advertising/ads/[0-9]+/materials ad:apiv\d/advertising/ads
+api-overmind.youdao.com
+api-release.wuta-cam.com ad:ad_tree
+api-shoulei-ssl.xunlei.com
+api-wanda.liepin.com
+api.00bang.cn ad:llb/baseinfo/advertise/getAdvertiseByPageCode
+api.17kjs.com ad:meta/ads_targets
+api.21ec74.com ad:v2.5/ad
+api.21jingji.com ad:ad/
+api.51credit.com
+api.ahmobile.cn
+api.alipan.com
+api.bjxkhc.com ad:index.php/app/ios/ads/
+api.boohee.com promo:meta-interface/v#/index/sensor-banners?
+api.bwton.com ad:bas/ad
+api.caijingmobile.com ad:ad/ ad:advert/
+api.caiyunapp.com
+api.chelaile.net.cn ad:adpub/ ad:goocity/advert/
+api.cloud.189.cn open:guns/getOpenscreenBanners promo:guns/img/recommendedPosition
+api.club.lenovo.cn open:common/open_ad
+api.coolapk.com
+api.dangdang.com
+api.daydaycook.com.cn ad:daydaycook/server/ad/
+api.dnurse.com
+api.douban.com extra:b\w+/common_ads? open:v#/app_ads/splash
+api.fengshows.com extra:api/launchAD
+api.flydigi.com ad:android/v#/ad
+api.gameplus.qq.com open:community.OnloadSrv/GetPreloadScreenInfo
+api.gamer.com.tw
+api.gaoqingdianshi.com ad:api/v#/ad/
+api.gotokeep.com ad:ads/v#/ads/preload ad:op-engine-webapp/v#/ad promo:guide-webapp/v#/popup/getPopUp promo:kprime/v#/popups/primeGuide
+api.hanju.koudaibaobao.com
+api.haohaozhu.cn open:index.php/home/AppInit/getStartPhoto
+api.hengdianfilm.com promo:/cinema/queryAvailableBannerInfo/2?cid=\d+$ promo:/cinema/queryAvailableBannerInfo/4?cid=\d+$
+api.huachenjie.com ad:run-front/ad promo:run-front/home/sports/getPopup
+api.huomao.com
+api.indeedpower.com promo:v#/m/edu/module/homepage_banner/?randomStr
+api.internetofcity.cn open:api/resource/anon/popups/getSplashList
+api.ireader.mobi open:activity/ad/openScreen
+api.izuiyou.com ad:ad/
+api.jr.mi.com
+api.jxedt.com ad:ad/
+api.kkmh.com ad:v#/ad/ ad:v#/ad/show ad:v#/advertisement/
+api.kmovie.gifshow.com promo:rest/n/kmovie/app/banner
+api.kurobbs.com open:config/getOpenScreen
+api.laifeng.com open:v#/start/ads
+api.m.jd.com extra:client.action?functionId=queryMaterialAdverts
+api.m.mi.com
+api.mcd.cn open:bff/portal/home/splash promo:bff/portal/richpop
+api.medlive.cn ad:promotion-api/adlist
+api.merach.com ad:app/AppAdvertisingController/getAdvert
+api.mgzf.com
+api.moomoo.com
+api.ncarzone.com promo:superapi/canary/appHomeFacade/getNewUserPlateActivity promo:superapi/canary/popupDialogFacade/popupDialogList
+api.nj.nbtv.cn
+api.petkit.cn
+api.pinduoduo.com open:api/cappuccino/splash
+api.psy-1.com extra:cosleep/startup
+api.qbb6.com ad:ad/
+api.qd-metro.com open:ngstatic/appScreenAds
+api.rr.tv
+api.sfacg.com
+api.shanghaionstar.com
+api.smart.jd.com
+api.sodalife.xyz promo:v#/posters?location=SODA_APP%3AHOME%3ABOTTOM$ promo:v#/posters?location=SODA_APP%3AHOME%3ACENTER$
+api.sogaha.cn ad:ssp/ad/get?ip
+api.taou.com open:sdk/global/splash_ad
+api.taptapdada.com extra:startup-logo/v#/combo?
+api.tipsoon.com extra:api/v#/top/ad
+api.touker.com
+api.u51.com
+api.ulife.group ad:market/frontEntrance/getThirdAdvertising?displayPort=1&type=15
+api.vistopia.com.cn ad:api/v#/home/advertisement
+api.wallstreetcn.com ad:apiv\d/advertising/
+api.wfdata.club ad:v#/yesfeng/infoCenterAd
+api.winbull8.com
+api.wmpvp.com extra:api/v#/config/promote
+api.xbxxhz.com
+api.xiachufang.com ad:v#/ad/
+api.xiaoheihe.cn extra:get_ads_info
+api.xiaoyi.com ad:v#/app/mobile/ads
+api.xiaoyuzhoufm.com open:v#/flash
+api.xueqiu.com
+api.yangkeduo.com open:api/cappuccino/splash
+api.ycapp.yiche.com extra:appnews/getadlist extra:yicheapp/getadlist
+api.yikaobang.com.cn ad:client/main/homePageSmallAd open:index.php/Client/main/startPage
+api.yonghuivip.com ad:web/shensuan/ad/getAd
+api.ys7.com ad:api/ads ad:getAdvertising
+api.zcool.com.cn open:common/open-screen open:v\d.\d.\d/common/open-screen
+api1.34580.com ad:wx/Home/AdvertisementPhotoshootRequest
+api2.picooc.com
+api2.yaduo.com extra:atourlife/activity/appLaunch
+api3.cls.cn open:v#/boot/ad
+api4.bybutter.com ad:v#/app/placements/\d/advertisements
+api5.youonbike.com ad:ibike-rest-service/user/fun_IBF_GetAdvert
+apicloud.zol.com.cn open:Article/WapLaunchLogo
+apio.zhengqi100.com
+apis.lifeweek.com.cn
+apiwz.midukanshu.com ad:advert/getPopup$ ad:config/getAds$
+app-api.medsci.cn ad:app-advertisement-space/showAdList
+app-api.niu.com ad:v#/advertisement/
+app-gateway.leisuapi.com ad:v#/app/mobile/ads promo:v#/app/mobile/banners
+app-gw.csdn.net open:silkroad-api/api/v#/assemble/list/pub/channel/app_open_screen_ad
+app-sc.miguvideo.com
+app.10099.com.cn open:contact-web/api/version/getFlashScreenPage
+app.58.com ad:api/home/advertising ad:api/home/advertising/ ad:api/home/appadv ad:api/home/appadv/ ad:api/home/invite/popupAdv
+app.95598pay.com
+app.aa-ab.com
+app.api.d3yuiw4.com ad:api/app/ad
+app.api.qjjfin.com
+app.api.versa-ai.com open:launch/ads?
+app.badmintoncn.com ad:mag/operative/v#/ad/listNotEndByPlace?place=first_page
+app.c.nf.migu.cn extra:column/start-up-pic extra:column/startup-pic
+app.ceair.com open:customize/main/adScreen
+app.chinahxzq.com.cn
+app.dewu.com ad:api/v#/app/advertisement ad:api/v#/app/advertisement/
+app.duxiaoman.com
+app.flymodem.com.cn extra:Appapi/Public/welecome
+app.hbooker.com open:setting/get_startpage_url_list
+app.homeinns.com
+app.ibuscloud.com ad:v#/app/getSkipAdvert
+app.jiantou8.com ad:Home/APP/allAd
+app.meruki.cn open:?n=Sig.Front.AppFront.GetOpenAdDoorzo
+app.missevan.com extra:site/launch?
+app.peopleapp.com ad:Api/\d+/HomeApi/adv ad:Api/\d+/HomeApi/getAdvertImage
+app.variflight.com ad:ad/ ad:v#/advert/
+app.wy.guahao.com
+app.xinpianchang.com open:open_screen?
+app.yinxiang.com ad:ads/
+app.zhoudamozi.com extra:ad/\d+
+app.zhuanzhuan.com open:zz/v#/zzlogic/getOpenScreen promo:zzopen/popwindow/getallpopwin?
+app02.vgtime.com extra::8080/vgtime-app/api/v#/init/ad.json$
+app2.autoimg.cn
+app3.qdaily.com open:app\d/boot_advertisements.json
+appactive.1234567.com.cn media:AppoperationApi/OperationService/GetAppStartImg
+appapi.caiyicloud.com open:cyy_gatewayapi/home/pub/v#/banners/app_start_page
+appapi.huazhu.com
+appconf.mail.163.com ad:mmad/ ad:mmad/get.do
+appdmkj.5idream.net ad:v#/user/advertising/list media:appPic/homepage
+appgw.ddpai.com ad:ad/list
+apphw.ddpai.com
+apps.api.ke.com open:config/config/bootpage
+appwk.baidu.com open:xpage/interface/wknaad
+as.xiaojukeji.com
+atrace.chelaile.net.cn sdk:adpub/ media:exhibit?&adv_image
+audiobookpay.kuwo.cn
+awg.enmonster.com ad:apa/advert/demand/home/poster ad:apa/index/advert/skin
+axxd.xmseeyouyima.com ad:ad/ sdk:ad_statistics? ad:pregetad? ad:v#/getad
+b-api.ins.miaopai.com ad:\d/ad/
+b.appsimg.com
+b2baifanfan.baidu.com
+baichuan.baidu.com open:rs/adpmobile/launch
+bbs-api.miyoushe.com open:apihub/api/getAppSplash
+bd-api.kuwo.cn promo:api/service/banner/myPage?uid
+bdsp-x.jd.com sdk:adx/
+beehiveapi.58.com ad:adplace/zcm
+bgw.xinyue.qq.com extra:xyapi.PageService/GetIndexPopFlash
+bid.adview.cn ad:agent/getAd
+bodianimgcdn.kuwo.cn
+bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn
+book.img.ireader.com
+bp-api.bestv.com.cn open:cms/api/free/open/advertisingV2
+business.msstatic.com ad:advertiser/material
+buy.line.me
+c.m.163.com
+c.zhangle.com
+cache.bydauto.com.cn
+cap.caocaokeji.cn ad:advert-bss/
+capi.douyucdn.cn
+capi.mwee.cn ad:app-api/V\d{2}/app/ad open:app-api/V\d{2}/app/getstartad
+careapi.oclean.com open:mall/v#/Temporary/SafetyGetStartAdvert
+ccmsupport-sz.tenpay.com
+ccsp-egmas.sf-express.com ad:cx-app-base/base/app/ad/queryAdImages ad:cx-app-base/base/app/ad/queryInfoFlow
+cdke.youdao.com extra:course3/recommend/dict/startup
+cdn-evone-ceph.echargenet.com
+cdn-oss.00bang.cn
+cdn-xyk-app.bankofbeijing.com.cn
+cdn.133.cn
+cdn.cmgadx.com sdk:sdk/pool/\w+.json
+cdn.dianshihome.com ad:static/ad/
+cdn.jlbank.com.cn
+cdn.poizon.com
+cdn.sdb.com.cn
+cdnfile1.msstatic.com media:cdnfile/appad/
+cdnmobibank.bankofbeijing.com.cn
+cdns.chinastock.com.cn media:cdn/omc/app/app/index_pop_banner media:cdn/omc/app/app/startup_banner
+cds.wifi188.com
+cgbank.oss-cn-shenzhen.aliyuncs.com
+channel.beitaichufang.com open:channel/api/v#/promote/ios/start/page
+chat-live.soulapp.cn
+cheyouapi.ycapp.yiche.com
+chl.tf.cn
+ci.xiaohongshu.com
+cix.line-apps.com
+client-api-v2.oray.com
+client-api.oray.com
+client.app.coc.10086.cn ad:biz-orange/DN/explorePage/getAdverList
+client.mail.163.com ad:apptrack/confinfo/searchMultiAds ad:apptrack/confinfo/searchMultiAds.do ad:apptrack/confinfo/showAds.do
+client.qunar.com open:pitcher-proxy?qrt=p_splashAd
+client.tujia.com open:bnbapp-node/app/portal/getStartPictureAdvertising promo:bnbapp-node/app/promotion/popup/getpopupups/bnb
+cloud.189.cn open:include/splash/
+cms.daydaycook.com.cn ad:api/cms/advertisement/
+cmsapi.wifi8.com ad:v#/adNew/ ad:v#/emptyAd/
+cmsfile.wifi8.com
+cn-acs.m.cainiao.com extra:gw/mtop.cainiao.adkeyword.get.cn ad:gw/mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn ad:gw/mtop.cainiao.guoguo.nbnetflow.ads.index.cn ad:gw/mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn/ ad:gw/mtop.cainiao.guoguo.nbnetflow.ads.show.cn/ promo:gw/mtop.cainiao.nbopen.miniapp.recommend.cpc.cn
+cn-app.narwaltech.com open:operate/appPosition/listSplash
+comicapi.manhuashe.com ad:v#/ads/adstrategys
+common-sc.miguvideo.com
+compus.xiaofubao.com ad:compus/advertising open:compus/advertising/getStartupAdvertising
+cover.baidu.com ad:cover/page/dspSwitchAds/
+cq11344-app-https-api-1.ictun.com extra::443/api/app/v#/appad
+creditcardapp.bankcomm.cn
+creditcardapp.bankcomm.com
+crs-event.line.me sdk:v#/imp
+cstore-en-public-tx.seewo.com
+ct.xiaojukeji.com
+cube.elemecdn.com
+d.line-scdn.net
+daijia.kuaidadi.com
+daoyu.sdo.com open:api/userCommon/getAppStartAd
+dapis.mting.info ad:advert/ClientAdvertList.action ad:yyting/advertclient/ClientAdvertList.action
+data-collector.soulapp.cn
+delivery-api.imdada.cn ad:v1_0/transporter/ad open:v1_0/transporter/screen/ads_list promo:v2_0/dada/promote/imax?privacyParam
+device-box.onethingpcs.com extra:\w+/adConf
+dict-mobile.iciba.com
+dict.youdao.com
+dictvip-business.youdao.com ad:home/ad
+dili.bdatu.com ad:jiekou/ad
+direct.z-bank.com
+dispatcher.camera360.com
+display.wting.info
+dj.palmestore.com ad:zybk/api/ad
+djcapp.game.qq.com extra:daoju/igw/main/?_service=welink.ad.list
+dl-cu-hz.lechange.cn ad:oms-online/advertisementPush
+dl.app.gtja.com
+dq.dxy.cn promo:api.php?action=getpostbanners$
+dsa-mfp.fengshows.cn
+dsp-impr2.youdao.com sdk:adload
+dsp-x.jd.com sdk:adx/ sdk:adx/sdk
+dsp.fcbox.com ad:adSearch/get?
+dsp.toutiao.com ad:api/xunfei/ads/
+dss0.bdstatic.com
+du.hupucdn.com
+dynamicad.kfc.com.cn promo:api/app5/homepage/ai/popup
+e-static.aia.com.cn media:kyh/resourcefolder/ads
+e.dangdang.com extra:media/api\w+?action=getDeviceStartPage
+e.weather.com.cn
+easyreadfs.nosdn.127.net ad:ad-material/
+ecard.shenzhentong.com
+ecloud.tppension.cntaiping.com
+edit.sinaapp.com extra:ua?t=adv
+edith.xiaohongshu.com
+editor.sm.cn open:launch_picture
+elife.icbc.com.cn
+emisdatacenteraws.hafoo.com
+entree-ws.igetget.com
+entry.ubixioe.com
+ether-pack.pangolin-sdk-toutiao.com ad:api/ad/union/sdk/get_ads/ sdk:api/ad/union/sdk/stats/ sdk:union/endcard/
+evs.500.com dual:esinfo/loading/loading
+explorer.tratao.com ad:api/client/v#/xtransfer/ad/
+external.fcbox.com
+facade-api.black-unique.com ad:advertise/v#/get? open:app/v#/startScreen?
+fastbuyer.zbj.com open:configure/screenAdConfig/
+fbchina.flipchina.cn ad:v#/ad/query
+fcvbjbcebos.baidu.com
+feedback.uc.cn
+file.cibfintech.com
+file.dian.so
+file.mylyg.net media:banner/fc[a-f0-9]{30}.jpg
+fintechappdr.cgws.com
+flowplus.meituan.net
+fm.fenqile.com
+ftapi.10jqka.com.cn
+fuss10.elemecdn.com
+fuwu.nhsa.gov.cn
+g1.163.com sdk:madfeedback
+ga-album-cdnqn.52tt.com
+gab.122.gov.cn
+games.mobileapi.hupu.com extra:\d/\d.\d.\d+/interfaceAd/ extra:\d/\d.\d.\d+/interfaceAdMonitor/
+gateway-api.dushu365.com
+gateway.36kr.com ad:api/adx/ad/show
+gateway.abite.com open:cotti-capi/customer/position/list?code=cotti-launch-window
+gateway.benewtech.cn extra:resources-app/app/startup/prepage
+gateway.shouqiev.com open:fsda/app/bootImage.json
+gd.10086.cn
+geetest.htsc.com
+gfp.veta.naver.com ad:adcall?
+ggc.miguvideo.com sdk:v#/iflyad/deliverysystem/direct/
+gha.ghac.cn extra::8081/base/app/api/ad/query?adType
+go.babytree.com
+goblin.hupu.com extra:\d/\d.\d.\d+/interfaceAd/getOther/batch extra:\d/\d.\d.\d+/interfaceAd/getOther/v#
+god.gameyw.netease.com ad:v#/ad open:v#/ad/serving/app-start
+gongdu.youshu.cc open:m/open_screen/list_by_udid
+gorgon.youdao.com
+gsp.gacmotor.com ad:gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode=1
+gss0.bdstatic.com
+guanyu.longfor.com
+gw-app-gateway.gwmapp-w.com
+gw-passenger.01zhuanche.com ad:gw-passenger/car-rest/webservice/passenger/recommendADs ad:gw-passenger/zhuanche-passengerController/notk/passenger/recommendADs extra:gw-passenger/zhuanche-passenger-token/leachtoken/webservice/homepage/queryADs
+gw.aihuishou.com ad:app-portal/home/getadvertisement
+gw.alicdn.com
+gw.api.ddxq.mobi ad:vip-app-service/vip/my/page/advertising
+gw.chuangkit.com ad:team/app/common/ad/
+gw.csdn.net open:cms-app/v#/home_page/open_advertisement
+gw.kaola.com open:gw/dgmobile/newOpenAd
+gw.line.naver.jp ad:lass/api/v#/ads$ sdk:ext/lgfp/lad/v1$
+gw.xiaocantech.com
+gw3.ykccn.com ad:api/omp/mt/appAdvertising/queryAdvertisingByParams
+gx.10086.cn
+h5api.sginput.qq.com
+h5app.kuwo.cn
+hcz-member.pingan.com.cn
+hdgateway.zto.com ad:getAdInfo
+heic.alicdn.com
+helper.2bulu.com open:getSplash
+hfapp-service.qweather.net ad:v\d.\d/app/ad/list?
+home.mi.com open:cgi-op/api/v#/recommendation/openingBanner open:cgi-op/api/v#/resource/realtime/openingBanner promo:cgi-op/api/v#/recommendation/banner promo:cgi-op/api/v#/recommendation/carousel/banners
+homefront.qunar.com open:front/splash/ad
+hweb-hotel.huazhu.com
+hweb-manager.huazhu.com ad:hotels/ad/ promo:notice/getAppPopupNotifyAlert$
+hxqapi.hiyun.tv
+hz.yxzq.com
+i.ys7.com ad:api/ads ad:api/ads/
+i.zhaojinapp.com
+iapi.bishijie.com ad:actopen/advertising/
+igetcool-gateway.igetcool.com ad:app-api-other-server/white/open/ads.json
+ih2.ireader.com ad:zyapi/bookstore/ad ad:zyapi/bookstore/ad/ open:zyapi/self/screen/ad ad:zycl/api/ad ad:zycl/api/ad/
+image.spdbccc.com.cn
+images.client.vip.xunlei.com extra:\w+/advert/
+images.pinduoduo.com media:marketing_api media:marketing_api/ media:mrk/
+imcs.citicbank.com
+imeclient.openspeech.cn ad:adservice/
+img-tailor.11222.cn
+img.admobile.top media:admobile-adRequest/\w+.jpg media:admobile-adRequest/\w+.png
+img.dailmo.com
+img.ddrk.me media:ad190824
+img.gdoil.cn media:upload/ad/\w+.jpg media:upload/ad/\w+.png
+img.jiemian.com ad:ads/
+img.meituan.net media:adunion/\w+.gif$ media:adunion/\w+.jpg$ media:adunion/\w+.jpg.webp$ media:bizad/\w+.jpg media:bizad/\w+.png
+img.wukongtv.com media:wkremote/AD/iOS/\w+.jpeg media:wkremote/AD/iOS/\w+.jpg media:wkremote/AD/iOS/\w+.png
+img1.126.net
+imgx.jampp.com
+impservice.dictapp.youdao.com sdk:imp/request
+info.mina.xiaoaisound.com
+init.sms.mob.com
+intellicc.bas.cmbchina.com
+intellicc.bcs.cmbchina.com
+interface.aomiapp.com ad:aomi-ads
+iobs.pingan.com.cn
+ios-api.lucklyworld.com
+ios.lantouzi.com
+ios.sspai.com promo:api/v#/recommend/page/get?ad=ios_home_modal$
+ios.wps.cn sdk:ad-statistics-service
+iphone.ac.qq.com
+issuecdn.baidupcs.com ad:issue/netdisk/guanggao ad:issue/netdisk/guanggao/ ad:issue/netdisk/ts_ad/
+iyes.youku.com
+j-image.missfresh.cn
+j1.pupuapi.com
+j5.dfcfw.com
+jad-api.jin10.com ad:ad extra:ad\d/
+jdread-api.jd.com promo:jdread/api/popup
+jz.wacaijizhang.com
+kano.guahao.cn
+lban.spdb.com.cn
+lchttpapi.xczim.com open:1.1/functions/getLaunchImageForIOS
+learn.chaoxing.com
+legy.line-apps.com
+lens.leoao.com ad:lens/conduct/app/rpc/v#/com.lefit.dubbo.cms.api.front.AdvertiseConfigFrontService/getAdvertiseConfigNew ad:lens/conduct/app/rpc/v#/com.lefit.dubbo.cms.api.front.AppAdvertisingFrontService/getAppAdvertisingNew
+lf-cdn-tos.bytescm.com
+list-app-m.i4.cn sdk:adclickcb.xhtml sdk:getopfstadinfo.xhtml
+live-ads.huya.com
+live.inst-service.htsc.com
+lofter.lf127.net ad:ad-material
+lop-proxy.jd.com promo:queryAppHomePageMarketingRecommendRuleConfigInfo
+luckman.suning.com
+m.360buyimg.com
+m.client.10010.com extra:mobileService/activity/get_client_adv extra:mobileService/activity/get_startadv extra:mobileService/customer/get_client_adv extra:mobileService/customer/get_startadv extra:uniAdmsInterface/getHomePageAd extra:uniAdmsInterface/getWelcomeAd
+m.creditcard.ecitic.com
+m.ctrip.com
+m.ibuscloud.com dual:v#/app/getStartPage
+m.msyc.cc open:app/getBootPage/v#
+m.pvp.xoyo.com
+m.qianbao.qq.com
+m.sd.10086.cn
+m.stock.pingan.com
+m.tuniu.com open:api/operation/splash/
+m.you.163.com promo:activity/popWindow
+m1.ad.10010.com
+ma-adx.ctrip.com
+ma.ofo.com ad:adImage/ ad:ads
+mada-travel.17u.cn ad:mdapi/config/ads
+mage.if.qidian.com open:argus/api/v#/client/getsplashscreen
+magev6.if.qidian.com ad:argus/api/v#/adv ad:argus/api/v#/adv/getadvlistbatch ad:argus/api/v#/bookshelf/getad open:argus/api/v#/client/getsplashscreen ad:argus/api/v#/client/iosad promo:argus/api/v#/bookshelf/getTopOperation
+maicai.api.ddxq.mobi ad:advert/ open:advert/startUpScreen ad:homeApi/getHomeAdPop ad:vip/getVipAd
+mall.meituan.com open:api/c/homepage/splash promo:api/c/homepage/bubble/operate/info
+mama.dxy.com
+mapi-app.bestpay.com.cn
+mapi.appvipshop.com ad:vips-mobile/rest/activity/advertisement/get sdk:vips-mobile/rest/iosAdInfo/report promo:vips-mobile/rest/activity/coupon/float_entrance/get?api_key
+mapi.dangdang.com
+mapi.mafengwo.cn ad:ad open:ad/get_launch_ad_list/v# ad:travelguide/ad
+mapi.sfbest.com
+mapi.txcmapp.com ad:api/open/atx2/ad.php
+mapiweb.babytree.com
+mbank.grcbank.com
+mbasecc.bas.cmbchina.com
+mbd.baidu.com ad:newspage/api/getmobads?page=landingshare
+mbmodule-openapi.paas.cmbchina.com
+mcc.psbc.com
+mcmm.caiyun.feixin.10086.cn extra::80/mcmm/api/IAdvert extra::80/mcmm/api/v#/getAdverts
+mcs-mimp-web.sf-express.com ad:mcs-mimp/integralPlanet/getCxAdvertiseList
+mea.meitudata.com open:kaiping
+media.qyer.com ad:ad/
+member.alipan.com
+message.shuqireader.com
+mgesq.api.mgtv.com
+mi.gdt.qq.com sdk:gdt_mview.fcg?posid=
+midc.cdn-static.abchina.com.cn
+middle.yun.139.com
+mime.baidu.com ad:v#/activity/advertisement ad:v#/activity/advertisementnonrealtime open:v#/start_screen_ads/list
+minipro.95504.net ad:app/json/ad/getIndexAdData ad:app/json/ad/getPopAdData
+mix-api.camera360.com
+mkt-gateway.tuhu.cn
+mlife.jf365.boc.cn
+mlol.qt.qq.com
+mob.mddcloud.com.cn ad:adApi/advert ad:adApi/advert/firstpart/advertList ad:adApi/advert/thirdpart/advertList
+mobads-pre-config.cdn.bcebos.com sdk:preload.php
+mobads.baidu.com ad:cpro/ui/mads.php
+mobile-api.imlaidian.com
+mobile-consumer-sapp.chery.cn
+mobile-pic.cache.iciba.com ad:feeds_ad/
+mobile.1qianbao.com
+mobile.laichon.com
+mobileapi.xiamenair.com extra:mobile-starter/\w+/getStartAD
+mobilehotelapi.elong.com ad:appHotel/adx/advert/getAdvert
+mp.weixin.qq.com
+mpcs.suning.com
+mpos-pic.helipay.com media:upload/images/advertisment media:upload/images/advertisment/image
+mps.95508.com
+mres.aibank.com
+mrobot.pcauto.com.cn ad:v#/ad\dp ad:xsp/s/auto/info/ad
+mrobot.pconline.com.cn ad:s/onlineinfo/ad/ ad:v#/ad\dp
+mrp.mcloud.139.com
+ms.jr.jd.com
+mxsa.mxbc.net ad:api/v#/adinfo/limitedAds$
+ndstatic.cdn.bcebos.com
+nelo2-col.linecorp.com
+new-app-api.ylyk.com
+newapp2.szsmk.com ad:app/config/queryMainAd
+newsuperapp.ftms.com.cn extra:app-bff/openScreenPicture
+nnapp.cloudbae.cn ad:mc/api/advert/
+notch.qdaily.com open:api/v#/boot_ad
+notify.baicizhan.com
+ntt-app.benewtech.cn
+obs.line-scdn.net
+ocean.shuqireader.com extra:api/route/iosReadPage/adV2 extra:api/ad/adserver/\d+
+ocrifs.ejoy.sinopec.com ad:advertitfs/advert/findAdvertInfo
+oneapp-api.faw-vw.com extra:content/booth/getBoothList/v1?showPositionCode=VWAPP_ICE_OPEN_SCREEN_ADS$
+oneapph5.dongfeng-nissan.com.cn ad:mb-gw/vmsp-discover/rest/business-service/v#/advert/advertinfo
+open.e.kuaishou.com
+open.fitdays.cn ad:uploads/ad/
+open.qyer.com open:qyer/startpage/
+open.taou.com ad:maimai/adshow? open:maimai/launch_ad
+open.xueqiu.com
+open3.vistastory.com open:v#/api/index/loading_ad promo:v#/api/get_popup
+openapi.boc.cn
+operationapi.fosunhanig.com ad:ad/v#/BannerList ad:ad/v#/PopupAdList open:ad/v#/ScreenAdList
+optimus-ads.amap.com
+oral.youdao.com extra:oral/adInfo
+order-app-api.lbdj.com
+osg-service.sgcc.com.cn
+ossweb-img.qq.com media:upload/adw/image/[0-9]{3}/202[0-9]{5}/[a-z0-9]{32}.jpeg media:upload/adw/image/[0-9]{3}/202[0-9]{5}/[a-z0-9]{32}.jpg
+overseas.weico.cc ad:portal.php?a=get_coopen_ads
+oxadmin.cp.com.cn ad:api/advertise/banner
+p.du.163.com ad:ad/
+p.kuaidi100.com ad:advertisement/
+p0.pipi.cn media:adAdmin/\w+.jpg?imageMogr2/quality/ media:adAdmin/\w+.jpg?imageMogr2/thumbnail/!1049x1169 media:adAdmin/\w+.jpg?imageMogr2/thumbnail/!165x165 media:adAdmin/\w+.jpg?imageMogr2/thumbnail/860x0 media:adAdmin/\w+.png?imageMogr2/thumbnail/!1049x1169 media:adAdmin/\w+.png?imageMogr2/thumbnail/!165x165 media:adAdmin/\w+.png?imageMogr2/thumbnail/860x0 media:mediaplus/maoyantong_ads_fe/0fa3345c\w+.jpg?imageMogr2/quality/85 media:mediaplus/maoyantong_ads_fe/2erwqe2f\w+.jpg?imageMogr2/quality/85
+p1-lm.adukwai.com media:bs2/adUnionVideo
+pacdn.m.stock.pingan.com
+pagead2.googleadservices.com sdk:pagead/adview
+pagead2.googlesyndication.com sdk:pagead/
+pan-api.bitqiu.com extra:activity/getPromoteGuide
+pan.baidu.com open:buy/ad/conf?type=splashMode ad:rest/2.0/pcs/ad ad:rest/\d.\d/pcs/adx promo:act/api/activityentry
+patient-api.suh.cn
+patientgate.91160.com
+peisongapi.meituan.com open:api/v#/openscreen?ad open:api/v#/startpicture extra:client/getInitiateImage
+pic.edaijia.cn open:adsplash/
+pic1.chelaile.net.cn ad:adv/
+pipi.4kya.com
+pjlapi.paojd.cn
+plough.babytree.com
+plt.yorentown.com promo:pltapp/v#/banner
+portal-portm.meituan.com
+portal-xunyou.qingcdn.com ad:api/v#/ios/ads/ ad:api/v#/ios/configs/ad_urls open:api/v#/ios/configs/splash_ad
+preprod.cdzghome.com
+prom.mobile.gome.com.cn
+promote-trx.helipay.com
+promotion.medlive.cn promo:getcover-v2?app_name=medlive$
+pss.txffp.com open:piaogen/images/launchScreen/
+pt-starimg.didistatic.com
+ptmpcap.caocaokeji.cn extra:advert-bss/
+pubads.g.doubleclick.net ad:gampad/ads
+public-deliver9.miguvideo.com
+pv.elife.icbc.com.cn
+pzoap.moedot.net
+qadx.qinlinad.com ad:ad/
+qde.qunar.com
+qidian.qpic.cn
+qimg.cdnmama.com
+qiye.gaoding.com open:api/v#/oc/v#/delivery-pits/ios-splash/
+qt.qq.com open:lua/mengyou/get_splash_screen_info
+quanguo.mygolbs.com
+r.inews.qq.com ad:getBannerAds open:getSplash
+r6.mo.baidu.com media:res/file/advertisement/files/\w+.jpg
+recite.perfectlingo.com promo:api/recite/floating-window/v#/get-show?
+recommend-dy.miguvideo.com
+rengine-platform.llsapp.com
+res-release.wuta-cam.com ad:json/ads_component_cache.json
+res.hongyibo.com.cn
+res.kfc.com.cn ad:advertisement/ media:CRM/kfcad/apphome5/apphome media:CRM/kfcad/apphome6/\d+.json?
+res.mall.10010.cn
+res.mi.baidu.com media:imeres/ime-res/advertisement/files/\w+.jpg
+res.pizzahut.com.cn media:CRM/phad/apphome/apphome
+res.xiaojukeji.com
+restapi.iyunmai.com ad:ad-api/ ad:api/ios/ad/
+richmanapi.jxedt.com ad:api/ad/ ad:api/adplus/
+richmanrules.ksedt.com extra:intellectWaterfall/find extra:intellectWaterfallBidding/find
+router-app-api.jdcloud.com open:v#/board/routerAppSplash
+rp.hpplay.cn
+rs.creditcard.cmbc.com.cn
+rtbapi.douyucdn.cn
+s.jiediankeji.com ad:adv
+s3plus.meituan.net media:v#/mss_\w+/brandcpt-vedio/\w+.zip$
+saad.ms.zhangyue.net ad:ad ad:ad/
+scdn.line-apps.com media:lan/image/line/bannerImageEvent/
+sdk.alibaba.com.ailbaba.me
+sdk.tianmu.mobi ad:ad
+se-api.djiits.com open:api/components/launch_ad.json?abbrv_url=1&country=cn&language=zh-CN
+service.4gtv.tv sdk:4gtv/Data/ADLog ad:4gtv/Data/GetAD
+service.busi.inke.cn open:api/flash/screen
+service.haiersmarthomes.com promo:management/banner/getBannerList?source=4$
+service.iciba.com open:popo/open/screens/v\d?adjson
+sf3-be-pack.pglstatp-toutiao.com media:img/ad-app-package/\w+ media:img/ad.union.api media:img/ad/\w+ media:obj/ad-app-package/\w+ media:obj/ad-pattern/renderer media:obj/ad/\w+
+sfo.mddcloud.com.cn promo:api/v#/sfo/popup_display promo:api/v#/sfo/popup_displays
+sh-gateway.shihuo.cn ad:v#/services/sh-adapi/home/ad open:v#/services/sh-adapi/home/screen
+shcss.suning.com media:shcss-web/api/appImage/queryAppImage.do
+shop-api.retail.mi.com open:mtop/navi/skywheel/mishop/splash
+shop.laichon.com
+shopapi.io.mi.com
+sichuan.95504.net
+slapi.oray.net ad:adver ad:client/ad
+smart.789.image.mucang.cn extra:advert
+smkmp.96225.com ad:smkcenter/ad/
+smsrebuild1.mail.10086.cn
+social.blued.cn
+sp.kaola.com open:api/openad
+spamblocker-api.zeekstudio.com
+spclient.wg.spotify.com
+sports3.gtimg.com
+sq.sljkj.com ad:api/sdk/ads2
+ss0.bdstatic.com
+sso.ifanr.com
+ssp.dzh.com.cn ad:v2api/adgroupjson
+ssp.soulapp.cn ad:api/ad/config sdk:api/q
+stat.10jqka.com.cn
+static.95508.com
+static.api.m.panda.tv
+static.creditcard.hxb.com.cn
+static.gameplus.qq.com
+static.line-scdn.net extra:ad-sdk/
+static.mobile-bank.psbc.com
+static.psbc.com
+static.shihuocdn.cn
+static.xyzq.cn media:image/splash/opera3.jpg media:image/splash/opera3\d+.jpg
+static01.versa-ai.com
+staticlive.douyucdn.cn media:\w+/getStartSend
+staticsns.cdn.bcebos.com
+statistic.live.126.net
+status.boohee.com
+stock.xueqiu.com
+superapp.xgimi.com ad:api/v#/app/ad/configs?_sort=createdAt:Adesc
+support.you.163.com open:xhr/boot/getBootMedia.json
+supportda.ofo.com sdk:adaction?
+switch.jumpvg.com open:jump/getlaunchad ad:jump/recommend/ad_conf
+syh.zybang.com sdk:adx/ sdk:com/adx/
+t-dsp.pinduoduo.com ad:dspcb/i/mrk_union
+t1.market.xiaomi.com
+tagit.hyhuo.com
+tb1.bdstatic.com media:tb/cms/ngmis/adsense.jpg
+tb2.bdstatic.com
+tcmobileapi.17usoft.com
+td.cgmcare.cn
+thor.weidian.com open:ares/home.splash
+tk.lanjiyin.com.cn ad:ad/getAdList
+top-widgets-api.xiaozujian.com ad:api/ad/config
+track.mm.taou.com
+ucmp.sf-express.com ad:proxy/operation-platform/info-flow-adver/query
+ump.sz.creditcard.ecitic.com
+update.pan.baidu.com
+upload-bbs.mihoyo.com
+us.l.qq.com
+userpms-api.suh.cn
+ut2.shuqistat.com
+uts-front.line-apps.com
+v.icbc.com.cn
+v3.wufazhuce.com extra::8000/api/adpreloadlist
+vapp.tmuyun.com open:api/app_start_page/list/new promo:api/buoy/list
+venus.yhd.com
+vidz.3hxq.cn
+vip7.fzwdyy.cn extra::8083/api/getAdvertInfo extra::8083/api/getGOOGAdvert
+w.line.me ad:adp/api/ad/v#/
+waimai-guide.ele.me promo:\w+/mtop.alsc.wamai.store.detail.miniapp.popup promo:\w+/mtop.venus.shopcouponpopupservice.getshopcouponspopup
+wallpaper.soutushenqi.com
+wanciwangdata.oss-cn-beijing.aliyuncs.com media:startup/resource/content.jpg media:startup/resource/content.png media:startup/resource/content.webp
+wap.bank.ecitic.com
+wap.ngchina.cn ad:news/adverts
+wap.spdb.com.cn
+wcprd.hilton.com.cn open:app-middleware/graphql?type=splashAd
+web.chelaile.net.cn ad:api/adpub/ad
+web2.realtech-inc.com
+webappcfg.paas.cmbchina.com
+webboot.zhangyue.com ad:zycl/api/ad/
+webcast-open.douyin.com
+webcdn.m.qq.com
+wechat.tf.cn
+wmapi.meituan.com open:api/v#/openscreen?ad open:api/v#/startpicture
+www.1314zhilv.com
+www.ahzs10000.com
+www.banyuetanapp.com ad:byt-api/ad/getAdvertList?adSpaceId=100000002
+www.cmbc.com.cn
+www.ctm.net extra:crm_api/advertise
+www.didapinche.com sdk:app/adstat/
+www.flyert.com extra:api/mobile/index.php?module=advis extra:source/plugin/mobile/mobile.php?module=advis
+www.gcores.com open:gapi/v#/app-start-pages?page
+www.icourse163.org ad:mob/j/v#/mobRecommendRPCBean.getMaxWeightAdvertisement.rpc
+www.iyingdi.cn ad:ad
+www.kujiale.com
+www.nfmovies.com
+www.onstar.com.cn
+www.oschina.net
+www.pansearch.me ad:api/adsite
+www.tsytv.com.cn extra:api/app/ios/ads
+www.xiaohongshu.com ad:api/sns/v#/ads/resource promo:api/marketing/box/trigger?
+www.xiaoxiongmeishu.com
+www.xqpark.cn
+www.ymm56.com open:short-distance-match-app/openAppAd
+www.zybang.com sdk:adx/
+www1.elecfans.com
+wxs-weixin.sd.zhumanggroup.com ad:api/v#/ad
+xapi.xinmanhua.net open:splashgroups?include=splashs
+xhtz.oss-cn-guangzhou.aliyuncs.com
+xxyx-client-api.xiaoxiaoyouxuan.com ad:agent_ad ad:get_big_module_bottom_ad ad:get_index_activity_list_ad
+xyst.yuanfudao.com open:iphone/splashesV\d
+xyz.cnki.net
+y.gtimg.cn open:music/common/upload/t_splash_info/ extra:music/common/upload/targeted_ads
+yanxuan.nosdn.127.net
+ytmsout.radio.cn media:publish/recScreen/getLoadPage
+yun.tuitiger.com
+yunbusiness.ccb.com
+yyfapi.huatu.com ad:common/ad/
+z.onewo.com ad:passer/api/ads/v#/8/list
+zconfig.alibabausercontent.com
+zgrb.epicc.com.cn
+zjh5api.ott4china.com
+zjmbank.js96008.com
+zlsdk.1rtb.net ad:sdk/req_ad
+zone.guiderank-app.com open:guiderank-web/app/ad/listLaunchADByCity.do
+zt-app.go189.cn extra:zt-app/welcome/Animation
+ztoread.ziroom.com promo:foka-card-api/popup/v#/get
+zua.zhidiantianxia.cn ad:api/adverts

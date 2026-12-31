@@ -1,0 +1,55 @@
+# Reviewed V2Fly full: entries, MIT. See ../licenses/V2Fly-MIT.txt.
+# Hash the sorted ASCII names, one LF-terminated host per line. Review any
+# additions, removals or replacements before updating this digest.
+hosts_sha256 = "9cae738962a54c42e6730f8a7601578110925e9e52027e167a52a0bd4e27cc9a"
+hosts = [
+  "tracker.23794.top",
+  "tracker.7471.top",
+  "tracker.aburaya.live",
+  "tracker.bittor.pw",
+  "tracker.bunk.im",
+  "tracker.corpscorp.online",
+  "tracker.ducks.party",
+  "tracker.edkj.club",
+  "tracker.foreverpirates.co",
+  "tracker.gmi.gd",
+  "tracker.ilibr.org",
+  "tracker.ixuexi.click",
+  "tracker.nyaa.vc",
+  "tracker.opentrackr.com",
+  "tracker.pmman.tech",
+  "tracker.skynetcloud.site",
+  "tracker.startwork.cv",
+  "tracker.t-rb.org",
+  "tracker.theoks.net",
+  "tracker.torrents.observer",
+  "tracker.tryhackx.org",
+  "tracker.wildkat.net",
+]
+
+# Reproduce the review with scripts/review_public_trackers.py and local
+# snapshots only. The two URL lists are cross-checks, never routing inputs.
+[review.v2fly]
+url = "https://raw.githubusercontent.com/v2fly/domain-list-community/4cd51a28285acfbbc095d6e1d92dd625b9e365f0/data/category-public-tracker"
+sha256 = "cae39079107a7a5fd2b2e3457b099495c9cd76a731fc38f9baae8403c63dd5ab"
+
+[review.license]
+url = "https://raw.githubusercontent.com/v2fly/domain-list-community/4cd51a28285acfbbc095d6e1d92dd625b9e365f0/LICENSE"
+sha256 = "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2"
+
+[review.ngosang]
+url = "https://raw.githubusercontent.com/ngosang/trackerslist/8836fa96ca65f53bd74473d472b125c220f74ded/trackers_all.txt"
+sha256 = "ed06ecfd62d42c21ddf307725e500b99feac4e83c0c80f16820fe27f035d3864"
+
+[review.xiu2]
+url = "https://raw.githubusercontent.com/XIU2/TrackersListCollection/c53991085ab461b8134e870b5d08826f4a6d6e95/all.txt"
+sha256 = "a3eca4d37b153883f6cd69d43fccc50735d8e7c9bd17e10022cbe47ef6040b4a"
+
+# Two conflicting routes to China, one to ProxyGlobal. Recheck on refresh.
+[review.excluded]
+"tracker.nekomi.cn" = "China"
+"tracker.renfei.net" = "China"
+"tracker.cn.nyaa.net" = "ProxyGlobal"
+"tracker.evergarden.uk" = "Reference-only Classical/ProxyGFWlist uk suffix, not an active client match"
+"tracker.playground.ru" = "Shared parent with unrelated services"
+"tracker.qu.ax" = "Shared parent with file hosting"

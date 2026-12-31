@@ -1,0 +1,71 @@
+name: Sync Egern advertising modules
+
+on:
+  schedule:
+    - cron: '43 20 * * 2'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/sync-advertising-lite.yml'
+      - 'scripts/generate_advertising_lite.py'
+      - 'Egern/Modules/Advertising.hosts'
+      - 'Egern/Modules/AdvertisingFull.yaml'
+      - 'Egern/Modules/AdvertisingLite.yaml'
+      - 'tests/test_advertising_lite.py'
+      - 'tests/test_service_routing.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: advertising-lite-${{ github.event_name == 'pull_request' && github.ref || 'sync' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tests -p test_advertising_lite.py
+          python -m unittest discover -s tests -p test_service_routing.py -k independent_ad
+
+  sync:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6
+        with:
+          python-version: '3.12'
+      - name: Generate and verify both modules against the same inputs
+        run: |
+          set -euo pipefail
+          writer=(python scripts/generate_advertising_lite.py --snapshot "$RUNNER_TEMP/ads")
+          "${writer[@]}" --output-dir "$RUNNER_TEMP/modules"
+          "${writer[@]}" --offline
+          "${writer[@]}" --offline --check
+          for name in AdvertisingFull.yaml AdvertisingLite.yaml; do
+            cmp "$RUNNER_TEMP/modules/$name" "Egern/Modules/$name"
+          done
+          python -m unittest discover -s tests -p test_advertising_lite.py
+          python -m unittest discover -s tests -p test_service_routing.py -k independent_ad
+          git diff --check -- Egern/Modules/AdvertisingFull.yaml Egern/Modules/AdvertisingLite.yaml
+      - name: Commit only the verified pair on main
+        run: |
+          set -euo pipefail
+          modules=(Egern/Modules/AdvertisingFull.yaml Egern/Modules/AdvertisingLite.yaml)
+          git add -- "${modules[@]}"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'sync: refresh Egern advertising modules' -- "${modules[@]}"
+            git push origin HEAD:main
+          fi

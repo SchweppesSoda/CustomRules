@@ -1,0 +1,40 @@
+# Explicitly reviewed private tracker sites. Cover first-party tracker hosts
+# under these suffixes, never unrelated domains with "tracker" in the name.
+# This inventory is independent of changes to the Dler compatibility feed.
+sites = [
+  "audiences.me",
+  "awesome-hd.me",
+  "broadcasthe.net",
+  "chdbits.co",
+  "classix-unlimited.co.uk",
+  "dmhy.best",
+  "empornium.me",
+  "gazellegames.net",
+  "hdchina.org",
+  "hdsky.me",
+  "icetorrent.org",
+  "jpopsuki.eu",
+  "keepfrds.com",
+  "m-team.cc",
+  "madsrevolution.net",
+  "nanyangpt.com",
+  "ncore.cc",
+  "open.cd",
+  "ourbits.club",
+  "passthepopcorn.me",
+  "privatehd.to",
+  "redacted.ch",
+  "springsunday.net",
+  "tjupt.org",
+  "totheglory.im",
+]
+
+# Local executable basenames only. Do not route multipurpose aria2, Python,
+# desktop browsers, generic helpers, or port ranges as peer download clients.
+processes = [
+  "qbittorrent", "qbittorrent.exe", "qbittorrent-nox",
+  "Transmission", "transmission-daemon", "transmission-qt.exe",
+  "uTorrent", "uTorrent.exe", "BitTorrent.exe",
+  "WebTorrent", "WebTorrent.exe", "WebTorrent Helper",
+  "deluge", "deluged", "deluge.exe", "deluged.exe",
+]

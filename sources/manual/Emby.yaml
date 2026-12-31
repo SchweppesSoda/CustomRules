@@ -1,0 +1,16 @@
+payload:
+  # > Emby Wave
+  - DOMAIN-SUFFIX,emby.page
+
+  # > Emby LinkCube
+  - DOMAIN,emby.linkfireka.xyz
+
+  # > Emby Plus
+  - DOMAIN,bgp.emby.mickeycloud.com
+  - DOMAIN-SUFFIX,xeton.dev
+
+  # > 厂妹
+  - DOMAIN-SUFFIX,emby.wtf
+
+  # > SNTP
+  - DOMAIN-SUFFIX,cn2gias.uk

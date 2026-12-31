@@ -1,0 +1,13 @@
+# Split only live mixed sources and stable consumer paths, including the previous mobile profiles.
+# Build after China domain inheritance and policy aggregation, without unions.
+schema = 1
+clients = ["Egern"]
+
+sources = [
+  "Classical/OpenAI",
+  "Classical/Spotify",
+  "Classical/China",
+  "Policy/Classical/AsianTV",
+  "Policy/Classical/CNMainlandTV",
+  "Policy/Classical/Steam",
+]

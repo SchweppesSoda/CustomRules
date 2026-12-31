@@ -1,0 +1,5 @@
+payload:
+  # Google Fiber test frontends. The upstream speed.googlefiber.net suffix
+  # does not match its speedtest sibling. Keep other Fiber services separate.
+  - DOMAIN,speedtest.googlefiber.net
+  - DOMAIN,speedtest.googlefiber.com
