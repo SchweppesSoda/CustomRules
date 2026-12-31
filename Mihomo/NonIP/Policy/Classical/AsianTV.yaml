@@ -22,7 +22,6 @@ payload:
   - DOMAIN-SUFFIX,hayabusa.io
   - DOMAIN-SUFFIX,hayabusa.media
   - DOMAIN-SUFFIX,winticket.jp
-  - DOMAIN-KEYWORD,abematv.akamaized.net
   - USER-AGENT,AbemaTV*
   - DOMAIN,gamer-cds.cdn.hinet.net
   - DOMAIN,gamer2-cds.cdn.hinet.net
@@ -34,8 +33,6 @@ payload:
   - PROCESS-NAME,com.iqiyi.i18n
   - PROCESS-NAME,com.iqiyi.i18n.tv
   - DOMAIN-SUFFIX,mytvsuper.com
-  - DOMAIN-KEYWORD,nowtv100
-  - DOMAIN-KEYWORD,rthklive
   - USER-AGENT,mytv*
   - DOMAIN-SUFFIX,foxplus.com
   - USER-AGENT,FOXPlus*

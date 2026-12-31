@@ -331,5 +331,4 @@ payload:
   - DOMAIN-SUFFIX,xn--zcka2bjc9dzp.jp
   - DOMAIN-SUFFIX,xnfz.seu.edu.cn
   - DOMAIN-SUFFIX,yournetspeed.com
-  - DOMAIN-KEYWORD,speedtest
   - USER-AGENT,SpeedTest*

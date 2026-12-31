@@ -548,9 +548,7 @@ payload:
   - DOMAIN-SUFFIX,valve.net
   - DOMAIN-SUFFIX,valvesoftware.com
   - DOMAIN-SUFFIX,wmsjsteam.com
-  - DOMAIN-KEYWORD,steambroadcast
-  - DOMAIN-KEYWORD,steamstore
-  - DOMAIN-KEYWORD,steamuserimages
+  - IP-CIDR,45.121.184.0/24,no-resolve
   - IP-CIDR,103.10.124.0/23,no-resolve
   - IP-CIDR,103.28.54.0/24,no-resolve
   - IP-CIDR,146.66.152.0/24,no-resolve
@@ -562,4 +560,3 @@ payload:
   - IP-CIDR,205.196.6.0/24,no-resolve
   - IP-CIDR,208.64.200.0/22,no-resolve
   - IP-CIDR,208.78.164.0/22,no-resolve
-  - IP-CIDR,45.121.184.0/24,no-resolve
