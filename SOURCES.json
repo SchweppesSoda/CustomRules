@@ -6,6 +6,11 @@
       "url": "https://api.github.com/repos/MetaCubeX/meta-rules-dat/commits/meta"
     },
     {
+      "sha256": "bf33acf14d4ec28ee7c42dd93ee3084be9a3af17c2c6b56fe4a2c3f8ec7c23dc",
+      "size": "2291260",
+      "url": "https://hagezi-mirror.dnsbunker.org/wildcard/light.txt"
+    },
+    {
       "sha256": "710f0a2ccddee93cdf56b9db542ab7ef501aeb436723d5050f23c365c0b35afa",
       "size": "425",
       "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/ip/Proxy.txt"
@@ -709,11 +714,6 @@
       "sha256": "82cd3fca4608a462e314506dcd4b254166184c3ae1d07c25bc636a71d9e9a358",
       "size": "1018",
       "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Steam.list"
-    },
-    {
-      "sha256": "8ca1156c356bdba128716b72d886c06381938da35d1d8c02ab40298c3a00d9ef",
-      "size": "2291084",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light.txt"
     },
     {
       "sha256": "731a83c75d8b760025e8ed494a8514fb9e29e4dd309f2962ecb1e14dce837e22",

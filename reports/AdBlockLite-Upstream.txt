@@ -6,10 +6,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 30 Dec 2026 23:00 UTC
-# Version: 2026.1230.2300.40
+# Last modified: 31 Dec 2026 03:00 UTC
+# Version: 2026.1231.0300.30
 # Syntax: Domains Wildcard (without subdomains)
-# Number of entries: 101841
+# Number of entries: 101848
 #
 *.telemetry.001-studio.com
 *.ad.001zb.com
@@ -4373,7 +4373,6 @@
 *.feedbackws.fe2.apple-dns.net
 *.paxful.com.applepayers.com
 *.paxful.applepayers.com
-*.countly.appletree.me
 *.xifj.applevacations.com
 *.track.applicaster.com
 *.api.applovefrom.com
@@ -16491,6 +16490,7 @@
 *.rinhoavl.com.ar
 *.riverlandsfreerange.com.au
 *.robiox.com.py
+*.roblox.com.bo
 *.roblox.com.ms
 *.rocksresort.com.au
 *.rok.com.com
@@ -47123,6 +47123,7 @@
 *.123ismovies.com
 *.123k9.com
 *.123movie0.online
+*.123moviefree.site
 *.123movienet.com
 *.123movies.training
 *.123movies-full.com
@@ -48751,6 +48752,7 @@
 *.6tv.dk
 *.6uc.cc
 *.6ulv19ce9.com
+*.6uw7v7297jb1epo21mmixqee136xic.cfd
 *.6v4.work
 *.6w85rh77c39hnr3woelk2gf.cfd
 *.6wmn88lj2c9ub76c7gej.cfd
@@ -51326,6 +51328,7 @@
 *.advertronic.io
 *.advertsdata.com
 *.advertserve.com
+*.advertsingsinginbing.com
 *.advertstream.com
 *.adverttise.com
 *.advertune.com
@@ -52391,7 +52394,6 @@
 *.alfasense.net
 *.alfasrv.com
 *.alfatarget.ru
-*.alfieholdingslimited.com
 *.alfionaupleap.com
 *.alfredtrimfaith.com
 *.alga9frog.com
@@ -52697,7 +52699,6 @@
 *.always-undetected.com
 *.alwaysdomain01.online
 *.alwaysmulticulturallanding.com
-*.alwfuwanl.in
 *.alwingulla.com
 *.alwxamfivx.com
 *.alxbgo.com
@@ -53609,7 +53610,6 @@
 *.aqphfgh.cc
 *.aqqxtdtrhzmiq.site
 *.aqrkpcttxrghi.website
-*.aqsoxbwa.in
 *.aqtracker.com
 *.aqu61vxb4.com
 *.aqua-adserver.com
@@ -56314,6 +56314,7 @@
 *.binderspuranasshim.cfd
 *.binderywainmen.com
 *.binfaqeeh.com
+*.bing-ads.com
 *.bing-pe.com
 *.bingohall.ag
 *.bingyinq.com
@@ -58306,7 +58307,6 @@
 *.cafejunior.net
 *.cafemedia.com
 *.cafetopvallarta.com
-*.caffestella.com
 *.cafqzdbebpxqo.site
 *.cagayansny.rest
 *.cage6west.com
@@ -58565,6 +58565,7 @@
 *.captiveimpossibleimport.com
 *.captureleaderdigestion.com
 *.capturly.com
+*.capyluitysa.autos
 *.caqbmyavw.com
 *.caqduggreq.in
 *.car-directory.net
@@ -64063,7 +64064,6 @@
 *.dfxwdc.com
 *.dfxxcaubveecf.online
 *.dfyknirqkmity.space
-*.dfyne.top
 *.dfyxzuog.com
 *.dga9amo.website
 *.dgads.cc
@@ -65478,7 +65478,6 @@
 *.dulivo.vu
 *.dulkir-mod.com
 *.dulkirmod.st
-*.duller.qpon
 *.duloyiyfftqfa.space
 *.dulvxkusxdcpc.online
 *.dulygeeksyrup.com
@@ -65540,6 +65539,7 @@
 *.dustoorwalth.rest
 *.dustupmonger.cyou
 *.dustymural.com
+*.dusunyyvute.autos
 *.dutchnewstoday.com
 *.dutchrelay.com
 *.dutchwhatna.cyou
@@ -67060,7 +67060,6 @@
 *.esapzrriidvwh.space
 *.esaqwot.com
 *.esb-boisdechauffage.fr
-*.esbxjhaznst.com
 *.escalated.io
 *.escalatenetwork.com
 *.escalax.io
@@ -68760,6 +68759,7 @@
 *.firstsponsor.de
 *.firstswynns.click
 *.firthstosher.cfd
+*.firulyumeti.autos
 *.fisafe-maroc.com
 *.fisal.nl
 *.fiscalexplanation.com
@@ -70723,6 +70723,7 @@
 *.geistm.com
 *.geitjieridgel.qpon
 *.gekwhplfmbvuz.online
+*.gelaleexuvi.autos
 *.gelatiaeupnoea.rest
 *.geledonewytlj.online
 *.gelirartisi.com
@@ -71248,6 +71249,7 @@
 *.giotyo.com
 *.gipperscognacevg.cyou
 *.gipsydelinquent.com
+*.giqisyydicy.autos
 *.giraff.io
 *.giraffepiano.com
 *.giraffic.com
@@ -73458,6 +73460,7 @@
 *.herbaveda.ru
 *.herbertacheer.qpon
 *.herbgreencolumn.com
+*.herbrasil.com
 *.herbstarsbuilding.com
 *.herdental.ro
 *.herdicmurkest.com
@@ -73712,6 +73715,7 @@
 *.hillxdytvszyx.online
 *.hilqx.com
 *.hiltonbett.com
+*.hilygyuhewi.autos
 *.himasearch.shop
 *.himediads.com
 *.himegoto-time.com
@@ -75654,6 +75658,7 @@
 *.incomeupdate.com
 *.incompetencesorting.com
 *.incompletesurnametransparent.com
+*.incomputersolutions.com
 *.inconclusiveaction.com
 *.inconnuoutecho.rest
 *.incontext.pl
@@ -77485,7 +77490,6 @@
 *.joocasino.fr
 *.joocasino1.fr
 *.joojgpfnifpsd.space
-*.joojrvuoybiyl.com
 *.jookaureate.com
 *.joomxer.fun
 *.joonian.net
@@ -77774,6 +77778,7 @@
 *.juklfwgznmzky.site
 *.jukuana.net
 *.julalova.com
+*.julaqainyzo.autos
 *.julgfzdftsxxd.space
 *.julianoalvaroz12.com
 *.julidcosiest.cyou
@@ -78064,7 +78069,6 @@
 *.kahedvnialqdb.space
 *.kahfads.com
 *.kahrmannsown.de
-*.kahzlsujylqiqe.com
 *.kaibutik.com
 *.kaigaidoujin.com
 *.kailsfrot.com
@@ -79022,6 +79026,7 @@
 *.koboldcpp.cc
 *.kodakgynecic.cfd
 *.kodera.jp
+*.koduheizuxe.autos
 *.koebpmhcce.com
 *.koeyo.com
 *.kofeprlolftwb.online
@@ -80088,7 +80093,6 @@
 *.lebmfvnquymym.online
 *.leboncoinauto.fr
 *.leboncoincrypto.fr
-*.leboncoinsecurise.fr
 *.lebonstreaming.fr
 *.lebqwggilusve.online
 *.lebuxe.xyz
@@ -81481,6 +81485,7 @@
 *.luphmjsczvmgx.online
 *.luponmedia.com
 *.lupper.se
+*.lupytyapupo.autos
 *.lurefulteskere.cfd
 *.lurepmmslkjmg.online
 *.luresustion.cfd
@@ -82929,6 +82934,7 @@
 *.mfxvjgzyyefdp.space
 *.mg-likers.com
 *.mg2connext.com
+*.mg2pevzr4.com
 *.mgage.com
 *.mgc-games.com
 *.mgcash.com
@@ -83237,7 +83243,6 @@
 *.misturekreese.cfd
 *.mistylond.rest
 *.mistypechirred.com
-*.misuqyewefe.autos
 *.misuragowf.cfd
 *.miswordteleman.click
 *.misyokequiteve.click
@@ -85527,7 +85532,6 @@
 *.nytrng.com
 *.nytwwclx2zrq7y83jcn95.cfd
 *.nyvlwjvxrmoqb.space
-*.nyxadeomili.autos
 *.nyxbetscasinofr.fr
 *.nyyneamtxxdcv.site
 *.nz-tourism.com
@@ -91799,7 +91803,6 @@
 *.sapsagoatavus.com
 *.saptiledispatch.com
 *.saptorge.com
-*.saqtuwrryaft.in
 *.saquarolunel.rest
 *.sarafinance.in
 *.sarahagyrate.cyou
@@ -93083,6 +93086,7 @@
 *.sleepoverlimitprofound.com
 *.sleepryleakers.cyou
 *.sleevefleh.com
+*.slejv.space
 *.slepezleucictourte.cfd
 *.slewingflyteceleb.cfd
 *.slewsyank.qpon
@@ -94529,6 +94533,7 @@
 *.suguap.net
 *.sugulove.com
 *.sugusagasu.com
+*.suhygoyjibi.autos
 *.suicideispreventable.org
 *.suiformsaiyids.click
 *.suijidaohxl.top
@@ -95929,6 +95934,7 @@
 *.tinylytics.app
 *.tinyns.me
 *.tinypic.info
+*.tinypyydazu.autos
 *.tinystat.ir
 *.tinytendency.com
 *.tinyupload.com
@@ -97066,6 +97072,7 @@
 *.turnhub.net
 *.turnstilesocially.com
 *.turretsabluted.cfd
+*.turrettech.org
 *.turtleaspen.com
 *.turtlebreeze.me
 *.turtlebreeze.mobi
@@ -99479,7 +99486,6 @@
 *.warlowwrittenevang.cfd
 *.warmbird.mobi
 *.warmcoyote.com
-*.warmeholz.com
 *.warmeholze.de
 *.warmerfut.com
 *.warmersleptbanter.com
@@ -99896,6 +99902,7 @@
 *.wgtxtdheugybd.site
 *.wgwt5p8.com
 *.wgytbefamiqoj.online
+*.whacmoltibsay.net
 *.whale.camera
 *.whale3.io
 *.whaleads.com
@@ -100687,6 +100694,7 @@
 *.x8s007rgs.com
 *.x8top.net
 *.x9cyu364.xyz
+*.x9flmz1gp.com
 *.x9fnzrtl4x8pynsf.com
 *.x9wy12ljtk8yz9nmrlzop2cculy1mrlwte.cfd
 *.xad.com
@@ -101488,7 +101496,6 @@
 *.z-lib.ai
 *.z-lib.dev
 *.z-lib.id
-*.z-lib.io
 *.z-lib.wiki
 *.z-lib.ws
 *.z-milosci.pl
@@ -101695,6 +101702,7 @@
 *.zkufifkkyarg.in
 *.zkuvfexwuong.in
 *.zlaaczpzstwek.website
+*.zlajnpfqgsleo.com
 *.zlctkqxswfikp.online
 *.zlibrary.st
 *.zlibrary.to
@@ -101839,7 +101847,6 @@
 *.zync-stream.com
 *.zypclqtiairdj.online
 *.zypenetwork.com
-*.zyphylo.com
 *.zythiaastond.com
 *.zyuxjuwtygrea.online
 *.zyvortexpa.lat

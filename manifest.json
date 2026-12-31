@@ -2771,8 +2771,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 101829,
-      "rules_sha256": "534216508062b27dbbf8b7025b31b3b17f733d2b676b851553ecca9c45f78e0c"
+      "rule_count": 101836,
+      "rules_sha256": "700f1839091b92eb45c073ad699fd02db0f56e1053dd8a4a87ed909411c688f0"
     },
     "Address/Classical/China": {
       "behavior": "classical",
@@ -4691,5 +4691,5 @@
       "rules_sha256": "62e0a891503f4166f009ef67687470ccc0e62ee2da38f996c010830b63359e82"
     }
   },
-  "source_commit": "c671de81b3d0f4c0faa58c40d74dd4b7fbaecbe2"
+  "source_commit": "53916bd05201ecc6b86211b2558b467cb4310d83"
 }
