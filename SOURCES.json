@@ -6,12 +6,12 @@
       "url": "https://api.github.com/repos/MetaCubeX/meta-rules-dat/commits/meta"
     },
     {
-      "sha256": "bf33acf14d4ec28ee7c42dd93ee3084be9a3af17c2c6b56fe4a2c3f8ec7c23dc",
-      "size": "2291260",
+      "sha256": "d83f567f565802321221520c43dcd4dd38c840f13e85ff8b67eed813d624651c",
+      "size": "2299012",
       "url": "https://hagezi-mirror.dnsbunker.org/wildcard/light.txt"
     },
     {
-      "sha256": "710f0a2ccddee93cdf56b9db542ab7ef501aeb436723d5050f23c365c0b35afa",
+      "sha256": "e022fc04d00ae1127e4fc4ef597f598fe553230295bbe6cdb4a831a931d5b186",
       "size": "425",
       "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/ip/Proxy.txt"
     },

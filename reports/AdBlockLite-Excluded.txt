@@ -1,10 +1,11 @@
 # AUTO-GENERATED REVIEW REPORT. NOT USED FOR ROUTING.
 # HaGeZi Light rules removed for HTTPDNS and shared-service compatibility.
 # Upstream: https://hagezi-mirror.dnsbunker.org/wildcard/light.txt
-# Excluded rules: 12
+# Excluded rules: 13
 DOMAIN-SUFFIX,browser.miui.com # protects: DOMAIN-SUFFIX,httpdns.browser.miui.com
 DOMAIN-SUFFIX,dns.weibo.cn # protects: DOMAIN-SUFFIX,dns.weibo.cn
 DOMAIN-SUFFIX,dotserver.douyucdn.cn # protects: DOMAIN-SUFFIX,dotserver.douyucdn.cn
+DOMAIN-SUFFIX,httpdns.baidu.com # protects: DOMAIN-SUFFIX,httpdns.baidu.com
 DOMAIN-SUFFIX,httpdns.baidubce.com # protects: DOMAIN-SUFFIX,httpdns.baidubce.com
 DOMAIN-SUFFIX,httpdns.bcelive.com # protects: DOMAIN-SUFFIX,httpdns.bcelive.com
 DOMAIN-SUFFIX,httpdns.bilivideo.com # protects: DOMAIN-SUFFIX,httpdns.bilivideo.com

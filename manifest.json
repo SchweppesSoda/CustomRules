@@ -2771,8 +2771,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 101836,
-      "rules_sha256": "700f1839091b92eb45c073ad699fd02db0f56e1053dd8a4a87ed909411c688f0"
+      "rule_count": 102118,
+      "rules_sha256": "d12521ed7c9ad090582093b34b508d27721fca915948a361bfffcb4bd701f90d"
     },
     "Address/Classical/China": {
       "behavior": "classical",
