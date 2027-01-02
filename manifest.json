@@ -2771,8 +2771,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 102118,
-      "rules_sha256": "d12521ed7c9ad090582093b34b508d27721fca915948a361bfffcb4bd701f90d"
+      "rule_count": 101971,
+      "rules_sha256": "1100bde543188384257ba622f8741d631e9932417f3b5ec10045c36ee188974b"
     },
     "Address/Classical/China": {
       "behavior": "classical",
@@ -3121,8 +3121,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 108152,
-      "rules_sha256": "84f452f05e421677275c32df06ee640562e86c8af20979f2e1b2505d22f531e6"
+      "rule_count": 108199,
+      "rules_sha256": "bf2d731505dfdfcc3951a851c1e0921bb760c17db45e5def32c7ba9a9afa8fcb"
     },
     "Classical/AbemaTV": {
       "behavior": "classical",
@@ -3186,8 +3186,8 @@
         "yaml",
         "list"
       ],
-      "rule_count": 108156,
-      "rules_sha256": "107af8bef50900af200fe84c296bc5ac674f0b88a0cf1f8098d8ee1203d096af"
+      "rule_count": 108203,
+      "rules_sha256": "d8a4e2afad0dae6a851e4ec592427a5319a6921af040c6fb542f89ec530a4ccc"
     },
     "Classical/DAZN": {
       "behavior": "classical",
@@ -3720,8 +3720,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 8181,
-      "rules_sha256": "48a947defbb4bb82289414b3b1f13706318acb33a0210190c3de0f067d8771ea"
+      "rule_count": 8329,
+      "rules_sha256": "cbe93afba5b7a88f45a0b48d428c35c5ab0a128d3591d91949807d4359ebbc55"
     },
     "GitHub": {
       "behavior": "domain",
@@ -4089,8 +4089,8 @@
         "part": "non_ip",
         "source": "Classical/China"
       },
-      "rule_count": 108154,
-      "rules_sha256": "bd1432171473b7ba02e6538767dae7f281c1bf79befaec537087798653193801"
+      "rule_count": 108201,
+      "rules_sha256": "a4c6a504ee17b94b627a0393f54e9271fddfc2ee5c630581f99260eaf590565a"
     },
     "NonIP/Classical/OpenAI": {
       "behavior": "classical",
@@ -4577,8 +4577,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 560,
-      "rules_sha256": "d6d0e70fe80fe58b2167683fb211d79578693b0d8c905abdeb82ca0e17f299bc"
+      "rule_count": 566,
+      "rules_sha256": "72a2899f343eafd5bcb01883c12e5b67b6094afef84f1d2fde3ee6a13b185906"
     },
     "TikTok": {
       "behavior": "classical",
@@ -4632,8 +4632,8 @@
         "mrs"
       ],
       "mrs_behavior": "domain",
-      "rule_count": 50,
-      "rules_sha256": "1f8ff2432a50c91b3d1400a6eb336fbba83cf590ef8760c84c0c42904d892cee"
+      "rule_count": 53,
+      "rules_sha256": "8e7c405b86ffdad8978524cb72ee9d66472eb742bad0af8f492de66f4d686e26"
     },
     "YouTube": {
       "behavior": "domain",
